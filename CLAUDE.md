@@ -57,7 +57,7 @@ YouTubeチャンネル「もしもアニメ研究所」の動画を作り、Metr
   - アカウント: Threads @otoku_mania_jp（Metricool接続済み）／Instagram も otoku_mania_jp に改名（表示名「お得マニア｜Amazon・楽天セール速報」）。X は無料プランで接続不可のため保留。
   - 楽天アフィリエイトID: 5a51877d.b041dad3.5a51877e.52f0c3f6（リンク = https://hb.afl.rakuten.co.jp/hgc/<ID>/?pc=<URLエンコードした楽天URL>）
   - AmazonトラッキングID: fpsgearlab-22（リンク = https://www.amazon.co.jp/dp/<ASIN>?tag=fpsgearlab-22）
-  - 開始条件（ユーザー待ち）: X をMetricoolに接続／楽天アフィリエイトID／IGプロフにリンク集／アソシエイト・セントラルの「ウェブサイトとモバイルアプリ」に X・Instagram のURLを登録。
+  - 12/4 からユーザー許可で投稿開始（Threads＋IGリール）。X は無料プランで不可のため保留。商品は「直近の売れ筋＋累計の売れ数」で毎日選ぶ（AUTOPILOT D）。
   - 画像はオリジナルで作る（Amazonの商品画像は使わない）。必ず #PR と「Amazonのアソシエイトとして適格販売により収入を得ています」。IGは「プロフのリンクから」誘導、Xはリンク直貼り。
 - メディアは `https://drive.google.com/uc?export=download&id=<DriveID>` で渡す（Metricoolが再ホスト）。
 - updateScheduledPost は全内容が必要。id が変わり uuid は残る。
@@ -114,6 +114,11 @@ YouTubeチャンネル「もしもアニメ研究所」の動画を作り、Metr
 |---|---|---|---|---|
 | 12/4 | 1円玉を作るのに何円かかる？雑学3選 (Drive 1JNrsVf7Mt3-q971s1mKISiCtgDhVincF, YT uuid 463417213915647080 14:00 / TT uuid -5017615346725796812 18:00) | クイズ+雑学3選・25秒・ずんだもん | 1秒目に問い→3択→答え→雑学→コメント誘導 | |
 | 12/5 | 冬にスマホの充電が急に減る本当の理由 (Drive 1_ELspncAM0sDetQLCnA6wyMCyEY7HIQA, YT uuid -148960682430674771 14:00 / TT uuid 297277599524341183 18:00) | 知らないと損・理由解説・41秒・ずんだもん・水色雪背景 | 季節の困りごと→原因→NG行動（カイロ）で保存したくなる型 | |
+
+## アフィリエイト投稿ログ（AUTOPILOT D が追記）
+| 公開日 | テーマ / 3商品 | Drive | IG uuid | Threads uuid |
+|---|---|---|---|---|
+| 12/4 12:00/12:30 | 寒さ消えすぎて逆に怖くなる神商品 / 裏起毛インナー・スマホ対応防寒手袋・電気毛布（Amazon検索リンク） | 1o6z3dEuoLjqi7hBlGk5badrw8OdRlT8Q | -2477534107766141823 | 5225650452518554182 |
 
 ## トレンドメモ
 - 12/3 ユーザー共有: 他チャンネルの「【年末ジャンボ】7億円が当たる前に見ておく動画【アニメで解説】」(11分)が8日で250万回（同チャンネル他動画は数千回）。年末ジャンボは発売中〜12/31抽選で旬。
