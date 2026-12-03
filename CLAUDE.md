@@ -53,7 +53,8 @@ YouTubeチャンネル「もしもアニメ研究所」の動画を作り、Metr
 - brand (blogId) 8503738, timezone Asia/Tokyo
 - YouTube: UCHMqS5In3yzOJ8whZerPmZA / TikTok: 野﨑大翔
 - Instagram (toaru_shufu_diary) は「もしも」には使わない。12/3 ユーザー決定(案A): **Amazonアフィリエイト専用**として X＋Instagram で自動投稿する（TikTokは「もしも」専用のまま）。
-  - 開始条件（ユーザー待ち）: X をMetricoolに接続／AmazonアソシエイトID（xxx-22）／IGプロフにリンク集。
+  - AmazonトラッキングID: fpsgearlab-22（リンク = https://www.amazon.co.jp/dp/<ASIN>?tag=fpsgearlab-22）
+  - 開始条件（ユーザー待ち）: X をMetricoolに接続／楽天アフィリエイトID／IGプロフにリンク集／アソシエイト・セントラルの「ウェブサイトとモバイルアプリ」に X・Instagram のURLを登録。
   - 画像はオリジナルで作る（Amazonの商品画像は使わない）。必ず #PR と「Amazonのアソシエイトとして適格販売により収入を得ています」。IGは「プロフのリンクから」誘導、Xはリンク直貼り。
 - メディアは `https://drive.google.com/uc?export=download&id=<DriveID>` で渡す（Metricoolが再ホスト）。
 - updateScheduledPost は全内容が必要。id が変わり uuid は残る。
