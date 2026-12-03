@@ -109,7 +109,7 @@
 - キャプションも毎回書き下ろす（定型文のコピペ禁止）。ハッシュタグは5〜8個で毎回入れ替える。#PR・アソシエイト文・「音声：VOICEVOX:話者名」だけは毎回必須。
 - 同じ商品は2週間あけて再登場。
 ### D3. 制作
-- `pipeline/affiliate/reel_kanso/`（1本目）・`reel_kanso2/`（2本目）を型にする（lines.txt / render.mjs の RANK / art.mjs に商品イラスト追加）→ `build.sh`。
+- `pipeline/affiliate/reel_kanso/`（1本目）・`reel_kanso2/`（2本目）を型にする（lines.txt / render.mjs の RANK / art.mjs に商品イラスト追加）→ `build.sh`。**いいところは各商品3つ**（RANK.good に短い3行、ナレーションも3つ言う。箱は1つずつ表示される）。
 - 見た目: ぼかし夜景背景、赤い極太明朝＋金のDela、冒頭に驚くキャラ＋花火、最後「冬が終わる前に保存してね」。
 ### D4. 予約（getScheduledPosts で重複確認してから）
 - Drive「YouTube投稿」へ上げて anyoneWithLink。Instagram REEL 12:00・20:00（キャプションに #PR＋アソシエイト文、リンクは「プロフのリンク（サイト https://kurashiraku-navi.site/today/）」へ誘導、firstComment でコメント誘導）。

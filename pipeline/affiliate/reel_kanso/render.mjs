@@ -57,14 +57,14 @@ const fit = (s, max, w = 960) => Math.min(max, Math.floor(w / (s.length * 1.08))
 const slam = (u, t0, d = 0.18) => { const k = prog(u, t0, t0 + d); return k <= 0 ? 0 : lerp(2.6, 1, easeOut(k)); };
 const pop = (u, t0) => easeBack(prog(u, t0, t0 + 0.22));
 // コメント箱（左右からスライドイン）
-function box(label, rows, y, col, u, t0, fromLeft) {
+function box(label, rows, y, col, u, t0, fromLeft, shown = rows.length) {
   const k = easeOut(prog(u, t0, t0 + 0.2)); if (k <= 0) return;
   const h = 70 + rows.length * 96, dx = (1 - k) * (fromLeft ? -1100 : 1100);
   ctx.save(); ctx.translate(dx, 0); ctx.rotate(fromLeft ? -0.02 : 0.02);
   rrect(ctx, 52, y + 12, 976, h, 18, INK, { stroke: null });
   const g = ctx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#fff3b0'); rrect(ctx, 44, y, 976, h, 18, g, { stroke: INK, w: 12 });
-  rrect(ctx, 30, y - 50, 330, 84, 42, col, { stroke: INK, w: 10 }); ctx.font = '46px Dela'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = WHITE; ctx.fillText(label, 195, y - 8);
-  rows.forEach((r, i) => { ctx.font = `${fit(r, 76, 900)}px Dela`; ctx.fillStyle = INK; ctx.fillText(r, W / 2, y + 86 + i * 96); });
+  ctx.font = '46px Dela'; const lw = Math.max(330, ctx.measureText(label).width + 70); rrect(ctx, 30, y - 50, lw, 84, 42, col, { stroke: INK, w: 10 }); ctx.font = '46px Dela'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = WHITE; ctx.fillText(label, 30 + lw / 2, y - 8);
+  rows.forEach((r, i) => { if (i >= shown) return; ctx.font = `${fit(r, 76, 900)}px Dela`; ctx.fillStyle = INK; ctx.fillText(r, W / 2, y + 86 + i * 96); });
   ctx.restore();
 }
 // ── 商品イラスト（オリジナル・ブランドなし）──
@@ -107,9 +107,9 @@ function crown(x, y, s) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); poly
 function confetti(u) { for (let i = 0; i < 60; i++) { const x = rnd(i) * W + Math.sin(u * 3 + i) * 40, y = ((rnd(i + 9) * H + u * (500 + rnd(i + 3) * 400)) % (H + 100)) - 50; ctx.save(); ctx.translate(x, y); ctx.rotate(u * 5 + i); ctx.fillStyle = ['#ffd400', '#ff2436', '#2fa0ff', '#ffffff', '#3ddc84'][i % 5]; ctx.fillRect(-12, -6, 24, 12); ctx.restore(); } }
 
 const RANK = [
-  { n: 3, th: 3, brand: '裏起毛', name: 'あったかインナー', art: (u) => inner(0, 0, 0.95, u), badge: ['1枚で', 'ポカポカ'], good: ['1枚着るだけで', 'ポカポカ'], bad: ['汗をかくと', '冷えるので注意'] },
-  { n: 2, th: 2, brand: 'スマホOK', name: '防寒手袋', art: (u) => gloves(0, 0, 0.9, u), badge: ['はめた', 'まま操作'], good: ['手袋のまま', 'スマホ操作できる'], bad: ['サイズは', 'ぴったりを選ぶ'] },
-  { n: 1, th: 1, brand: '冬の最終兵器', name: '電気毛布', art: (u) => blanket(0, 0, 0.95, u), badge: ['1時間', '1〜2円'], good: ['電気代は1時間', '1〜2円ほど'] },
+  { n: 3, th: 3, brand: '裏起毛', name: 'あったかインナー', art: (u) => inner(0, 0, 0.95, u), badge: ['1枚で', 'ポカポカ'], good: ['1枚でポカポカ', '肌ざわりふわふわ', '着ぶくれしにくい'], bad: ['汗をかくと', '冷えるので注意'] },
+  { n: 2, th: 2, brand: 'スマホOK', name: '防寒手袋', art: (u) => gloves(0, 0, 0.9, u), badge: ['はめた', 'まま操作'], good: ['はめたまま操作OK', '指先が冷えにくい', '1000円前後から'], bad: ['サイズは', 'ぴったりを選ぶ'] },
+  { n: 1, th: 1, brand: '冬の最終兵器', name: '電気毛布', art: (u) => blanket(0, 0, 0.95, u), badge: ['1時間', '1〜2円'], good: ['電気代1時間1〜2円', '入った瞬間あったか', '丸洗いできる物も'] },
 ];
 const PLAN = ['hook', [0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], 'end'];
 let SHAKE = 0;
@@ -147,8 +147,9 @@ const S = PLAN.map((p, i) => (u, t) => {
   big(R.brand, W / 2, 395, 84, WHITE, { rot: -0.04, k: slam(U, 0.12) });
   big(R.name, W / 2, 545, fit(R.name, 165), RED, { rot: -0.04, k: slam(U, 0.2) });
   if (R.n === 1) crown(W / 2 + 330, 150, 0.6 * pop(U, 0.3));
-  if (nb >= 1) box('いいところ', R.good, 1190, RED, u, nb === 1 ? 0.05 : -1, true);
-  if (nb >= 2 && R.bad) box('注意点', R.bad, 1490, BLUE, u, 0.05, false);
+  const dl = TL.lines[i].end - LS[i], shown = nb === 1 ? Math.min(R.good.length, 1 + Math.floor(Math.max(0, u - 0.05) / (dl / R.good.length))) : R.good.length;
+  if (nb >= 1) box('いいところ' + (R.good.length > 2 ? '3つ' : ''), R.good, 1140, RED, u, nb === 1 ? 0.05 : -1, true, shown);
+  if (nb >= 2 && R.bad) box('注意点', R.bad, 1590, BLUE, u, 0.05, false);
 });
 function frame(t) {
   const i = lineAt(t), u = t - LS[i]; SHAKE = 0;
