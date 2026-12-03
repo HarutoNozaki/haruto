@@ -113,7 +113,7 @@
 - 見た目: ぼかし夜景背景、赤い極太明朝＋金のDela、冒頭に驚くキャラ＋花火、最後「冬が終わる前に保存してね」。
 ### D4. 予約（getScheduledPosts で重複確認してから）
 - Drive「YouTube投稿」へ上げて anyoneWithLink。Instagram REEL 12:00・20:00（キャプションに #PR＋アソシエイト文、リンクは「プロフのリンク（サイト https://kurashiraku-navi.site/today/）」へ誘導、firstComment でコメント誘導）。
-- Threads 12:30・20:30: 動画＋短い本文、descendants の自己リプに3商品のリンク＋#PR＋アソシエイト文（12/4に descendants で予約できることを確認）。
+- Threads 12:30・20:30: 動画＋短い本文、descendants の自己リプに3商品のリンク＋サイト記事URL（選び方・楽天リンク）＋#PR＋アソシエイト文（12/4に descendants で予約できることを確認）。
 ### D4.5 サイト更新（暮らしらくナビ WordPress, 12/4〜）
 - `pipeline/affiliate/site/data/<公開日>.json` に2セット（slot, slug=YYYYMMDD-英字, title, lead, img, items[rank,name,kw,good=いいところ2〜3個のリスト,bad,tip]）を書き、アイキャッチはリール2.2秒目のフレーム（`ffmpeg -ss 2.2 -i reel.mp4 -frames:v 1 img/<名前>_frame.png`）＋ "eye"{frame,label,sub,color1,color2,items[rank,name短く]} を書けば publish.py が eyecatch.mjs で読みやすい1200x630を自動生成（ぼかし版は使わない）。
 - `python3 pipeline/affiliate/site/publish.py data/<日付>.json` → リール1本＝記事1本（3商品）で2本公開し、`/today/`（プロフのリンク先）はリールごとのカード（タップでその場に3商品が開くアコーディオン）＋過去記事一覧に差し替え。認証はプロキシが自動付与（ユーザー kurasiraku、パスワードはコードに書かない）。同じslugなら上書き。
