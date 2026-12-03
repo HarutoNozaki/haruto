@@ -59,13 +59,13 @@ YouTubeチャンネル「もしもアニメ研究所」の動画を作り、Metr
 |---|---|---|---|
 | 給料が全員同じになったら | l045ZC1dAW8 | 12/2 | 時系列型 |
 | 税金がゼロになったら | (12/3 16:00 予約) | 12/3 | 時系列型 |
-| スマホが消えたら | (12/4 16:00 予約) | 12/4 | ランキング型 |
-| 宝くじ7億円当たった男の1年後 | (12/5 16:00 予約, uuid -7214483373703608699, 本編Drive 1bz71ePcC3-3YWbgps4jPKTIBBK356hhg) | 12/5 | 物語型 |
+| スマホが消えたら | (12/3 17:00 予約) | 12/3 | ランキング型 |
+| 宝くじ7億円当たった男の1年後 | (12/3 18:00 予約, uuid -7214483373703608699, 本編Drive 1bz71ePcC3-3YWbgps4jPKTIBBK356hhg) | 12/3 | 物語型 |
 
 ## Drive ID（スマホ回）
 - shorts: 1QCXG28_gLDqCFpdW6Nvj5R5HdKb-6F6t / 1SUBq5B49vT7dzVluEiBoT-rjqNEIXKb5 / 1YketiFvMz42J1-FbCq3P9tVpoa1-Tx7h
 - tiktok (2パート): 1_oHOeE74q5E36gvFW61N6tDrCJF7I7g7 / 1LVP97mTGXrAX5PR_NizQwXBTEj4eXxjT
-- 本編: 1s5cFgh7bY4wgeW8mISOHxccb6JDrrdBj（YouTube 12/4 16:00 予約済み uuid 3911066511776564347）
+- 本編: 1s5cFgh7bY4wgeW8mISOHxccb6JDrrdBj（YouTube 12/3 17:00 予約済み uuid 3911066511776564347）
 - thumbnail: 1f05mmipxwTpFovs1X-MEGZYXo8bUcHaJ
 
 ## Drive ID（宝くじ回）
@@ -78,3 +78,6 @@ YouTubeチャンネル「もしもアニメ研究所」の動画を作り、Metr
 - 【もしも】＋数字・金額＋「〜した男の◯年後…」「〜したら…ヤバいことワースト5」など結果が気になる形＋【アニメ】
 - 季節ネタを合わせる（12月=年末ジャンボ、年末年始、受験、夏休みなど）
 - サムネの白文字は白フチを付けない（つぶれる）
+
+## メモ
+- 12/3はユーザーの指示で、1〜4話（給料・税金・スマホ・宝くじ）の残りを全部その日に投稿した（ショートの「1話1日1本」ルールの一時的な例外）。
