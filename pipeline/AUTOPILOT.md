@@ -47,7 +47,7 @@
 5. 本編圧縮: `bash pipeline/short/compress_main.sh out/<slug>-end.mp4 out/<slug>-up.mp4`（7.3MB 未満であること）
 6. ショート3本: `pipeline/short/configs/shorts/<x>.json` を参考に config を作り `python3 pipeline/short/mkshort.py cfg.json`
    （1本目は冒頭行+一番盛り上がる区間、各40〜58秒）
-7. TikTok: 本編を頭から約65秒ずつ区切る（1分を少し超える長さ。話の切れ目に合わせて62〜70秒で調整）。最後の余りは20秒以上なら1パートとして出し、20秒未満なら直前のパートにくっつける（例 5分30秒→65秒×5+5秒→65×4+70秒の5パート、2分30秒→65+65+20秒の3パート）。`"scale":720`。ffprobe で長さを確認。
+7. TikTok: `python3 pipeline/short/tiktok_split.py audio/timeline.json out/<slug>-main.mp4 out/tiktok "<話のタイトル短縮>"` で長さに応じたパート数のconfigを自動作成（約65秒ずつ、余り20秒以上は独立パート、20秒未満は前にくっつける）。各configを mkshort.py で書き出し、ffprobe で長さを確認。パート数 = 予約するTikTok本数。
 8. 全ファイルを Drive「YouTube投稿」(1r98g3kOhxtEOwTsZ38LZ7r5Qlpe8DOS9) へ `create_file`（base64Content は `sha256:<hex>:<絶対パス>`、disableConversionToGoogleType true）。
 
 ### B4. 予約（明日の日付）
