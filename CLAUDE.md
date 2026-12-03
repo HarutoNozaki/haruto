@@ -55,6 +55,7 @@ YouTubeチャンネル「もしもアニメ研究所」の動画を作り、Metr
 - Instagram (toaru_shufu_diary) は無関係。投稿しない。
 - メディアは `https://drive.google.com/uc?export=download&id=<DriveID>` で渡す（Metricoolが再ホスト）。
 - updateScheduledPost は全内容が必要。id が変わり uuid は残る。
+- **YouTube投稿は無料プランで「直近24時間に10本まで」（Metricool側の上限。超えると ERROR: account limit）**。予約前に直近24時間のYouTube公開数を数え、10本を超えないよう時間をずらす。通常の1日=本編2＋バズ1＋ショート最大6=9本。12/3に10本出したため、12/4の週休4日本編は10:00→11:45に移動。失敗ショート7本（給料③・税金③・スマホ②③・宝くじ①②③）は空き枠に1日1本ずつ回す。
 
 ## 制作パイプライン（`pipeline/`）
 - 描画: Node + @napi-rs/canvas（`pipeline/moshimo/flat.mjs`、フォント Zen Maru Gothic）。生フレームを ffmpeg に流す。
