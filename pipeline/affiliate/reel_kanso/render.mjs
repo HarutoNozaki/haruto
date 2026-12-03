@@ -43,30 +43,16 @@ function box(label, rows, y, col, u, t0, fromLeft) {
 }
 // ── 商品イラスト（オリジナル・ブランドなし）──
 function halo(x, y, r, t) { for (let i = 0; i < 3; i++) { ctx.globalAlpha = 0.25; circ(ctx, x, y, r + 18 * i + 8 * Math.sin(t * 5 + i), WHITE, { stroke: null }); } ctx.globalAlpha = 1; }
-function humidifier(x, y, s, u) {
-  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-  for (let i = 0; i < 5; i++) { const p = (u * 0.8 + i / 5) % 1; ctx.globalAlpha = (1 - p) * 0.85; circ(ctx, Math.sin(i * 2 + u) * 26, -190 - p * 90, 20 + p * 26, WHITE, { stroke: null }); }
-  ctx.globalAlpha = 1; rrect(ctx, -110, -180, 220, 340, 90, '#f4f7fb', { w: 9 }); rrect(ctx, -70, -60, 140, 150, 30, '#9fdcff', { w: 7 });
-  circ(ctx, 0, 125, 16, '#38b6ff', { w: 5 }); ell(ctx, 0, -180, 40, 14, '#d0d8e2', 0, { w: 6 }); text(ctx, 'USB', 0, 15, { size: 42, color: '#2a74b0', outline: null }); ctx.restore();
-}
-function jar(x, y, s) {
-  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-  rrect(ctx, -170, -60, 340, 210, 40, '#ffffff', { w: 9 }); rrect(ctx, -185, -140, 370, 100, 30, '#2f86ff', { w: 9 });
-  rrect(ctx, -120, 0, 240, 100, 16, '#eaf3ff', { w: 5 }); text(ctx, 'ワセリン', 0, 50, { size: 50, color: '#1f5fae', outline: null }); ctx.restore();
-}
-function mask(x, y, s, u) {
-  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-  for (const [a, b] of [[[-230, -40], [-330, -120]], [[-230, 60], [-330, 120]], [[230, -40], [330, -120]], [[230, 60], [330, 120]]]) line(ctx, a, b, { w: 11 });
-  rrect(ctx, -240, -120, 480, 250, 70, '#ffffff', { w: 9 }); for (let k = -1; k <= 1; k++) line(ctx, [-200, k * 55], [200, k * 55], { color: '#cfd8e3', w: 6 });
-  for (let i = 0; i < 4; i++) { const yy = -60 + ((u * 110 + i * 60) % 200); poly(ctx, [[-150 + i * 100, yy - 30], [-130 + i * 100, yy + 5], [-170 + i * 100, yy + 5]], '#38b6ff', { w: 4 }); circ(ctx, -150 + i * 100, yy + 8, 20, '#38b6ff', { stroke: null }); }
-  ctx.restore();
-}
+import * as ART from './art.mjs';
+const humidifier = (x, y, k, u) => ART.humidifier(ctx, x, y, k, u);
+const jar = (x, y, k, u) => ART.jar(ctx, x, y, k, u);
+const mask = (x, y, k, u) => ART.mask(ctx, x, y, k, u);
 function crown(x, y, s) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); poly(ctx, [[-120, 60], [-140, -60], [-60, 0], [0, -90], [60, 0], [140, -60], [120, 60]], GOLD, { w: 10 }); for (const cx of [-140, 0, 140]) circ(ctx, cx, cx === 0 ? -100 : -70, 18, RED, { w: 6 }); ctx.restore(); }
 function confetti(u) { for (let i = 0; i < 60; i++) { const x = rnd(i) * W + Math.sin(u * 3 + i) * 40, y = ((rnd(i + 9) * H + u * (500 + rnd(i + 3) * 400)) % (H + 100)) - 50; ctx.save(); ctx.translate(x, y); ctx.rotate(u * 5 + i); ctx.fillStyle = ['#ffd400', '#ff2436', '#2fa0ff', '#ffffff', '#3ddc84'][i % 5]; ctx.fillRect(-12, -6, 24, 12); ctx.restore(); } }
 
 const RANK = [
   { n: 3, th: 3, brand: 'Troston', name: '卓上加湿器', art: (u) => humidifier(0, 0, 1.0, u), good: ['USBで動いて', '枕元に置ける'], bad: ['水の入れかえは', 'こまめにね'] },
-  { n: 2, th: 2, brand: '大洋製薬', name: '白色ワセリン', art: () => jar(0, 0, 1.0), good: ['大容量で唇も手も', 'かかともこれ一つ'], bad: ['べたつくから', 'ほんの少しでOK'] },
+  { n: 2, th: 2, brand: '大洋製薬', name: '白色ワセリン', art: (u) => jar(0, 0, 0.95, u), good: ['大容量で唇も手も', 'かかともこれ一つ'], bad: ['べたつくから', 'ほんの少しでOK'] },
   { n: 1, th: 1, brand: 'のどぬーる', name: 'ぬれマスク', art: (u) => mask(0, 0, 0.95, u), good: ['寝てる間に', 'のどをしっとり'] },
 ];
 const PLAN = ['hook', [0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], 'end'];
@@ -79,7 +65,7 @@ const S = PLAN.map((p, i) => (u, t) => {
     const g = 1 + 0.06 * Math.sin(u * 14); big('神アイテム', W / 2, 790, 210 * g, RED, { rot: -0.05, k: slam(u, 0.7, 0.2) });
     big('挙げてくw', W / 2 + 170, 990, 110, WHITE, { rot: -0.08, k: pop(u, 1.1) });
     if (u >= 0.7 && u < 1.0) SHAKE = 22 * (1 - (u - 0.7) / 0.3);
-    [[200, 1290, (uu) => humidifier(0, 0, 0.5, uu)], [540, 1330, () => jar(0, 0, 0.5)], [880, 1290, (uu) => mask(0, 0, 0.42, uu)]].forEach(([x, y, f], j) => { const k = pop(u, 1.3 + j * 0.12); if (k > 0) { ctx.save(); ctx.translate(x, y + Math.sin(u * 6 + j) * 10); ctx.scale(k, k); f(u); ctx.restore(); } });
+    [[200, 1290, (uu) => humidifier(0, 0, 0.5, uu)], [540, 1330, (uu) => jar(0, 0, 0.45, uu)], [880, 1290, (uu) => mask(0, 0, 0.4, uu)]].forEach(([x, y, f], j) => { const k = pop(u, 1.3 + j * 0.12); if (k > 0) { ctx.save(); ctx.translate(x, y + Math.sin(u * 6 + j) * 10); ctx.scale(k, k); f(u); ctx.restore(); } });
     return;
   }
   if (p === 'end') {
