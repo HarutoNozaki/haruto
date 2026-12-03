@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""暮らしらくナビ (kurashiraku-navi.site) へ「今日の神商品」記事を投稿し、/today 固定ページを更新する。
+使い方: python3 publish.py data/2026-12-04.json
+認証はネットワークプロキシが自動で付ける（スクリプトにパスワードは書かない）。同じ slug は上書き更新。
+"""
+import json, sys, os, html, urllib.parse, urllib.request
+
+B = "https://kurashiraku-navi.site/wp-json/wp/v2"
+AMZ_TAG = "fpsgearlab-22"
+RAKU_ID = "5a51877d.b041dad3.5a51877e.52f0c3f6"
+CAT_NAME = "今日の神商品"
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def api(method, path, data=None, raw=None, headers=None):
+    h = {"Accept": "application/json"}
+    body = None
+    if raw is not None:
+        body = raw
+    elif data is not None:
+        body = json.dumps(data).encode()
+        h["Content-Type"] = "application/json"
+    h.update(headers or {})
+    req = urllib.request.Request(B + path, data=body, method=method, headers=h)
+    with urllib.request.urlopen(req) as r:
+        return json.loads(r.read())
+
+
+def amazon(kw):
+    return f"https://www.amazon.co.jp/s?k={urllib.parse.quote(kw)}&tag={AMZ_TAG}"
+
+
+def rakuten(kw):
+    u = f"https://search.rakuten.co.jp/search/mall/{urllib.parse.quote(kw)}/"
+    return f"https://hb.afl.rakuten.co.jp/hgc/{RAKU_ID}/?pc={urllib.parse.quote(u, safe='')}"
+
+
+E = html.escape
+BTN = ("display:block;margin:10px auto;max-width:420px;padding:14px 10px;border-radius:40px;"
+       "font-weight:bold;font-size:17px;text-align:center;text-decoration:none;box-shadow:0 3px 0 rgba(0,0,0,.25);")
+DISCLOSURE = ('<p style="font-size:13px;color:#666;border:1px solid #ddd;padding:8px 12px;border-radius:6px;">'
+              '<strong>#PR</strong> この記事には広告（アフィリエイトリンク）が含まれます。'
+              'Amazonのアソシエイトとして、暮らしらくナビは適格販売により収入を得ています。</p>')
+
+
+def item_html(it):
+    medal = {1: "#e6b422", 2: "#a8a9ad", 3: "#c47a3a"}.get(it["rank"], "#888")
+    return f'''
+<div style="border:2px solid {medal};border-radius:14px;padding:16px 18px;margin:22px 0;background:#fffdf6;">
+<p style="margin:0 0 6px;"><span style="background:{medal};color:#fff;font-weight:bold;padding:4px 14px;border-radius:20px;">第{it["rank"]}位</span></p>
+<h3 style="margin:8px 0 10px;font-size:22px;">{E(it["name"])}</h3>
+<p>👍 <strong>ここが神：</strong>{E(it["good"])}</p>
+<p>⚠️ <strong>注意点：</strong>{E(it["bad"])}</p>
+<p>💡 <strong>選び方のコツ：</strong>{E(it["tip"])}</p>
+<a href="{amazon(it["kw"])}" target="_blank" rel="nofollow sponsored noopener" style="{BTN}background:linear-gradient(#ffd814,#f7ca00);color:#111;">Amazonで最新価格を見る</a>
+<a href="{rakuten(it["kw"])}" target="_blank" rel="nofollow sponsored noopener" style="{BTN}background:#bf0000;color:#fff;">楽天市場で探す</a>
+</div>'''
+
+
+def post_html(s):
+    items = sorted(s["items"], key=lambda x: -x["rank"])  # 3位→1位の順（リールと同じ）
+    body = DISCLOSURE + f'<p>{E(s["lead"])}</p>' + "".join(item_html(i) for i in items)
+    body += ('<p style="font-size:13px;color:#666;">※価格・在庫は変動します。購入前にリンク先で最新情報をご確認ください。</p>'
+             '<p style="font-size:13px;color:#666;">リール動画の音声：VOICEVOX</p>')
+    return "<!-- wp:html -->\n" + body + "\n<!-- /wp:html -->"
+
+
+def ensure_cat():
+    r = api("GET", "/categories?search=" + urllib.parse.quote(CAT_NAME))
+    for c in r:
+        if c["name"] == CAT_NAME:
+            return c["id"]
+    return api("POST", "/categories", {"name": CAT_NAME, "slug": "kami"})["id"]
+
+
+def upload(path, name):
+    found = api("GET", "/media?search=" + urllib.parse.quote(name))
+    for m in found:
+        if m.get("slug") == name:
+            return m["id"]
+    with open(os.path.join(HERE, path), "rb") as f:
+        data = f.read()
+    m = api("POST", "/media", raw=data, headers={
+        "Content-Type": "image/jpeg", "Content-Disposition": f'attachment; filename="{name}.jpg"'})
+    return m["id"]
+
+
+def upsert(kind, slug, payload):
+    r = api("GET", f"/{kind}?slug={slug}&status=publish,draft,private&context=edit")
+    if r:
+        return api("POST", f"/{kind}/{r[0]['id']}", payload)
+    return api("POST", f"/{kind}", dict(payload, slug=slug))
+
+
+def main(fn):
+    d = json.load(open(fn))
+    cat = ensure_cat()
+    done = []
+    for s in d["sets"]:
+        media = upload(s["img"], s["slug"]) if s.get("img") else 0
+        p = upsert("posts", s["slug"], {
+            "title": s["title"], "content": post_html(s), "status": "publish",
+            "categories": [cat], "featured_media": media,
+        })
+        done.append((s, p))
+        print("post", p["id"], p["link"])
+
+    # /today 固定ページ: 今日の全セット＋最近の記事一覧
+    parts = [DISCLOSURE, f'<p style="text-align:center;font-weight:bold;font-size:18px;">📅 {d["date"].replace("-", "/")} 更新｜InstagramとThreadsで紹介した商品はここにまとめています</p>']
+    for s, p in done:
+        parts.append(f'<h2>{E(s["title"])}</h2>')
+        items = sorted(s["items"], key=lambda x: -x["rank"])
+        parts += [item_html(i) for i in items]
+        parts.append(f'<p style="text-align:right;"><a href="{p["link"]}">→ くわしい記事を読む</a></p>')
+    recent = api("GET", f"/posts?categories={cat}&per_page=10")
+    parts.append("<h2>過去の神商品まとめ</h2><ul>" + "".join(
+        f'<li><a href="{r["link"]}">{r["title"]["rendered"]}</a></li>' for r in recent) + "</ul>")
+    pg = upsert("pages", "today", {"title": "今日の神商品", "status": "publish",
+                                   "content": "<!-- wp:html -->\n" + "".join(parts) + "\n<!-- /wp:html -->"})
+    print("page", pg["id"], pg["link"])
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])
