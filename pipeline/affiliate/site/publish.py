@@ -109,7 +109,7 @@ def reel_card(s, p):
 <div>{names}</div>
 <div class="kr-btn" style="margin-top:14px;text-align:center;background:linear-gradient(90deg,#e07a5f,#f2b880);color:#fff;font-weight:bold;border-radius:30px;padding:12px;"><span class="kr-open">この3商品を見る ▼</span><span class="kr-close">閉じる ▲</span></div>
 </div></summary>
-<div style="padding:0 12px 12px;">{items}</div>
+<div style="padding:0 12px 16px;">{items}<button type="button" onclick="var d=this.closest(\'details\');d.open=false;d.scrollIntoView({{behavior:\'smooth\',block:\'start\'}});" style="display:block;width:100%;margin:6px 0 0;border:none;cursor:pointer;background:#999;color:#fff;font-weight:bold;font-size:16px;border-radius:30px;padding:12px;">閉じる ▲</button></div>
 </details>'''
 
 
