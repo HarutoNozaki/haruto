@@ -54,6 +54,8 @@ YouTubeチャンネル「もしもアニメ研究所」の動画を作り、Metr
 - YouTube: UCHMqS5In3yzOJ8whZerPmZA / TikTok: 野﨑大翔
 - Instagram (toaru_shufu_diary) は「もしも」には使わない。12/3 ユーザー決定(案A): **Amazonアフィリエイト専用**として X＋Instagram で自動投稿する（TikTokは「もしも」専用のまま）。
   - 役割分担（12/3 ユーザー決定）: TikTok=「もしも」でフォロワー作り（アフィリエイトはしない。数千人になったら再検討）／YouTube=「もしも」で収益化＋本編説明欄に内容に合う商品リンク（#PR表記）／X・Instagram=アフィリエイト専用。
+  - アカウント: Threads @otoku_mania_jp（Metricool接続済み）／Instagram も otoku_mania_jp に改名（表示名「お得マニア｜Amazon・楽天セール速報」）。X は無料プランで接続不可のため保留。
+  - 楽天アフィリエイトID: 5a51877d.b041dad3.5a51877e.52f0c3f6（リンク = https://hb.afl.rakuten.co.jp/hgc/<ID>/?pc=<URLエンコードした楽天URL>）
   - AmazonトラッキングID: fpsgearlab-22（リンク = https://www.amazon.co.jp/dp/<ASIN>?tag=fpsgearlab-22）
   - 開始条件（ユーザー待ち）: X をMetricoolに接続／楽天アフィリエイトID／IGプロフにリンク集／アソシエイト・セントラルの「ウェブサイトとモバイルアプリ」に X・Instagram のURLを登録。
   - 画像はオリジナルで作る（Amazonの商品画像は使わない）。必ず #PR と「Amazonのアソシエイトとして適格販売により収入を得ています」。IGは「プロフのリンクから」誘導、Xはリンク直貼り。
