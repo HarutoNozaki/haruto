@@ -18,7 +18,7 @@
    - 1話目(10:00公開): 当日17:00 / 翌日12:00 / 翌々日20:00
    - 2話目(16:00公開): 当日18:00 / 翌日13:00 / 翌々日20:30
    （毎日 12:00,13:00=2本目 / 17:00,18:00=1本目 / 20:00,20:30=3本目 で同じ時刻に重ならない）
-   - 説明: フック1行 / `▼フル版はこちら` + 本編URL / `音声：VOICEVOX:青山龍星` / `#shorts #もしも #アニメ #雑学` ほか
+   - 説明: フック1行（答えは書かない）/ `▼答えはフル版で` + 本編URL / `毎日10時・16時に新しいもしもを公開中！チャンネル登録はこちら https://www.youtube.com/channel/UCHMqS5In3yzOJ8whZerPmZA?sub_confirmation=1` / `音声：VOICEVOX:青山龍星` / `#shorts #もしも #アニメ #雑学` ほか
    - タイトル末尾 `#shorts #もしも`、firstCommentText `フル版はこちら👉 <本編URL>`
    - type short, privacy public, category EDUCATION, madeForKids false, isAiGeneratedContent false
 
@@ -35,6 +35,10 @@
 ### B2. 台本・絵
 - 似た型の過去回 `pipeline/episodes/<ep>/` をコピーして新しいフォルダ `pipeline/episodes/<slug>/`。
 - `audio/lines.txt` 32〜40行（3〜4.5分）。**1行目は必ず「もしも、〇〇したら、何が起きる？」**。
+- **登録者・本編再生を増やす工夫（ユーザー指示: 全部入れる）**:
+  - 2〜3行目で一番の結論・オチを少しだけ見せる（例「最後には、まさかの結末が…」「答えは、想像の100倍ヤバかった」）。最初の30秒で離脱させない。
+  - 最後から2行目あたりで次回予告: 1話目は「次は今日16時、〇〇の話」（2話目のテーマ）、2話目は「明日も10時に新しいもしもを公開。チャンネル登録して待っててね」。
+  - 途中で答えを言う前に「答えは、このあとすぐ」など、続きが気になる一言を入れる。
 - 冒頭の絵はその話で一番衝撃的な場面。背景・色・キャストを過去回と変える（街に5人並ぶ冒頭は禁止）。
 - `build_tl.py` の SECTION（話の区切り行）、`scenes.mjs`（各行の絵）、`sfx.py`、`thumb.mjs` を書き換え。キャラはオリジナル（takeru, misaki ほか）。
 - 読みが怪しい語（数字+単位、人名、難読語）は `tts.py` の FIX に追加。
@@ -47,13 +51,13 @@
 4. `node thumb.mjs`（1280x720、白文字に白フチを付けない）→ 目で確認
 5. 本編圧縮: `bash pipeline/short/compress_main.sh out/<slug>-end.mp4 out/<slug>-up.mp4`（7.3MB 未満であること）
 6. ショート3本: `pipeline/short/configs/shorts/<x>.json` を参考に config を作り `python3 pipeline/short/mkshort.py cfg.json`
-   （1本目は冒頭行+一番盛り上がる区間、各40〜58秒）
+   （**ショートは予告編にする**: 冒頭行＋盛り上がる区間で、答え・結果・オチの直前で切る。最後に自動で「続きは本編で！＋もしもアニメ研究所 毎日10時・16時＋チャンネル登録」のカード4.3秒と声が付く。`outro_text` で「答えは本編で！」「結果は本編で！」などに変える。各25〜50秒）
 7. TikTok: `python3 pipeline/short/tiktok_split.py audio/timeline.json out/<slug>-main.mp4 out/tiktok "<話のタイトル短縮>"` で長さに応じたパート数のconfigを自動作成（約65秒ずつ、余り20秒以上は独立パート、20秒未満は前にくっつける）。各configを mkshort.py で書き出し、ffprobe で長さを確認。パート数 = 予約するTikTok本数。
 8. 全ファイルを Drive「YouTube投稿」(1r98g3kOhxtEOwTsZ38LZ7r5Qlpe8DOS9) へ `create_file`（base64Content は `sha256:<hex>:<絶対パス>`、disableConversionToGoogleType true）。
 
 ### B4. 予約（明日の日付）
 - YouTube本編: 1話目 **10:00**、2話目 **16:00**。type video, public, EDUCATION, madeForKids false, isAiGeneratedContent false,
-  videoThumbnailUrl（サムネ Drive）, 説明（要約 / 目次=チャプター / 出典 / 音声：VOICEVOX:青山龍星 / ハッシュタグ）, タグ, firstCommentText（問いかけ）。
+  videoThumbnailUrl（サムネ Drive）, 説明（要約 / 目次=チャプター / 「毎日10時・16時に新しいもしもを公開中！」＋登録リンク / 出典 / 音声：VOICEVOX:青山龍星 / ハッシュタグ）, タグ, firstCommentText（問いかけ＋「毎日10時・16時更新！登録して待っててね」）。
 - TikTok（本編と同じ日）: 1話目 10:30 から1時間おき（10:30/11:30/12:30/…）、2話目 16:30 から1時間おき（16:30/17:30/18:30/…）。
   キャプション `【PartN】フック 続きはPartN+1（今日HH時）#もしも #アニメ #雑学 …`、最終パートは「あなたならどうする？コメントで教えて」。
   tiktokData.title 必須, privacyOption PUBLIC_TO_EVERYONE, isAigc false。
@@ -69,6 +73,7 @@
    30〜55秒、1秒目に結論か一番強い絵、テロップ大きく、最後にコメント誘導。ナレーションは VOICEVOX（青山龍星以外の声も可）。
    本編ショートとは見た目（背景・色・字幕位置）をはっきり変える。Shorts UI に隠れないよう重要な文字は y 300〜1400。
 4. 6.4MB 以下に圧縮 → Drive → 予約: YouTube short 翌日 **14:00**（タイトル末尾 #shorts、説明に出典・音声クレジット）、TikTok 翌日 **18:00**（キャプション＋ハッシュタグ、tiktokData.title）。
+   最後の1〜2秒は「保存して友だちに教えてね」「フォローで毎日雑学」など登録・保存の一言を必ず入れる。
 5. 完成報告に「バズショート: タイトル」を1行足し、動画も SendUserFile で送る。翌日以降、再生数を getAnalytics 系で見られたら バズショートログ に追記。
 
 ### B5. 記録と報告（C の後に実行）

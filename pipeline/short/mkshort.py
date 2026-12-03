@@ -30,11 +30,20 @@ for i, (a, b) in enumerate(segs):
     run('-ss', str(a), '-i', C['src'], '-t', str(d), '-vf', 'crop=1676:950:122:0,scale=1020:578', '-af', f'afade=t=in:d=0.05,afade=t=out:st={d-0.12}:d=0.12', '-r', '30', '-c:v', 'libx264', '-preset', 'fast', '-crf', '17', '-c:a', 'pcm_s16le', '-ar', '48000', '-ac', '2', p)
 open(f'{W}/list.txt', 'w').write(''.join(f"file '{os.path.abspath(p)}'\n" for p in lst))
 run('-f', 'concat', '-safe', '0', '-i', f'{W}/list.txt', '-c', 'copy', f'{W}/cat.mkv')
-vb = int((6.3e6 * 8 / off - 130e3) / 1000)
 sc = C.get('scale', 1080)
+OD = 4.3 if C.get('outro', True) else 0   # 最後に「続きは本編で＋チャンネル登録」カード（ショート用。TikTokパートは outro:false）
+vb = min(2500, int((6.3e6 * 8 / (off + OD) - 130e3) / 1000))
 fc = f"[0:v][1:v]overlay=30:630:shortest=1,subtitles={W}/caps.ass:fontsdir={here}/../fonts,scale={sc}:-2:flags=lanczos,format=yuv420p[v]"
+X = ['-r', '30', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-b:v', f'{vb}k', '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-ac', '2']
+body = f'{W}/body.mp4' if OD else C['out']
 for p in (1, 2):
-    run('-threads', '2', '-loop', '1', '-framerate', '30', '-i', f'{W}/bg.png', '-i', f'{W}/cat.mkv', '-filter_complex', fc, '-map', '[v]', *(['-an', '-f', 'null'] if p == 1 else ['-map', '1:a', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart']),
-        '-c:v', 'libx264', '-preset', 'slow', '-b:v', f'{min(vb, 2500)}k', '-pass', str(p), '-passlogfile', f'{W}/pass', *(['/dev/null'] if p == 1 else [C['out']]))
+    run('-threads', '2', '-loop', '1', '-framerate', '30', '-i', f'{W}/bg.png', '-i', f'{W}/cat.mkv', '-filter_complex', fc, '-map', '[v]', '-map', '1:a', *X,
+        '-pass', str(p), '-passlogfile', f'{W}/pass', *(['-f', 'null', '/dev/null'] if p == 1 else ['-movflags', '+faststart', body]))
+if OD:  # カードを別に作って、同じ設定のままつなぐ
+    subprocess.run(['node', f'{here}/outro_card.mjs', f'{W}/outro.png', C.get('outro_text', '続きは本編で！')], check=True, cwd=here)
+    run('-loop', '1', '-framerate', '30', '-t', str(OD), '-i', f'{W}/outro.png', '-i', f'{here}/outro_voice.wav', '-filter_complex', f'[0:v]scale={sc}:-2,format=yuv420p[v];[1:a]apad=whole_dur={OD}[a]',
+        '-map', '[v]', '-map', '[a]', '-t', str(OD), *X, f'{W}/outro.mp4')
+    open(f'{W}/l2.txt', 'w').write(f"file '{body}'\nfile '{W}/outro.mp4'\n")
+    run('-f', 'concat', '-safe', '0', '-i', f'{W}/l2.txt', '-c', 'copy', '-movflags', '+faststart', C['out'])
 for p in lst + [f'{W}/cat.mkv']: os.remove(p)
-print(C['out'], round(off, 1), 's', os.path.getsize(C['out']))
+print(C['out'], round(off + OD, 1), 's', os.path.getsize(C['out']))

@@ -22,7 +22,7 @@ if len(parts) > 1 and dur(*parts[-1]) < 20:
 os.makedirs(outdir, exist_ok=True); N = len(parts); res = []
 for i, (a, b) in enumerate(parts, 1):
     cfg = {"src": src, "timeline": tl, "work": f"{outdir}/w{i}", "out": f"{outdir}/part{i}.mp4",
-           "lines": [[a, b]], "title1": title1, "title2": f"Part{i}/{N}", "scale": 720}
+           "lines": [[a, b]], "title1": title1, "title2": f"Part{i}/{N}", "scale": 720, "outro": False}
     p = f"{outdir}/part{i}.json"; json.dump(cfg, open(p, 'w'), ensure_ascii=False)
     res.append((p, a, b, round(dur(a, b), 1)))
 for r in res: print(*r)
