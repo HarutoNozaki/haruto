@@ -100,13 +100,16 @@ import * as ART from './art.mjs';
 const humidifier = (x, y, k, u) => ART.humidifier(ctx, x, y, k, u);
 const jar = (x, y, k, u) => ART.jar(ctx, x, y, k, u);
 const mask = (x, y, k, u) => ART.mask(ctx, x, y, k, u);
+const inner = (x, y, k, u) => ART.inner(ctx, x, y, k, u);
+const gloves = (x, y, k, u) => ART.gloves(ctx, x, y, k, u);
+const blanket = (x, y, k, u) => ART.blanket(ctx, x, y, k, u);
 function crown(x, y, s) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); poly(ctx, [[-120, 60], [-140, -60], [-60, 0], [0, -90], [60, 0], [140, -60], [120, 60]], GOLD, { w: 10 }); for (const cx of [-140, 0, 140]) circ(ctx, cx, cx === 0 ? -100 : -70, 18, RED, { w: 6 }); ctx.restore(); }
 function confetti(u) { for (let i = 0; i < 60; i++) { const x = rnd(i) * W + Math.sin(u * 3 + i) * 40, y = ((rnd(i + 9) * H + u * (500 + rnd(i + 3) * 400)) % (H + 100)) - 50; ctx.save(); ctx.translate(x, y); ctx.rotate(u * 5 + i); ctx.fillStyle = ['#ffd400', '#ff2436', '#2fa0ff', '#ffffff', '#3ddc84'][i % 5]; ctx.fillRect(-12, -6, 24, 12); ctx.restore(); } }
 
 const RANK = [
-  { n: 3, th: 3, brand: 'Troston', name: '卓上加湿器', art: (u) => humidifier(0, 0, 1.0, u), badge: ['デスク', 'にも◎'], good: ['USBで動いて', '枕元に置ける'], bad: ['水の入れかえは', 'こまめにね'] },
-  { n: 2, th: 2, brand: '大洋製薬', name: '白色ワセリン', art: (u) => jar(0, 0, 0.95, u), badge: ['1個で', '全身'], good: ['大容量で唇も手も', 'かかともこれ一つ'], bad: ['べたつくから', 'ほんの少しでOK'] },
-  { n: 1, th: 1, brand: 'のどぬーる', name: 'ぬれマスク', art: (u) => mask(0, 0, 0.95, u), badge: ['寝ながら', 'ケア'], good: ['寝てる間に', 'のどをしっとり'] },
+  { n: 3, th: 3, brand: '裏起毛', name: 'あったかインナー', art: (u) => inner(0, 0, 0.95, u), badge: ['1枚で', 'ポカポカ'], good: ['1枚着るだけで', 'ポカポカ'], bad: ['汗をかくと', '冷えるので注意'] },
+  { n: 2, th: 2, brand: 'スマホOK', name: '防寒手袋', art: (u) => gloves(0, 0, 0.9, u), badge: ['はめた', 'まま操作'], good: ['手袋のまま', 'スマホ操作できる'], bad: ['サイズは', 'ぴったりを選ぶ'] },
+  { n: 1, th: 1, brand: '冬の最終兵器', name: '電気毛布', art: (u) => blanket(0, 0, 0.95, u), badge: ['1時間', '1〜2円'], good: ['電気代は1時間', '1〜2円ほど'] },
 ];
 const PLAN = ['hook', [0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], 'end'];
 let SHAKE = 0;
@@ -114,14 +117,14 @@ const S = PLAN.map((p, i) => (u, t) => {
   if (p === 'hook') {
     bg(t, 'hook');
     for (const [fx, fy, c, o] of [[160, 1420, '#ff4fd8', 0], [930, 1380, '#ffe600', 0.5], [560, 1500, '#4fe3ff', 0.9]]) firework(fx, fy, 170, u + o, c);
-    big('乾燥', W / 2, 300, 340, RED, { rot: -0.03, k: slam(u, 0) });
-    big('しなさすぎて', W / 2, 560, 140, RED, { rot: -0.03, k: slam(u, 0.25) });
+    big('寒さ', W / 2, 300, 340, RED, { rot: -0.03, k: slam(u, 0) });
+    big('消えすぎて', W / 2, 560, 140, RED, { rot: -0.03, k: slam(u, 0.25) });
     big('逆に怖くなる', W / 2, 760, 170, RED, { rot: -0.03, k: slam(u, 0.5) });
     const g = 1 + 0.05 * Math.sin(u * 14); big('神商品', W / 2, 1030, 270 * g, GOLD, { rot: -0.03, k: slam(u, 0.85, 0.2) });
     big('挙げてくw', W / 2 + 120, 1250, 130, WHITE, { rot: -0.05, k: pop(u, 1.15) });
     if (u >= 0.85 && u < 1.15) SHAKE = 26 * (1 - (u - 0.85) / 0.3);
     const ks = pop(u, 1.3); if (ks > 0) { ctx.save(); ctx.translate(0, (1 - ks) * 500); shocked(300, 1870, 1.05, u); ctx.restore(); }
-    [[700, 1560, (uu) => humidifier(0, 0, 0.42, uu)], [920, 1620, (uu) => jar(0, 0, 0.36, uu)], [760, 1800, (uu) => mask(0, 0, 0.36, uu)]].forEach(([x, y, f], j) => { const k = pop(u, 1.5 + j * 0.12); if (k > 0) { burst(x, y, 130 * k, t + j, WHITE, '#fff7d6'); ctx.save(); ctx.translate(x, y + Math.sin(u * 6 + j) * 8); ctx.scale(k, k); f(u); ctx.restore(); } });
+    [[700, 1560, (uu) => inner(0, 0, 0.36, uu)], [920, 1640, (uu) => gloves(0, 0, 0.34, uu)], [760, 1810, (uu) => blanket(0, 0, 0.34, uu)]].forEach(([x, y, f], j) => { const k = pop(u, 1.5 + j * 0.12); if (k > 0) { burst(x, y, 130 * k, t + j, WHITE, '#fff7d6'); ctx.save(); ctx.translate(x, y + Math.sin(u * 6 + j) * 8); ctx.scale(k, k); f(u); ctx.restore(); } });
     return;
   }
   if (p === 'end') {

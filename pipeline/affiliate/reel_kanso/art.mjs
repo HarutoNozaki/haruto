@@ -99,3 +99,78 @@ export function mask(ctx, x, y, s, u) {
   for (let i = 0; i < 3; i++) { const dx = [-190, 0, 190][i], dy = 190 + 8 * Math.sin(u * 4 + i); path(ctx, () => { ctx.moveTo(dx, dy - 34); ctx.bezierCurveTo(dx + 26, dy, dx + 20, dy + 22, dx, dy + 22); ctx.bezierCurveTo(dx - 20, dy + 22, dx - 26, dy, dx, dy - 34); }, rg(ctx, dx - 6, dy, 2, 30, [[0, '#bfeaff'], [1, '#1e9be6']]), INK, 6); }
   ctx.restore();
 }
+
+// 裏起毛あったかインナー: 長袖シャツ（黒）＋えり・袖口から見える起毛（ベージュのもこもこ）＋湯気
+export function inner(ctx, x, y, s, u) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); shadow(ctx, 230, 250);
+  const body = () => { ctx.moveTo(-110, -200); ctx.quadraticCurveTo(0, -160, 110, -200); ctx.lineTo(200, -160); ctx.lineTo(320, 120); ctx.lineTo(240, 150); ctx.lineTo(150, -30); ctx.lineTo(150, 210); ctx.lineTo(-150, 210); ctx.lineTo(-150, -30); ctx.lineTo(-240, 150); ctx.lineTo(-320, 120); ctx.lineTo(-200, -160); ctx.closePath(); };
+  path(ctx, body, lg(ctx, -320, 0, 320, 0, [[0, '#1a1d24'], [0.35, '#3b4150'], [0.6, '#2a2f3a'], [1, '#12141a']]));
+  // 起毛（えり・袖口・すそ）
+  const fluff = (cx, cy, rx, ry) => { for (let i = 0; i < 14; i++) { const a = i / 14 * 6.28; path(ctx, () => ctx.arc(cx + Math.cos(a) * rx, cy + Math.sin(a) * ry, 16, 0, 7), '#f0dcc0', null); } path(ctx, () => ctx.ellipse(cx, cy, rx, ry, 0, 0, 7), '#e8cfae', null); };
+  fluff(0, -185, 95, 22); fluff(280, 135, 40, 18); fluff(-280, 135, 40, 18);
+  path(ctx, () => { ctx.moveTo(-110, -200); ctx.quadraticCurveTo(0, -150, 110, -200); }, null, INK, 10);
+  // ニットのリブ線・ツヤ
+  ctx.save(); ctx.beginPath(); body(); ctx.clip(); ctx.strokeStyle = 'rgba(255,255,255,0.07)'; ctx.lineWidth = 6; for (let k = -300; k < 320; k += 22) { ctx.beginPath(); ctx.moveTo(k, -220); ctx.lineTo(k, 220); ctx.stroke(); } ctx.restore();
+  gloss(ctx, -110, -120, 26, 280, 0.35);
+  // 胸元の「ポカポカ」マーク
+  ctx.save(); ctx.translate(0, 40); const p = 1 + 0.08 * Math.sin(u * 6); ctx.scale(p, p);
+  path(ctx, () => ctx.arc(0, 0, 70, 0, 7), rg(ctx, 0, 0, 5, 75, [[0, '#ffe680'], [1, '#ff7a00']]), INK, 8);
+  for (let i = 0; i < 3; i++) path(ctx, () => { ctx.moveTo(-28 + i * 28, 30); ctx.bezierCurveTo(-48 + i * 28, 5, -8 + i * 28, -10, -28 + i * 28, -35); }, null, '#fff', 9);
+  ctx.restore();
+  // 湯気
+  for (let i = 0; i < 4; i++) { const q = (u * 0.6 + i / 4) % 1; ctx.globalAlpha = (1 - q) * 0.9; path(ctx, () => { const xx = -90 + i * 60; ctx.moveTo(xx, -230 - q * 100); ctx.bezierCurveTo(xx + 22, -255 - q * 100, xx - 22, -280 - q * 100, xx, -305 - q * 100); }, null, '#ffffff', 11); }
+  ctx.globalAlpha = 1; ctx.restore();
+}
+
+// スマホ対応防寒手袋: 赤いニット手袋（指先に黒い導電パッチ）がスマホを持つ
+export function gloves(ctx, x, y, s, u) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); shadow(ctx, 240, 240);
+  // スマホ
+  ctx.save(); ctx.rotate(-0.12);
+  path(ctx, () => ctx.roundRect(-110, -230, 220, 420, 34), lg(ctx, -110, 0, 110, 0, [[0, '#2a2d33'], [1, '#0e0f12']]));
+  const sc = lg(ctx, 0, -210, 0, 170, [[0, '#4fc3ff'], [1, '#7b5cff']]); path(ctx, () => ctx.roundRect(-94, -212, 188, 384, 22), sc, null);
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) path(ctx, () => ctx.roundRect(-74 + c * 56, -180 + r * 64, 40, 40, 10), ['#ffd400', '#ff4f6d', '#3ddc84', '#ffffff'][(r + c) % 4], null);
+  // タップの波紋
+  const q = (u * 1.2) % 1; ctx.globalAlpha = 1 - q; path(ctx, () => ctx.arc(-20, -40, 20 + q * 50, 0, 7), null, '#fff', 6); ctx.globalAlpha = 1;
+  gloss(ctx, -80, -200, 18, 330, 0.3);
+  ctx.restore();
+  // 手袋（右手・人差し指でタップ）
+  const knit = lg(ctx, 0, -60, 0, 260, [[0, '#ff4a4a'], [1, '#b3121f']]);
+  const tap = Math.sin(u * 7.5) * 8;
+  path(ctx, () => { ctx.moveTo(60, 260); ctx.lineTo(40, 110); ctx.quadraticCurveTo(-10, 60, -30, -30 + tap); ctx.quadraticCurveTo(-20, -70 + tap, 10, -50 + tap); ctx.quadraticCurveTo(40, 20, 80, 50); ctx.lineTo(120, 20); ctx.quadraticCurveTo(170, 10, 180, 60); ctx.quadraticCurveTo(220, 60, 225, 110); ctx.quadraticCurveTo(255, 120, 250, 170); ctx.quadraticCurveTo(240, 230, 210, 260); ctx.closePath(); }, knit);
+  // 導電パッチ
+  path(ctx, () => ctx.ellipse(-12, -45 + tap, 24, 18, -0.4, 0, 7), '#2b2a29', null);
+  // ニット模様・袖口リブ
+  ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 5; for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.moveTo(70 + k * 30, 140); ctx.lineTo(80 + k * 30, 250); ctx.stroke(); }
+  path(ctx, () => ctx.roundRect(40, 230, 190, 60, 18), lg(ctx, 0, 230, 0, 290, [[0, '#ffffff'], [1, '#e3e3e3']]), INK, 8);
+  for (let k = 55; k < 225; k += 16) path(ctx, () => { ctx.moveTo(k, 236); ctx.lineTo(k, 284); }, null, 'rgba(0,0,0,0.15)', 4);
+  // 雪
+  for (let i = 0; i < 6; i++) { const yy = ((u * 80 + i * 70) % 420) - 260; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-230 + i * 90, yy, 9, 0, 7); ctx.fill(); }
+  ctx.restore();
+}
+
+// 電気毛布: たたんだチェック柄の毛布＋コントローラー＋ぬくぬく熱波
+export function blanket(ctx, x, y, s, u) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); shadow(ctx, 215, 300);
+  // 熱のゆらぎ
+  for (let i = 0; i < 3; i++) { const q = (u * 0.7 + i / 3) % 1; ctx.globalAlpha = (1 - q) * 0.9; path(ctx, () => { ctx.moveTo(-200, -160 - q * 120); for (let k = -200; k <= 200; k += 50) ctx.quadraticCurveTo(k + 25, -185 - q * 120, k + 50, -160 - q * 120); }, null, '#ffb347', 10); }
+  ctx.globalAlpha = 1;
+  // 毛布（3段重ね）
+  const cols = [['#ff9a6b', '#e2563a'], ['#ffc27a', '#f08a3c'], ['#ff9a6b', '#e2563a']];
+  for (let i = 2; i >= 0; i--) {
+    const yy = -110 + i * 100;
+    path(ctx, () => ctx.roundRect(-290, yy, 580, 110, 50), lg(ctx, 0, yy, 0, yy + 110, [[0, cols[i][0]], [1, cols[i][1]]]));
+    ctx.save(); ctx.beginPath(); ctx.roundRect(-290, yy, 580, 110, 50); ctx.clip();
+    ctx.fillStyle = 'rgba(255,255,255,0.22)'; for (let k = -290; k < 290; k += 70) ctx.fillRect(k, yy, 22, 110); ctx.fillStyle = 'rgba(120,30,0,0.18)'; ctx.fillRect(-290, yy + 45, 580, 18);
+    ctx.restore(); path(ctx, () => ctx.roundRect(-290, yy, 580, 110, 50), null);
+  }
+  gloss(ctx, -240, -100, 200, 24, 0.5);
+  // コード＋コントローラー
+  path(ctx, () => { ctx.moveTo(270, 120); ctx.bezierCurveTo(360, 160, 330, 230, 250, 240); }, null, INK, 12);
+  ctx.save(); ctx.translate(230, 240); ctx.rotate(-0.25);
+  path(ctx, () => ctx.roundRect(-55, -40, 110, 80, 18), lg(ctx, 0, -40, 0, 40, [[0, '#ffffff'], [1, '#cfd5dc']]));
+  const on = 0.5 + 0.5 * Math.sin(u * 5); ctx.save(); ctx.shadowColor = '#ff3b3b'; ctx.shadowBlur = 25 * on; path(ctx, () => ctx.arc(-25, 0, 11, 0, 7), '#ff3b3b', INK, 4); ctx.restore();
+  path(ctx, () => ctx.roundRect(0, -14, 36, 28, 8), '#e6eaef', INK, 4);
+  ctx.restore();
+  ctx.restore();
+}
