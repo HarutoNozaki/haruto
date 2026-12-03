@@ -60,13 +60,15 @@ YouTubeチャンネル「もしもアニメ研究所」の動画を作り、Metr
 - キャラはオリジナル（takeru, misaki）。参考チャンネルのキャラを真似しない。
 
 ## 投稿済みの話
-（直前の型を見て次の型を決める。宝くじの次は 対決型→クイズ型→時系列型→…）
+（直前の型を見て次の型を決める。サンタ(クイズ型)の次は 時系列型→ランキング型→物語型→…）
 | 話 | YouTube本編 | 公開日 | 型 |
 |---|---|---|---|
 | 給料が全員同じになったら | l045ZC1dAW8 | 12/2 | 時系列型 |
 | 税金がゼロになったら | ao621i3SumE | 12/3 | 時系列型 |
 | スマホが消えたら | (12/3 17:00 予約) | 12/3 | ランキング型 |
 | 宝くじ7億円当たった男の1年後 | (12/3 18:00 予約, uuid -7214483373703608699, 本編Drive 1bz71ePcC3-3YWbgps4jPKTIBBK356hhg) | 12/3 | 物語型 |
+| 週休4日が当たり前になったら | (12/4 10:00 予約) | 12/4 | 対決型 |
+| サンタが本当にいたら | (12/4 16:00 予約) | 12/4 | クイズ型 |
 
 ## Drive ID（スマホ回）
 - shorts: 1QCXG28_gLDqCFpdW6Nvj5R5HdKb-6F6t / 1SUBq5B49vT7dzVluEiBoT-rjqNEIXKb5 / 1YketiFvMz42J1-FbCq3P9tVpoa1-Tx7h
@@ -91,17 +93,18 @@ YouTubeチャンネル「もしもアニメ研究所」の動画を作り、Metr
 ## 自動制作ログ（AUTOPILOT が追記）
 | 公開日 | 話 | 型 | 本編uuid | 本編/サムネ Drive | ショート Drive ①②③ | TikTok Drive |
 |---|---|---|---|---|---|---|
+| 12/4 10:00 | 週休4日が当たり前になったら（ショート文言: ①週休3日を試した会社 売上が約4割アップ！？ ②週休4日の世界で 得する人ベスト3 ③週休4日で 実は損する人たち…） | 対決型 | -4365213410367946725 | 1bm_YYFEXp30BcjDeynNJRib34P-8sO97 / 1ILMyNFJg0yamdY6dCHwJIle-GjRG_R8T | 1MIwnwVQpGkAwue09Ntrv2mb5uu23WL6f / 1XdpZSOIfrS1X__NhRXJrmuGpFkxxYQtr / 1vFfrYg_izwvhYqOrJym8GzB0u9f4l9BI | 1osaAdtRpDcG8RSbaKYv_tR0LmSlJf-eA / 1CCeZBIn9OxcGl07vGRUgaiwR1CNQ9fdr / 1uUdV_MmiQYTbRw6oSMou3IaXgT5HX--E (予約済) |
+| 12/4 16:00 | サンタが本当にいたら（ショート文言: ①1秒で何軒まわる？ ②合計の重さがヤバい… ③サンタを本気で追う組織が実在する！？） | クイズ型 | 1215519055421655062 | 16n0PkTksbQXQZiZFXb1exd7_0CUUBTlS / 1m-GHx0NwvBaeTgnxDjWZGROH_3XnhDnJ | 1A0nA8M6yEUZfyEiD2z2ovOa-ZOS66IH6 / 1wEWu_3vRdZeFdb8aRmk3lKyIG5KnopMe / 1U7dX6bsi4WArFJAeHy1dR9kUMuUrteG5 | 1gaYMoWOzYfffA6hno9xtfT8TGPb7Hh4m / 1Bt0XYr4Yiet_yBuDGeYJ7WwvGfy6nQHr / 1W-dKgOdXpAAKwwrBnDDrfyPOv_kzmwdY (予約済) |
 
 ## バズショートログ（AUTOPILOT が追記）
 | 公開日 | タイトル | 型 | 参考にした傾向 | 再生数 |
 |---|---|---|---|---|
 | 12/4 | 1円玉を作るのに何円かかる？雑学3選 (Drive 1JNrsVf7Mt3-q971s1mKISiCtgDhVincF, YT uuid 463417213915647080 14:00 / TT uuid -5017615346725796812 18:00) | クイズ+雑学3選・25秒・ずんだもん | 1秒目に問い→3択→答え→雑学→コメント誘導 | |
+| 12/5 | 冬にスマホの充電が急に減る本当の理由 (Drive 1_ELspncAM0sDetQLCnA6wyMCyEY7HIQA, YT uuid -148960682430674771 14:00 / TT uuid 297277599524341183 18:00) | 知らないと損・理由解説・41秒・ずんだもん・水色雪背景 | 季節の困りごと→原因→NG行動（カイロ）で保存したくなる型 | |
 
 ## テーマ候補（願望系「あったらいいな」のもしも。使ったら消して投稿済みへ）
-- もしも週休4日が当たり前になったら（ユーザー案）
 - もしも満員電車がなくなったら
 - もしも家賃がタダになったら
 - もしも学校のテストがなくなったら
 - もしも1日が30時間になったら
 - もしも全国どこでも新幹線が10分で行けたら
-| 12/5 | 冬にスマホの充電が急に減る本当の理由 (Drive 1_ELspncAM0sDetQLCnA6wyMCyEY7HIQA, YT uuid -148960682430674771 14:00 / TT uuid 297277599524341183 18:00) | 知らないと損・理由解説・41秒・ずんだもん・水色雪背景 | 季節の困りごと→原因→NG行動（カイロ）で保存したくなる型 | |

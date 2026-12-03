@@ -1,6 +1,8 @@
 # Build a <=7.3MB vertical Short from a main video.  usage: python3 mkshort.py config.json
 import json, subprocess, sys, os
-C = json.load(open(sys.argv[1])); T = json.load(open(C['timeline'])); Ls = T['lines']; W = C['work']; os.makedirs(W, exist_ok=True)
+C = json.load(open(sys.argv[1]))
+for _k in ('src', 'timeline', 'work', 'out'): C[_k] = os.path.abspath(C[_k])
+T = json.load(open(C['timeline'])); Ls = T['lines']; W = C['work']; os.makedirs(W, exist_ok=True)
 segs = [(max(0, Ls[a - 1]['start'] - 0.35), min(T['duration'], Ls[b - 1]['end'] + 0.35)) for a, b in C['lines']]
 def ts(t): return f"{int(t//3600)}:{int(t%3600//60):02d}:{t%60:05.2f}"
 ev, off = [], 0

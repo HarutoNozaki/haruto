@@ -1,0 +1,5 @@
+out/
+audio/*.wav
+audio/q*.json
+audio/tl_dump.json
+audio/cues.json

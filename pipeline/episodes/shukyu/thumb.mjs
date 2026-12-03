@@ -1,0 +1,21 @@
+import fs from 'node:fs';
+import * as L from './lib2.mjs';
+const { createCanvas, W, H, INK, rrect, text, guy, dotsBg, circ } = L;
+const canvas = createCanvas(W, H), ctx = canvas.getContext('2d');
+dotsBg(ctx, '#ffd0e0', '#ffb3cc', 0);
+// week strip
+const D = ['月', '火', '水', '木', '金', '土', '日'];
+ctx.save(); ctx.translate(990, 70); ctx.rotate(0.02);
+D.forEach((d, i) => { const off = i >= 3; rrect(ctx, i * 128, 0, 116, 170, 16, off ? '#e0493b' : '#ffffff', { w: 6 }); text(ctx, d, i * 128 + 58, 55, { size: 60, color: off ? '#fff' : INK, outline: null }); text(ctx, off ? '休' : '仕', i * 128 + 58, 125, { size: 54, color: off ? '#ffd23f' : '#8a8f9c', outline: null }); });
+ctx.restore();
+guy(ctx, 'misaki', 1230, 730, 0.9, { pose: 'cheer', face: { eyes: 'closed', mouth: 'wide' } }, 0);
+guy(ctx, 'takeru', 1730, 740, 0.85, { facing: -1, pose: 'shock', face: { eyes: 'shock', mouth: 'wide', sweat: true } }, 0);
+circ(ctx, 1480, 640, 80, '#ffd23f', { w: 7 }); text(ctx, 'VS', 1480, 644, { size: 74, color: '#e0493b', outline: INK, ow: 8 });
+ctx.save(); ctx.translate(90, 80); ctx.rotate(-0.04); rrect(ctx, 0, 0, 300, 110, 20, '#e0493b', { w: 8 }); text(ctx, 'もしも', 150, 56, { size: 76, color: '#ffffff', outline: null }); ctx.restore();
+const big = (s, x, y, size, col, rot = -0.03) => { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.font = `700 ${size}px ZenMaru`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  ctx.lineWidth = size * 0.34; ctx.strokeStyle = INK; ctx.strokeText(s, 0, 0); if (col !== '#ffffff') { ctx.lineWidth = size * 0.16; ctx.strokeStyle = '#ffffff'; ctx.strokeText(s, 0, 0); } ctx.fillStyle = col; ctx.fillText(s, 0, 0); ctx.restore(); };
+big('週休4日', 90, 340, 190, '#e0493b');
+big('になったら', 90, 540, 130, '#ffffff');
+big('得する人', 90, 730, 120, '#ffd23f');
+big('損する人', 90, 910, 120, '#6fa0ff');
+fs.writeFileSync('out/thumb-1920.png', canvas.toBuffer('image/png'));

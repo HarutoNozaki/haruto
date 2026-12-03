@@ -6,12 +6,14 @@ import json, sys, os
 tl, src, outdir, title1 = sys.argv[1:5]; target = float(sys.argv[5]) if len(sys.argv) > 5 else 65.0
 L = json.load(open(tl))['lines']; n = len(L)
 dur = lambda a, b: L[b - 1]['end'] - L[a - 1]['start'] + 0.7   # mkshortは前後0.35秒足す
+total = dur(1, n); np_ = max(1, int(total // 62))
+if total - np_ * 65 < 20: target = total / np_       # 余りが小さい → 全パート均等(62秒以上)に
 parts, a = [], 1
 while a <= n:
-    if dur(a, n) <= 70: parts.append((a, n)); break
+    if dur(a, n) <= max(70, target + 5): parts.append((a, n)); break
     cands = [b for b in range(a, n) if dur(a, b) >= 60]
     if not cands: parts.append((a, n)); break
-    ok = [b for b in cands if 62 <= dur(a, b) <= 70]
+    ok = [b for b in cands if 62 <= dur(a, b) <= max(70, target + 5)]
     b = min(ok or cands[:1], key=lambda b: abs(dur(a, b) - target))
     parts.append((a, b)); a = b + 1
 # 余りが20秒未満なら前にくっつける
