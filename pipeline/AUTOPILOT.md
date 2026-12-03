@@ -1,6 +1,6 @@
 # 毎日の自動制作（無人実行の手順書）
 
-毎日 16:20 (Asia/Tokyo) に新しいセッションが起動し、この手順を上から順に実行する。
+毎日 16:20 (Asia/Tokyo) に予約タスクが届き、この手順を上から順に実行する。
 ユーザーは見ていない前提。質問はしない（判断に迷ったら CLAUDE.md の方針で決める）。
 作業ブランチ: `claude/stickman-video-director-setup-dqcujk`（ここに commit / push する。PRは作らない）。
 
