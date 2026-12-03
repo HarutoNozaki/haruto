@@ -60,7 +60,7 @@ YouTubeチャンネル「もしもアニメ研究所」の動画を作り、Metr
 | 給料が全員同じになったら | l045ZC1dAW8 | 12/2 | 時系列型 |
 | 税金がゼロになったら | (12/3 16:00 予約) | 12/3 | 時系列型 |
 | スマホが消えたら | (12/4 16:00 予約) | 12/4 | ランキング型 |
-| 宝くじ7億円当たった男の1年後 | 制作済み・本編アップ待ち | | 物語型 |
+| 宝くじ7億円当たった男の1年後 | (12/5 16:00 予約, uuid -7214483373703608699, 本編Drive 1bz71ePcC3-3YWbgps4jPKTIBBK356hhg) | 12/5 | 物語型 |
 
 ## Drive ID（スマホ回）
 - shorts: 1QCXG28_gLDqCFpdW6Nvj5R5HdKb-6F6t / 1SUBq5B49vT7dzVluEiBoT-rjqNEIXKb5 / 1YketiFvMz42J1-FbCq3P9tVpoa1-Tx7h
