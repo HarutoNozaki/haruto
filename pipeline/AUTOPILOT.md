@@ -11,7 +11,7 @@
    VOICEVOX: `V=/opt/vv/opt/voicevox_engine`
 
 ## A. 今日公開された本編のショートを予約（最初にやる）
-0. まず今日16:00の本編が公開されたかをユーザーに短く報告（タイトル・URL）。
+0. まず今日16:00の本編が公開されたかをユーザーに短く報告（タイトル・URL）。ショート・TikTokの予約や公開は報告しない（エラー時だけ1行）。
 1. Metricool `getScheduledPosts`（blogId 8503738, Asia/Tokyo, 今日〜3日後）で、CLAUDE.md「自動制作ログ」にある今日公開の本編の状態と publicUrl を確認（ログに無い話は対象外。無ければ B へ）。
    まだ PUBLISHED でなければ `send_later` 15分後に「A を再実行」して、先に B に進む。
 2. 各話のショート3本（Drive に upload 済み。ID は CLAUDE.md の「自動制作ログ」）を予約。重複がないか必ず確認してから。
@@ -63,6 +63,6 @@
 1. CLAUDE.md の「投稿済みの話」表と「自動制作ログ」に、タイトル・型・公開日・uuid・Drive ID（本編/サムネ/ショート3/TikTok）を追記。
 2. `git add -A pipeline CLAUDE.md && git commit` → `git push -u origin claude/stickman-video-director-setup-dqcujk`
 3. 最後の返信（ユーザーのスマホに通知される）は日本語で短く:
-   「明日の予約済み: ①タイトル 10:00 ②タイトル 16:00 / ショート・TikTok 予約済み / 止めたいときは『ストップ』」
+   「明日の予約済み: ①タイトル 10:00 ②タイトル 16:00」（ショート・TikTokの件数は書かない。失敗時だけ書く）
    サムネ2枚と本編2本（圧縮版 out/<slug>-up.mp4、約7MB）を SendUserFile で送る（ユーザー希望: 毎日完成動画を送る）。
 失敗した工程があれば、何が予約できていないかをそのまま書く（成功したふりをしない）。
