@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""暮らしらくナビ (kurashiraku-navi.site) へ「今日の神商品」記事を投稿し、/today 固定ページを更新する。
+"""暮らしらくナビ (kurashiraku-navi.site) へ「今日のおすすめ商品」記事を投稿し、/today 固定ページを更新する。
 使い方: python3 publish.py data/2026-12-04.json
 認証はネットワークプロキシが自動で付ける（スクリプトにパスワードは書かない）。同じ slug は上書き更新。
 """
@@ -8,7 +8,7 @@ import json, sys, os, html, urllib.parse, urllib.request
 B = "https://kurashiraku-navi.site/wp-json/wp/v2"
 AMZ_TAG = "fpsgearlab-22"
 RAKU_ID = "5a51877d.b041dad3.5a51877e.52f0c3f6"
-CAT_NAME = "今日の神商品"
+CAT_NAME = "今日のおすすめ商品"
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -41,6 +41,7 @@ BTN = ("display:block;margin:10px auto;max-width:420px;padding:14px 10px;border-
 DISCLOSURE = ('<p style="font-size:13px;color:#666;border:1px solid #ddd;padding:8px 12px;border-radius:6px;">'
               '<strong>#PR</strong> この記事には広告（アフィリエイトリンク）が含まれます。'
               'Amazonのアソシエイトとして、暮らしらくナビは適格販売により収入を得ています。</p>')
+PRTAG = '<p style="text-align:right;margin:0 0 8px;"><span style="font-size:12px;color:#fff;background:#999;border-radius:4px;padding:2px 8px;">PR・広告を含みます</span></p>'
 
 STYLE = """<style>
 body{background:#fbf4ea radial-gradient(#ecd6bd 1.3px,transparent 1.4px) 0 0/22px 22px fixed !important;}
@@ -52,13 +53,14 @@ body{background:#fbf4ea radial-gradient(#ecd6bd 1.3px,transparent 1.4px) 0 0/22p
 .article h3{border:none!important;padding:0!important;background:none!important}
 .kami-card{background:#fff!important;border-width:0 0 0 6px!important;box-shadow:0 4px 16px rgba(0,0,0,.08)}
 .kami-card a:hover{opacity:.85;transform:translateY(-1px)}
-.footer{background:#3b2f4a!important;color:#fff}
+.footer{background:#3b2f4a!important}.footer,.footer *{color:#fff!important}
+#index-top .widget,.index-top{margin-bottom:16px}
 </style>"""
 TODAY_STYLE = """<style>.page .entry-title,.page .date-tags{display:none!important}</style>"""
 HERO = ('<div style="text-align:center;padding:30px 16px 24px;margin:0 0 22px;border-radius:20px;'
         'background:linear-gradient(135deg,#3b2f4a,#7b4b6a 55%,#e07a5f);color:#fff;box-shadow:0 8px 24px rgba(59,47,74,.3);">'
         "<div style='font-size:14px;letter-spacing:.3em;opacity:.85;'>TODAY'S PICK</div>"
-        '<div style="font-size:34px;font-weight:900;margin:6px 0 8px;">🎁 今日の神商品</div>'
+        '<div style="font-size:clamp(22px,7vw,34px);font-weight:900;margin:6px 0 8px;white-space:nowrap;">🎁 今日のおすすめ商品</div>'
         '<div style="display:inline-block;background:#fff;color:#7b4b6a;font-weight:bold;border-radius:20px;padding:4px 16px;font-size:15px;">{date} 更新</div>'
         '<div style="font-size:14px;margin-top:12px;opacity:.95;">Instagram・Threadsで紹介した商品をまとめています</div></div>')
 
@@ -69,7 +71,7 @@ def item_html(it):
 <div class="kami-card" style="border:2px solid {medal};border-color:{medal};border-radius:14px;padding:16px 18px;margin:22px 0;background:#fffdf6;">
 <p style="margin:0 0 6px;"><span style="background:{medal};color:#fff;font-weight:bold;padding:4px 14px;border-radius:20px;">第{it["rank"]}位</span></p>
 <h3 style="margin:8px 0 10px;font-size:22px;">{E(it["name"])}</h3>
-<p>👍 <strong>ここが神：</strong>{E(it["good"])}</p>
+<p>👍 <strong>ここがおすすめ：</strong>{E(it["good"])}</p>
 <p>⚠️ <strong>注意点：</strong>{E(it["bad"])}</p>
 <p>💡 <strong>選び方のコツ：</strong>{E(it["tip"])}</p>
 <a href="{amazon(it["kw"])}" target="_blank" rel="nofollow sponsored noopener" style="{BTN}background:linear-gradient(#ffd814,#f7ca00);color:#111;">Amazonで最新価格を見る</a>
@@ -79,9 +81,9 @@ def item_html(it):
 
 def post_html(s):
     items = sorted(s["items"], key=lambda x: -x["rank"])  # 3位→1位の順（リールと同じ）
-    body = STYLE + DISCLOSURE + f'<p>{E(s["lead"])}</p>' + "".join(item_html(i) for i in items)
+    body = STYLE + PRTAG + f'<p>{E(s["lead"])}</p>' + "".join(item_html(i) for i in items)
     body += ('<p style="font-size:13px;color:#666;">※価格・在庫は変動します。購入前にリンク先で最新情報をご確認ください。</p>'
-             '<p style="font-size:13px;color:#666;">リール動画の音声：VOICEVOX</p>')
+             '<p style="font-size:13px;color:#666;">リール動画の音声：VOICEVOX</p>') + DISCLOSURE
     return "<!-- wp:html -->\n" + body + "\n<!-- /wp:html -->"
 
 
@@ -90,7 +92,7 @@ def ensure_cat():
     for c in r:
         if c["name"] == CAT_NAME:
             return c["id"]
-    return api("POST", "/categories", {"name": CAT_NAME, "slug": "kami"})["id"]
+    return api("POST", "/categories", {"name": CAT_NAME, "slug": "osusume"})["id"]
 
 
 def upload(path, name):
@@ -105,6 +107,18 @@ def upload(path, name):
     return m["id"]
 
 
+def ensure_widget(sidebar, marker, content):
+    """サイト全体に効く カスタムHTML ウィジェット（marker で自分のものを識別して上書き）。"""
+    content = f"<!-- {marker} -->" + content
+    for w in api("GET", "/widgets?context=edit"):
+        raw = ((w.get("instance") or {}).get("raw") or {})
+        if marker in (raw.get("content") or ""):
+            return api("PUT", f"/widgets/{w['id']}", {"sidebar": sidebar, "instance": {"raw": {"title": "", "content": content}}})
+    w = api("POST", "/widgets", {"id_base": "custom_html", "sidebar": sidebar,
+                                 "instance": {"raw": {"title": "", "content": content}}})
+    return api("PUT", f"/widgets/{w['id']}", {"sidebar": sidebar})  # POSTだけだと使用停止中に入ることがある
+
+
 def upsert(kind, slug, payload):
     r = api("GET", f"/{kind}?slug={slug}&status=publish,draft,private&context=edit")
     if r:
@@ -114,6 +128,10 @@ def upsert(kind, slug, payload):
 
 def main(fn):
     d = json.load(open(fn))
+    # サイト全体のデザイン（トップ・一覧も同じ見た目）＋トップの「今日のおすすめ」バナー
+    ensure_widget("content-top", "kr-style", STYLE)
+    ensure_widget("index-top", "kr-banner", '<a href="/today/" style="text-decoration:none;">'
+                  + HERO.format(date=d["date"].replace("-", "/")).replace("紹介した商品をまとめています", "紹介した商品はこちら ▶") + "</a>")
     cat = ensure_cat()
     done = []
     for s in d["sets"]:
@@ -126,16 +144,17 @@ def main(fn):
         print("post", p["id"], p["link"])
 
     # /today 固定ページ: 今日の全セット＋最近の記事一覧
-    parts = [STYLE, TODAY_STYLE, HERO.format(date=d["date"].replace("-", "/")), DISCLOSURE]
+    parts = [STYLE, TODAY_STYLE, HERO.format(date=d["date"].replace("-", "/")), PRTAG]
     for s, p in done:
         parts.append(f'<h2>{E(s["title"])}</h2>')
         items = sorted(s["items"], key=lambda x: -x["rank"])
         parts += [item_html(i) for i in items]
         parts.append(f'<p style="text-align:right;"><a href="{p["link"]}">→ くわしい記事を読む</a></p>')
     recent = api("GET", f"/posts?categories={cat}&per_page=10")
-    parts.append("<h2>過去の神商品まとめ</h2><ul>" + "".join(
+    parts.append("<h2>過去のおすすめ商品</h2><ul>" + "".join(
         f'<li><a href="{r["link"]}">{r["title"]["rendered"]}</a></li>' for r in recent) + "</ul>")
-    pg = upsert("pages", "today", {"title": "今日の神商品", "status": "publish",
+    parts.append(DISCLOSURE)
+    pg = upsert("pages", "today", {"title": "今日のおすすめ商品", "status": "publish",
                                    "content": "<!-- wp:html -->\n" + "".join(parts) + "\n<!-- /wp:html -->"})
     print("page", pg["id"], pg["link"])
 
