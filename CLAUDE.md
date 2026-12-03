@@ -99,8 +99,8 @@ YouTubeチャンネル「もしもアニメ研究所」の動画を作り、Metr
 ## 自動制作ログ（AUTOPILOT が追記）
 | 公開日 | 話 | 型 | 本編uuid | 本編/サムネ Drive | ショート Drive ①②③ | TikTok Drive |
 |---|---|---|---|---|---|---|
-| 12/4 10:00 | 週休4日が当たり前になったら（ショート文言: ①週休3日を試した会社 売上が約4割アップ！？ ②週休4日の世界で 得する人ベスト3 ③週休4日で 実は損する人たち…） | 対決型 | -4365213410367946725 | 1bm_YYFEXp30BcjDeynNJRib34P-8sO97 / 1ILMyNFJg0yamdY6dCHwJIle-GjRG_R8T | 1MIwnwVQpGkAwue09Ntrv2mb5uu23WL6f / 1XdpZSOIfrS1X__NhRXJrmuGpFkxxYQtr / 1vFfrYg_izwvhYqOrJym8GzB0u9f4l9BI | 1osaAdtRpDcG8RSbaKYv_tR0LmSlJf-eA / 1CCeZBIn9OxcGl07vGRUgaiwR1CNQ9fdr / 1uUdV_MmiQYTbRw6oSMou3IaXgT5HX--E (予約済) |
-| 12/4 16:00 | サンタが本当にいたら（ショート文言: ①1秒で何軒まわる？ ②合計の重さがヤバい… ③サンタを本気で追う組織が実在する！？） | クイズ型 | 1215519055421655062 | 16n0PkTksbQXQZiZFXb1exd7_0CUUBTlS / 1m-GHx0NwvBaeTgnxDjWZGROH_3XnhDnJ | 1A0nA8M6yEUZfyEiD2z2ovOa-ZOS66IH6 / 1wEWu_3vRdZeFdb8aRmk3lKyIG5KnopMe / 1U7dX6bsi4WArFJAeHy1dR9kUMuUrteG5 | 1gaYMoWOzYfffA6hno9xtfT8TGPb7Hh4m / 1Bt0XYr4Yiet_yBuDGeYJ7WwvGfy6nQHr / 1W-dKgOdXpAAKwwrBnDDrfyPOv_kzmwdY (予約済) |
+| 12/4 10:00 | 週休4日が当たり前になったら（ショートv2=予告編: ①週休3日を試した会社 結果がヤバい…→結果は本編で ②週休4日で得する人 ベスト3→損する人は本編で ③週休4日で損する人たち 勝負の行方は…→結末は本編で） | 対決型 | -4365213410367946725 | 1bm_YYFEXp30BcjDeynNJRib34P-8sO97 / 1ILMyNFJg0yamdY6dCHwJIle-GjRG_R8T | 1gUYzN1gbRtm58JUzTVSQqxRDew4_hCJ5 / 1Xc7Ne2tSsNte9WJU-EKO7Ly6DMatVwbG / 18ldFkWk20xQ5uYWOfBfrGIa_NsCOb512 | 1osaAdtRpDcG8RSbaKYv_tR0LmSlJf-eA / 1CCeZBIn9OxcGl07vGRUgaiwR1CNQ9fdr / 1uUdV_MmiQYTbRw6oSMou3IaXgT5HX--E (予約済) |
+| 12/4 16:00 | サンタが本当にいたら（ショートv2=予告編: ①サンタが本当にいたら 1秒で何軒まわる？ ②サンタのプレゼント 合計何トン？ ③サンタを本気で追う 組織がある！？ いずれも答えは本編で） | クイズ型 | 1215519055421655062 | 16n0PkTksbQXQZiZFXb1exd7_0CUUBTlS / 1m-GHx0NwvBaeTgnxDjWZGROH_3XnhDnJ | 1cKX881usmubkoH1zfk78NQC0orANY5wF / 1usZR_5iRgMQefRh46Q4N-ak6eMXkyJXh / 1weJFE1dd6e2REKkXWutEab4zQmnv8MFC | 1gaYMoWOzYfffA6hno9xtfT8TGPb7Hh4m / 1Bt0XYr4Yiet_yBuDGeYJ7WwvGfy6nQHr / 1W-dKgOdXpAAKwwrBnDDrfyPOv_kzmwdY (予約済) |
 
 ## バズショートログ（AUTOPILOT が追記）
 | 公開日 | タイトル | 型 | 参考にした傾向 | 再生数 |
