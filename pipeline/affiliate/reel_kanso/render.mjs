@@ -1,43 +1,59 @@
 // アフィリエイト用リール「冬の乾燥がバカらしくなる神アイテム」 縦1080x1920（派手版）。 usage: node render.mjs line 1 2 .. | still t | frames
 import fs from 'node:fs';
-import { createCanvas, GlobalFonts, W, H, INK, lerp, easeOut, easeBack, prog, circ, ell, rrect, line, poly, text } from '../../moshimo/flat.mjs';
+import { createCanvas, GlobalFonts, W, H, INK, person, hairMessy, lerp, easeOut, easeBack, prog, circ, ell, rrect, line, poly, text } from '../../moshimo/flat.mjs';
 const TL = JSON.parse(fs.readFileSync(new URL('./audio/timeline.json', import.meta.url)));
 const LS = TL.lines.map((l, i) => i === 0 ? 0 : l.start - 0.08);
 GlobalFonts.registerFromPath(new URL('./fonts/DelaGothicOne-Regular.ttf', import.meta.url).pathname, 'Dela');
+GlobalFonts.registerFromPath(new URL('./fonts/ZenOldMincho-Black.ttf', import.meta.url).pathname, 'Mincho');
 const FPS = 30, canvas = createCanvas(W, H), ctx = canvas.getContext('2d');
 const RED = '#ff2436', GOLD = '#ffd400', BLUE = '#1e6fd9', WHITE = '#ffffff';
 const lineAt = t => { let i = 0; while (i + 1 < LS.length && t >= LS[i + 1]) i++; return i; };
 const rnd = (k) => { const x = Math.sin(k * 127.1) * 43758.5453; return x - Math.floor(x); };
 
-// 背景: 回転する集中線（シーンごとに配色）＋キラキラ
-const THEME = { hook: ['#ff2436', '#ff7a00'], 3: ['#0b5cd6', '#2fa0ff'], 2: ['#ff7a00', '#ffb300'], 1: ['#c4001d', '#ffcc00'], end: ['#7a1fd6', '#ff3ea5'] };
+// 背景: ぼかした夜の街（1回だけ描いてキャッシュ）＋シーンごとの色味＋ゆっくりズーム
+const THEME = { hook: 'rgba(120,0,20,0.25)', 3: 'rgba(0,70,200,0.30)', 2: 'rgba(200,90,0,0.28)', 1: 'rgba(200,0,30,0.30)', end: 'rgba(110,0,160,0.30)' };
+const CITY = (() => {
+  const c = createCanvas(1300, 2200), g = c.getContext('2d');
+  const sky = g.createLinearGradient(0, 0, 0, 2200); sky.addColorStop(0, '#05060f'); sky.addColorStop(0.6, '#1a1230'); sky.addColorStop(1, '#2a1320'); g.fillStyle = sky; g.fillRect(0, 0, 1300, 2200);
+  const neon = ['#ff2e63', '#ffcc00', '#00e1ff', '#ff7b00', '#b14dff', '#36ff9a'];
+  for (let i = 0; i < 26; i++) {
+    const bw = 120 + rnd(i) * 220, bx = rnd(i + 3) * 1300 - 60, top = 200 + rnd(i + 7) * 900;
+    g.fillStyle = `hsl(${230 + rnd(i + 1) * 40},25%,${8 + rnd(i + 2) * 10}%)`; g.fillRect(bx, top, bw, 2200);
+    for (let wy = top + 30; wy < 2200; wy += 46) for (let wx = bx + 16; wx < bx + bw - 20; wx += 34) if (rnd(wx * 0.13 + wy * 0.07) > 0.45) { g.fillStyle = rnd(wx + wy) > 0.7 ? '#ffe7a8' : '#9fd3ff'; g.globalAlpha = 0.35 + rnd(wx * wy) * 0.6; g.fillRect(wx, wy, 18, 24); }
+    g.globalAlpha = 1;
+    if (rnd(i + 11) > 0.35) { g.fillStyle = neon[i % neon.length]; g.shadowColor = g.fillStyle; g.shadowBlur = 40; g.fillRect(bx + 20, top + 80 + rnd(i + 5) * 500, 40 + rnd(i + 8) * 70, 160 + rnd(i + 9) * 260); g.shadowBlur = 0; }
+  }
+  for (let i = 0; i < 40; i++) { g.fillStyle = neon[i % 6]; g.globalAlpha = 0.5; g.beginPath(); g.arc(rnd(i + 50) * 1300, 1500 + rnd(i + 60) * 700, 20 + rnd(i + 70) * 40, 0, 7); g.fill(); }
+  g.globalAlpha = 1;
+  const out = createCanvas(1300, 2200), o = out.getContext('2d'); o.filter = 'blur(16px)'; o.drawImage(c, 0, 0); return out;
+})();
 function bg(t, th) {
-  const [a, b] = THEME[th]; ctx.fillStyle = a; ctx.fillRect(0, 0, W, H);
-  ctx.save(); ctx.translate(W / 2, 760); ctx.rotate(t * 0.35); ctx.fillStyle = b;
-  for (let i = 0; i < 28; i += 2) { const q = i / 28 * 6.2832, r = (i + 1) / 28 * 6.2832; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(q) * 2600, Math.sin(q) * 2600); ctx.lineTo(Math.cos(r) * 2600, Math.sin(r) * 2600); ctx.fill(); }
-  ctx.restore();
-  const rg = ctx.createRadialGradient(W / 2, 760, 60, W / 2, 760, 700); rg.addColorStop(0, 'rgba(255,255,255,0.55)'); rg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = 'rgba(255,255,255,0.13)'; for (let yy = 0; yy < H; yy += 46) for (let xx = (yy / 46) % 2 ? 23 : 0; xx < W; xx += 46) { const r = 4 + 10 * Math.abs(yy - 760) / 1200; ctx.beginPath(); ctx.arc(xx, yy, r, 0, 7); ctx.fill(); }
-  for (let i = 0; i < 18; i++) { const tw = 0.5 + 0.5 * Math.sin(t * 6 + i * 1.7); star(rnd(i) * W, 200 + rnd(i + 40) * 1500, 10 + 22 * tw, WHITE, tw); }
+  const z = 1 + 0.04 * Math.sin(t * 0.25); ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.drawImage(CITY, -650 + Math.sin(t * 0.2) * 40, -1100); ctx.restore();
+  ctx.fillStyle = THEME[th]; ctx.fillRect(0, 0, W, H);
+  const v = ctx.createRadialGradient(W / 2, H / 2, 300, W / 2, H / 2, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.7)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  // 漂うボケ光
+  for (let i = 0; i < 14; i++) { const x = (rnd(i) * W + t * 20 * (rnd(i + 2) - 0.5)) % W, y = rnd(i + 30) * H, r = 25 + rnd(i + 4) * 45; const gg = ctx.createRadialGradient(x, y, 0, x, y, r); gg.addColorStop(0, 'rgba(255,240,200,0.35)'); gg.addColorStop(1, 'rgba(255,240,200,0)'); ctx.fillStyle = gg; ctx.fillRect(x - r, y - r, 2 * r, 2 * r); }
 }
 function star(x, y, r, col, a = 1) { ctx.save(); ctx.globalAlpha = a; poly(ctx, [[x, y - r], [x + r * 0.22, y - r * 0.22], [x + r, y], [x + r * 0.22, y + r * 0.22], [x, y + r], [x - r * 0.22, y + r * 0.22], [x - r, y], [x - r * 0.22, y - r * 0.22]], col, { stroke: null }); ctx.restore(); }
 // 太い見出し（白フチ＋黒フチ＋影）
-function big(s, x, y, size, col, { rot = 0, k = 1, alpha = 1 } = {}) {
-  if (k <= 0) return; ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k, k);
-  ctx.font = `${size}px Dela`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
-  const ol = size * 0.13, d = Math.max(4, Math.round(size * 0.07));
-  // 外側の白フチ→黒フチ→立体の厚み
-  ctx.lineWidth = ol * 2 + size * 0.12; ctx.strokeStyle = WHITE; for (let i = d; i >= 0; i -= 2) ctx.strokeText(s, i * 0.6, i);
-  ctx.lineWidth = ol * 2; ctx.strokeStyle = INK; for (let i = d; i >= 0; i--) ctx.strokeText(s, i * 0.6, i);
-  ctx.fillStyle = INK; for (let i = d; i > 0; i--) ctx.fillText(s, i * 0.6, i);
-  const G = { [GOLD]: ['#fffbd0', '#ffe03a', '#ff9d00'], [RED]: ['#ff8a8a', '#ff2436', '#b0001a'], [WHITE]: ['#ffffff', '#ffffff', '#d6e4f5'], '#7df9ff': ['#e9ffff', '#7df9ff', '#1fb8ff'] }[col];
-  if (G) { const g = ctx.createLinearGradient(0, -size * 0.5, 0, size * 0.5); g.addColorStop(0, G[0]); g.addColorStop(0.5, G[1]); g.addColorStop(1, G[2]); ctx.fillStyle = g; } else ctx.fillStyle = col;
-  ctx.fillText(s, 0, 0);
-  // てっぺんのハイライト
-  ctx.save(); ctx.beginPath(); ctx.rect(-2000, -size * 0.5, 4000, size * 0.32); ctx.clip(); ctx.globalAlpha = 0.45; ctx.fillStyle = '#fff'; ctx.fillText(s, 0, 0); ctx.restore();
+function big(s, x, y, size, col, { rot = 0, k = 1, alpha = 1, sx = 1 } = {}) {
+  if (k <= 0) return; ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k * sx, k);
+  const gold = col === GOLD; ctx.font = gold ? `${size}px Dela` : `${size}px Mincho`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  const d = Math.max(4, Math.round(size * 0.05));
+  // いちばん外の黒（立体の厚み込み）
+  ctx.strokeStyle = '#000'; ctx.lineWidth = size * (gold ? 0.26 : 0.36); for (let i = d; i >= 0; i -= 2) ctx.strokeText(s, i * 0.4, i);
+  if (!gold) { ctx.strokeStyle = WHITE; ctx.lineWidth = size * 0.17; ctx.strokeText(s, 0, 0); }
+  let g = ctx.createLinearGradient(0, -size * 0.5, 0, size * 0.5);
+  if (gold) [[0, '#fffbe0'], [0.3, '#ffd700'], [0.5, '#a86b00'], [0.56, '#fff3a0'], [0.8, '#ffc400'], [1, '#7a4a00']].forEach(([o, c]) => g.addColorStop(o, c));
+  else if (col === RED) [[0, '#ff5a5a'], [0.45, '#d4001c'], [1, '#4e0008']].forEach(([o, c]) => g.addColorStop(o, c));
+  else if (col === WHITE) [[0, '#ffffff'], [0.6, '#ffffff'], [1, '#c9ced6']].forEach(([o, c]) => g.addColorStop(o, c));
+  else g = col;
+  ctx.fillStyle = g; ctx.fillText(s, 0, 0);
+  if (gold) { ctx.save(); ctx.beginPath(); ctx.rect(-2000, -size * 0.5, 4000, size * 0.22); ctx.clip(); ctx.globalAlpha = 0.6; ctx.fillStyle = '#fff'; ctx.fillText(s, 0, 0); ctx.restore(); }
   ctx.restore();
 }
-const fit = (s, max, w = 960) => Math.min(max, Math.floor(w / (s.length * 1.12)));
+const fit = (s, max, w = 960) => Math.min(max, Math.floor(w / (s.length * 1.08)));
 const slam = (u, t0, d = 0.18) => { const k = prog(u, t0, t0 + d); return k <= 0 ? 0 : lerp(2.6, 1, easeOut(k)); };
 const pop = (u, t0) => easeBack(prog(u, t0, t0 + 0.22));
 // コメント箱（左右からスライドイン）
@@ -64,6 +80,21 @@ function badge(s1, s2, x, y, k, t, col) {
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = WHITE; ctx.font = `${fit(s1, 56, 170)}px Dela`; ctx.fillText(s1, 0, -28); ctx.font = `${fit(s2, 56, 170)}px Dela`; ctx.fillText(s2, 0, 34);
   ctx.restore();
 }
+function firework(x, y, r, t, col) {
+  const p = (t % 1.4) / 1.4; ctx.save(); ctx.globalAlpha = 1 - p; ctx.strokeStyle = col; ctx.lineWidth = 6; ctx.lineCap = 'round';
+  for (let i = 0; i < 16; i++) { const a = i / 16 * 6.2832, r0 = r * p * 0.4, r1 = r * (0.3 + p); ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * r0, y + Math.sin(a) * r0); ctx.lineTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1); ctx.stroke(); }
+  ctx.restore();
+}
+function bolt(x, y, s, rot) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); poly(ctx, [[0, -60], [30, -60], [12, -10], [40, -10], [-14, 70], [2, 10], [-24, 10]], '#ffe600', { w: 7 }); ctx.restore(); }
+const HERO = { top: '#ff8c42', bottom: '#33415c', hair: hairMessy };
+function shocked(x, y, s, u) {
+  const j = Math.sin(u * 40) * 4; ctx.save();
+  person(ctx, { x: x + j, y, scale: s, ...HERO, armF: [2.6, 3.0], armB: [-2.6, -3.0], legF: [0.25, 0], legB: [-0.25, 0], lean: -0.05, face: { eyes: 'shock', mouth: 'wide' } });
+  ctx.restore();
+  for (let i = 0; i < 4; i++) bolt(x + Math.cos(i * 1.6 + u * 3) * 150 * s, y - 330 * s + Math.sin(i * 1.6 + u * 3) * 90 * s, 0.7 * s, i);
+  // 汗
+  ctx.fillStyle = '#7fd0ff'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); const sx = x + 90 * s, sy = y - 330 * s + (u * 60 % 40); ctx.moveTo(sx, sy - 26); ctx.quadraticCurveTo(sx + 20, sy + 6, sx, sy + 14); ctx.quadraticCurveTo(sx - 20, sy + 6, sx, sy - 26); ctx.fill(); ctx.stroke();
+}
 function halo(x, y, r, t) { for (let i = 0; i < 3; i++) { ctx.globalAlpha = 0.25; circ(ctx, x, y, r + 18 * i + 8 * Math.sin(t * 5 + i), WHITE, { stroke: null }); } ctx.globalAlpha = 1; }
 import * as ART from './art.mjs';
 const humidifier = (x, y, k, u) => ART.humidifier(ctx, x, y, k, u);
@@ -82,30 +113,36 @@ let SHAKE = 0;
 const S = PLAN.map((p, i) => (u, t) => {
   if (p === 'hook') {
     bg(t, 'hook');
-    big('冬の乾燥が', W / 2, 380, 130, WHITE, { rot: -0.05, k: slam(u, 0) });
-    big('バカらしくなる', W / 2, 560, 122, GOLD, { rot: -0.05, k: slam(u, 0.35) });
-    const g = 1 + 0.06 * Math.sin(u * 14); big('神アイテム', W / 2, 790, 180 * g, RED, { rot: -0.05, k: slam(u, 0.7, 0.2) });
-    big('挙げてくw', W / 2 + 150, 990, 100, WHITE, { rot: -0.08, k: pop(u, 1.1) });
-    if (u >= 0.7 && u < 1.0) SHAKE = 22 * (1 - (u - 0.7) / 0.3);
-    [[210, 1300, (uu) => humidifier(0, 0, 0.62, uu)], [560, 1400, (uu) => jar(0, 0, 0.56, uu)], [860, 1280, (uu) => mask(0, 0, 0.5, uu)]].forEach(([x, y, f], j) => { const k = pop(u, 1.3 + j * 0.12); if (k > 0) { burst(x, y, 190 * k, t + j, WHITE, '#fff7d6'); ctx.save(); ctx.translate(x, y + Math.sin(u * 6 + j) * 10); ctx.scale(k, k); f(u); ctx.restore(); } });
+    for (const [fx, fy, c, o] of [[160, 1420, '#ff4fd8', 0], [930, 1380, '#ffe600', 0.5], [560, 1500, '#4fe3ff', 0.9]]) firework(fx, fy, 170, u + o, c);
+    big('乾燥', W / 2, 300, 340, RED, { rot: -0.03, k: slam(u, 0) });
+    big('しなさすぎて', W / 2, 560, 140, RED, { rot: -0.03, k: slam(u, 0.25) });
+    big('逆に怖くなる', W / 2, 760, 170, RED, { rot: -0.03, k: slam(u, 0.5) });
+    const g = 1 + 0.05 * Math.sin(u * 14); big('神商品', W / 2, 1030, 270 * g, GOLD, { rot: -0.03, k: slam(u, 0.85, 0.2) });
+    big('挙げてくw', W / 2 + 120, 1250, 130, WHITE, { rot: -0.05, k: pop(u, 1.15) });
+    if (u >= 0.85 && u < 1.15) SHAKE = 26 * (1 - (u - 0.85) / 0.3);
+    const ks = pop(u, 1.3); if (ks > 0) { ctx.save(); ctx.translate(0, (1 - ks) * 500); shocked(300, 1870, 1.05, u); ctx.restore(); }
+    [[700, 1560, (uu) => humidifier(0, 0, 0.42, uu)], [920, 1620, (uu) => jar(0, 0, 0.36, uu)], [760, 1800, (uu) => mask(0, 0, 0.36, uu)]].forEach(([x, y, f], j) => { const k = pop(u, 1.5 + j * 0.12); if (k > 0) { burst(x, y, 130 * k, t + j, WHITE, '#fff7d6'); ctx.save(); ctx.translate(x, y + Math.sin(u * 6 + j) * 8); ctx.scale(k, k); f(u); ctx.restore(); } });
     return;
   }
   if (p === 'end') {
     bg(t, 'end');
-    big('保存して', W / 2, 520, 160, WHITE, { rot: -0.05, k: slam(u, 0) });
-    big('見返してね！', W / 2, 720, 150, GOLD, { rot: -0.05, k: slam(u, 0.3) });
-    const k = pop(u, 1.0), b = 1 + 0.05 * Math.sin(u * 10); if (k > 0) { ctx.save(); ctx.translate(W / 2, 960); ctx.scale(k * b, k * b); rrect(ctx, -400, -80, 800, 160, 80, RED, { w: 10 }); text(ctx, 'リンクはプロフから', 0, 0, { size: 64, color: WHITE, outline: null }); ctx.restore(); }
-    text(ctx, '#PR', W / 2, 1120, { size: 42, color: WHITE, outline: null }); return;
+    big('冬が終わる前に', W / 2, 420, 130, RED, { rot: -0.03, k: slam(u, 0) });
+    big('保存', W / 2, 680, 330, GOLD, { rot: -0.03, k: slam(u, 0.3, 0.2) });
+    big('してね！', W / 2, 920, 160, WHITE, { rot: -0.03, k: slam(u, 0.6) });
+    const k = pop(u, 1.0), b = 1 + 0.05 * Math.sin(u * 10); if (k > 0) { ctx.save(); ctx.translate(W / 2, 1180); ctx.scale(k * b, k * b); rrect(ctx, -420, -85, 840, 170, 85, RED, { stroke: WHITE, w: 12 }); ctx.font = '70px Dela'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = WHITE; ctx.fillText('リンクはプロフから', 0, 4); ctx.restore(); }
+    ctx.font = '44px Dela'; ctx.textAlign = 'center'; ctx.fillStyle = WHITE; ctx.fillText('#PR', W / 2, 1340);
+    const ks = pop(u, 0.9); if (ks > 0) { ctx.save(); ctx.translate(0, (1 - ks) * 500); shocked(250, 1880, 0.9, u); ctx.restore(); }
+    return;
   }
   const [r, nb] = p, R = RANK[r], first = PLAN[i - 1][0] !== r, U = first ? u : u + 10;
-  bg(t, R.th); if (R.n === 1) confetti(t);
+  bg(t, R.th); if (R.n === 1) { confetti(t); firework(160, 900, 200, t, '#ffe600'); firework(920, 760, 200, t + 0.6, '#ff4fd8'); }
   if (first && u < 0.3) SHAKE = 26 * (1 - u / 0.3);
-  const ka = pop(U, 0.3), y = 860 + Math.sin(t * 4) * 12;
+  const ka = pop(U, 0.3), y = 905 + Math.sin(t * 4) * 12;
   if (ka > 0) { burst(W / 2, y, 330 * ka, t, R.n === 1 ? GOLD : WHITE, R.n === 1 ? '#fff3a0' : '#fff7d6'); ctx.save(); ctx.translate(W / 2, y); ctx.scale(ka, ka); ctx.rotate(Math.sin(t * 3) * 0.05); ctx.scale(1.0, 1.0); R.art(t); ctx.restore(); }
   badge(R.badge[0], R.badge[1], 870, 1000, pop(U, 0.5), t, R.n === 1 ? RED : BLUE);
-  big(`第${R.n}位`, W / 2, 230, 170, R.n === 1 ? GOLD : WHITE, { rot: -0.04, k: slam(U, 0) });
-  big(R.brand, W / 2, 385, 78, '#7df9ff', { rot: -0.04, k: slam(U, 0.12) });
-  big(R.name, W / 2, 520, fit(R.name, 150), R.n === 1 ? GOLD : RED, { rot: -0.04, k: slam(U, 0.2) });
+  big(`第${R.n}位`, W / 2, 220, 200, GOLD, { rot: -0.04, k: slam(U, 0) });
+  big(R.brand, W / 2, 395, 84, WHITE, { rot: -0.04, k: slam(U, 0.12) });
+  big(R.name, W / 2, 545, fit(R.name, 165), RED, { rot: -0.04, k: slam(U, 0.2) });
   if (R.n === 1) crown(W / 2 + 330, 150, 0.6 * pop(U, 0.3));
   if (nb >= 1) box('いいところ', R.good, 1190, RED, u, nb === 1 ? 0.05 : -1, true);
   if (nb >= 2 && R.bad) box('注意点', R.bad, 1490, BLUE, u, 0.05, false);
