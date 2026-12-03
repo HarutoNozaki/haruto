@@ -3,7 +3,7 @@
 使い方: python3 publish.py data/2026-12-04.json
 認証はネットワークプロキシが自動で付ける（スクリプトにパスワードは書かない）。同じ slug は上書き更新。
 """
-import json, sys, os, html, urllib.parse, urllib.request
+import json, sys, os, html, subprocess, urllib.parse, urllib.request
 
 B = "https://kurashiraku-navi.site/wp-json/wp/v2"
 AMZ_TAG = "fpsgearlab-22"
@@ -174,7 +174,11 @@ def main(fn):
     cat = ensure_cat()
     done = []
     for s in d["sets"]:
-        media = upload(s["img"], s["slug"]) if s.get("img") else 0
+        if s.get("eye"):  # 読みやすいアイキャッチを生成（eyecatch.mjs）
+            e = dict(s["eye"]); frame = e.pop("frame")
+            subprocess.run(["node", os.path.join(HERE, "eyecatch.mjs"), os.path.join(HERE, frame),
+                            os.path.join(HERE, s["img"]), json.dumps(e, ensure_ascii=False)], check=True)
+        media = upload(s["img"], s["slug"] + "-eye") if s.get("img") else 0
         p = upsert("posts", s["slug"], {
             "title": s["title"], "content": post_html(s), "status": "publish",
             "categories": [cat], "featured_media": media, "excerpt": "【PR】" + s["lead"],
