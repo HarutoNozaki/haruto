@@ -77,6 +77,8 @@
 5. 完成報告に「バズショート: タイトル」を1行足し、動画も SendUserFile で送る。翌日以降、再生数を getAnalytics 系で見られたら バズショートログ に追記。
 
 ### B5. 記録と報告（C の後に実行）
+- 報告の最後に「今日公開されたショートの関連動画に本編を設定してね（ショート名→本編名）」を一覧で入れる（Metricoolでは設定できないためユーザーの手作業）。
+- ショートのネタ・冒頭は「身近なモノの値段・生活の変化」を1秒目に見せる型を優先（12/4 分析）。
 1. CLAUDE.md の「投稿済みの話」表と「自動制作ログ」に、タイトル・型・公開日・uuid・Drive ID（本編/サムネ/ショート3/TikTok）を追記。
 2. `git add -A pipeline CLAUDE.md && git commit` → `git push -u origin claude/stickman-video-director-setup-dqcujk`
 3. 最後の返信（ユーザーのスマホに通知される）は日本語で短く:
