@@ -47,13 +47,13 @@
 5. 本編圧縮: `bash pipeline/short/compress_main.sh out/<slug>-end.mp4 out/<slug>-up.mp4`（7.3MB 未満であること）
 6. ショート3本: `pipeline/short/configs/shorts/<x>.json` を参考に config を作り `python3 pipeline/short/mkshort.py cfg.json`
    （1本目は冒頭行+一番盛り上がる区間、各40〜58秒）
-7. TikTok: 本編の長さ÷65秒で2〜3パート、**各パート65秒以上**、`"scale":720`。区切りは話の切れ目。ffprobe で長さを確認。
+7. TikTok: 本編を頭から約65秒ずつ区切る（1分を少し超える長さ。話の切れ目に合わせて62〜70秒で調整）。最後の余りは20秒以上なら1パートとして出し、20秒未満なら直前のパートにくっつける（例 5分30秒→65秒×5+5秒→65×4+70秒の5パート、2分30秒→65+65+20秒の3パート）。`"scale":720`。ffprobe で長さを確認。
 8. 全ファイルを Drive「YouTube投稿」(1r98g3kOhxtEOwTsZ38LZ7r5Qlpe8DOS9) へ `create_file`（base64Content は `sha256:<hex>:<絶対パス>`、disableConversionToGoogleType true）。
 
 ### B4. 予約（明日の日付）
 - YouTube本編: 1話目 **10:00**、2話目 **16:00**。type video, public, EDUCATION, madeForKids false, isAiGeneratedContent false,
   videoThumbnailUrl（サムネ Drive）, 説明（要約 / 目次=チャプター / 出典 / 音声：VOICEVOX:青山龍星 / ハッシュタグ）, タグ, firstCommentText（問いかけ）。
-- TikTok（本編と同じ日）: 1話目 10:30 / 13:30 / 18:00(3パート時)、2話目 16:30 / 19:00 / 21:00。
+- TikTok（本編と同じ日）: 1話目 10:30 から1時間おき（10:30/11:30/12:30/…）、2話目 16:30 から1時間おき（16:30/17:30/18:30/…）。
   キャプション `【PartN】フック 続きはPartN+1（今日HH時）#もしも #アニメ #雑学 …`、最終パートは「あなたならどうする？コメントで教えて」。
   tiktokData.title 必須, privacyOption PUBLIC_TO_EVERYONE, isAigc false。
 - メディアURLは `https://drive.google.com/uc?export=download&id=<DriveID>`。
