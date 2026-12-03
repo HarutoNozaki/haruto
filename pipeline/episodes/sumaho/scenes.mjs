@@ -179,7 +179,7 @@ add((ctx, u, o) => { // 3 title
   ghostPhone(ctx, W / 2, 560, 3.2, 0.7); for (let i = 0; i < 6; i++) L.sparkle ? 0 : 0;
   for (let i = 0; i < 8; i++) { const a = u * 1.5 + i * 0.8; sparkle(ctx, W / 2 + Math.cos(a) * 320, 560 + Math.sin(a) * 260, 0.6 + 0.3 * f, i % 2 ? YEL : '#ffffff'); }
   pop(ctx, u, o.b(0.0), W / 2, 150, c => title(c, 'もしもスマホが', 0, 0, { size: 110, color: '#ffffff' }));
-  pop(ctx, u, o.b(0.45), W / 2, 880, c => title(c, '突然消えたら！？', 0, 0, { size: 130, color: YEL }));
+  pop(ctx, u, o.b(0.45), W / 2, 830, c => title(c, '突然消えたら！？', 0, 0, { size: 130, color: YEL }));
 }, { zoom: false });
 add((ctx, u, o) => { // 4 ranking studio
   flatBg(ctx, '#3a2f5c', '#2a2244'); for (let i = 0; i < 6; i++) { ctx.save(); ctx.globalAlpha = 0.18; ctx.fillStyle = i % 2 ? YEL : '#ffffff'; ctx.beginPath(); const x = 200 + i * 300 + Math.sin(u + i) * 60; ctx.moveTo(x, 0); ctx.lineTo(x - 160, 900); ctx.lineTo(x + 160, 900); ctx.fill(); ctx.restore(); }
@@ -399,4 +399,5 @@ add((ctx, u, o) => { // 36 comments
   pop(ctx, u, 0.1, W / 2, 250, c => { rrect(c, -480, -110, 960, 220, 40, '#ffffff', { w: 7 }); text(c, 'コメントで教えてね！', 0, 2, { size: 80, color: INK, outline: null }); });
 }, { zoom: false });
 
+{ const a = S.splice(0, 3); S.unshift(a[2], a[0], a[1]); }
 export const scenes = S;

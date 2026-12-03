@@ -13,7 +13,8 @@ YouTubeチャンネル「もしもアニメ研究所」の動画を作り、Metr
 - 再投稿・リトライの前に必ず getScheduledPosts で予約済み・公開済みを確認し、重複させない。
 
 ## 量産判定（YouTubeの「不自然なコンテンツ」）を避けるルール
-- 冒頭は毎回変える。その話で一番衝撃的な場面から始め、背景・色・キャストも話ごとに変える（街に5人が並ぶ冒頭は使用済み）。
+- ナレーション1行目は毎回「もしも〇〇したら、何が起きる？」で始める（チャンネルの決まり文句）。
+- 冒頭の絵は毎回変える。その話で一番衝撃的な場面から始め、背景・色・キャストも話ごとに変える（街に5人が並ぶ冒頭は使用済み）。
 - 構成は5つの型を順番に回し、同じ型を続けない：
   1. 時系列型（翌日→1か月後→…）※給料・税金で使用済み
   2. ランキング型（起きること ワースト5）
@@ -61,6 +62,6 @@ YouTubeチャンネル「もしもアニメ研究所」の動画を作り、Metr
 | スマホが消えたら | 制作中 | | ランキング型 |
 
 ## Drive ID（スマホ回）
-- shorts: 1vKRZ0fILQ2mS7fRWhJ6imt_J4HiEutQg / 1KHzrJ_sEm87kVFPIWtid24P4gZ_ZIIZg / 1ehQxmj9Ls__A1THrvDrQ_zU41EGaxtuY
-- tiktok: 1sLsyKen_l2nz6OQSYJ5129PKAbMmldnA / 11uIWXBqCUXJvIWKAAJEZ4FFRHDtHYws5 / 1qHREStgjOrmi7LBFFHBMVMPoh468absg
+- shorts: 1QCXG28_gLDqCFpdW6Nvj5R5HdKb-6F6t / 1SUBq5B49vT7dzVluEiBoT-rjqNEIXKb5 / 1YketiFvMz42J1-FbCq3P9tVpoa1-Tx7h
+- tiktok: 1NLVyXRWxb7dJkW5-lVRA0ZmUBPbFHpDK / 11uIWXBqCUXJvIWKAAJEZ4FFRHDtHYws5 / 1qHREStgjOrmi7LBFFHBMVMPoh468absg
 - thumbnail: 1f05mmipxwTpFovs1X-MEGZYXo8bUcHaJ

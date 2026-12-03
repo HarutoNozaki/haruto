@@ -1,6 +1,6 @@
 # Concatenate VOICEVOX line wavs into narration.wav and write timeline.json with caption timing.
 import json, re, wave, numpy as np
-SR = 24000; GAP = 0.45; SECTION = {3, 5, 10, 14, 18, 24, 30, 34}; LEAD = 0.5
+SR = 24000; GAP = 0.45; SECTION = {2, 5, 10, 14, 18, 24, 30, 34}; LEAD = 0.5
 lines = [l.strip() for l in open('audio/lines.txt', encoding='utf-8') if l.strip()]
 def parts(s): return re.findall(r'[^、。？！]+[、。？！」]*|[、。？！」]+', s) or [s]
 def chunks(s):
