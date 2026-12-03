@@ -116,7 +116,7 @@
 - Threads 12:30・20:30: 動画＋短い本文、descendants の自己リプに3商品のリンク＋#PR＋アソシエイト文（12/4に descendants で予約できることを確認）。
 ### D4.5 サイト更新（暮らしらくナビ WordPress, 12/4〜）
 - `pipeline/affiliate/site/data/<公開日>.json` に2セット（slot, slug=YYYYMMDD-英字, title, lead, img, items[rank,name,kw,good=いいところ2〜3個のリスト,bad,tip]）を書き、アイキャッチはリールの冒頭フレームから作る（`ffmpeg -ss 2.2 ... img/<名前>.jpg`、12/4分と同じフィルタ）。
-- `python3 pipeline/affiliate/site/publish.py data/<日付>.json` → リール1本＝記事1本（3商品）で2本公開し、`/today/`（プロフのリンク先）はリールごとのカード（押すとその記事へ）＋過去記事一覧に差し替え。認証はプロキシが自動付与（ユーザー kurasiraku、パスワードはコードに書かない）。同じslugなら上書き。
+- `python3 pipeline/affiliate/site/publish.py data/<日付>.json` → リール1本＝記事1本（3商品）で2本公開し、`/today/`（プロフのリンク先）はリールごとのカード（タップでその場に3商品が開くアコーディオン）＋過去記事一覧に差し替え。認証はプロキシが自動付与（ユーザー kurasiraku、パスワードはコードに書かない）。同じslugなら上書き。
 - Threads の自己リプにも記事URLを入れてよい。商品の事実（年・本数など）は調べて確かなものだけ書く。
 ### D5. 報告
 - 夜の完成報告に「今日の商品3つ＋リンク」を添える（3件売れるまでユーザーが実物写真を撮る用）。

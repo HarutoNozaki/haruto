@@ -56,7 +56,7 @@ body{background:#fbf4ea radial-gradient(#ecd6bd 1.3px,transparent 1.4px) 0 0/22p
 .footer{background:#3b2f4a!important}.footer,.footer *{color:#fff!important}
 #index-top .widget,.index-top{margin-bottom:16px}
 </style>"""
-TODAY_STYLE = """<style>.page .entry-title,.page .date-tags{display:none!important}</style>"""
+TODAY_STYLE = """<style>.page .entry-title,.page .date-tags{display:none!important}.kr-reel summary::-webkit-details-marker{display:none}.kr-reel .kr-close{display:none}.kr-reel[open] .kr-open{display:none}.kr-reel[open] .kr-close{display:inline}.kr-reel[open] .kr-btn{background:#999!important}</style>"""
 HERO = ('<div style="text-align:center;padding:30px 16px 24px;margin:0 0 22px;border-radius:20px;'
         'background:linear-gradient(135deg,#3b2f4a,#7b4b6a 55%,#e07a5f);color:#fff;box-shadow:0 8px 24px rgba(59,47,74,.3);">'
         "<div style='font-size:14px;letter-spacing:.3em;opacity:.85;'>TODAY'S PICK</div>"
@@ -95,19 +95,22 @@ def media_url(mid):
 
 
 def reel_card(s, p):
-    """/today 用: リール1本 = 1枚のカード（押すとその3商品だけの記事へ）。"""
+    """/today 用: リール1本 = 1枚のカード。押すとその場で下に3商品が開く（<details>、JS不要）。"""
     img = media_url(p.get("featured_media"))
     names = "".join(f'<span style="display:inline-block;background:#fff3e6;color:#a0522d;border-radius:14px;padding:3px 10px;margin:3px 4px 3px 0;font-size:13px;">{i["rank"]}位 {E(i["name"])}</span>'
                     for i in sorted(s["items"], key=lambda x: x["rank"]))
     pic = f'<img src="{img}" alt="" style="width:100%;display:block;aspect-ratio:1200/630;object-fit:cover;">' if img else ""
-    return f'''<a href="{p["link"]}" style="display:block;text-decoration:none;color:inherit;margin:18px 0 26px;">
-<div style="border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.12);">{pic}
+    items = "".join(item_html(i) for i in sorted(s["items"], key=lambda x: -x["rank"]))
+    return f'''<details class="kr-reel" style="margin:18px 0 26px;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.12);">
+<summary style="list-style:none;cursor:pointer;">{pic}
 <div style="padding:14px 16px 18px;">
 <span style="background:#3b2f4a;color:#fff;font-size:12px;font-weight:bold;border-radius:10px;padding:3px 10px;">🎬 {E(s["slot"])}のリール</span>
 <div style="font-size:19px;font-weight:bold;margin:10px 0 8px;line-height:1.5;">{E(s["title"])}</div>
 <div>{names}</div>
-<div style="margin-top:14px;text-align:center;background:linear-gradient(90deg,#e07a5f,#f2b880);color:#fff;font-weight:bold;border-radius:30px;padding:12px;">この3商品を見る ▶</div>
-</div></div></a>'''
+<div class="kr-btn" style="margin-top:14px;text-align:center;background:linear-gradient(90deg,#e07a5f,#f2b880);color:#fff;font-weight:bold;border-radius:30px;padding:12px;"><span class="kr-open">この3商品を見る ▼</span><span class="kr-close">閉じる ▲</span></div>
+</div></summary>
+<div style="padding:0 12px 12px;">{items}</div>
+</details>'''
 
 
 def past_card(r):
@@ -176,7 +179,7 @@ def main(fn):
 
     # /today 固定ページ: 今日の全セット＋最近の記事一覧
     parts = [STYLE, TODAY_STYLE, HERO.format(date=d["date"].replace("-", "/")), PRTAG]
-    parts.append('<p style="text-align:center;font-weight:bold;margin:8px 0 4px;">見たいリールを選んでください 👇</p>')
+    parts.append('<p style="text-align:center;font-weight:bold;margin:8px 0 4px;">見たいリールをタップすると商品が開きます 👇</p>')
     for s, p in done:
         parts.append(reel_card(s, p))
     recent = [r for r in api("GET", f"/posts?categories={cat}&per_page=12&_embed=wp:featuredmedia")
