@@ -85,7 +85,7 @@
    サムネ2枚と本編2本（圧縮版 out/<slug>-up.mp4、約7MB）を SendUserFile で送る（ユーザー希望: 毎日完成動画を送る）。
 失敗した工程があれば、何が予約できていないかをそのまま書く（成功したふりをしない）。
 
-## D. アフィリエイト用リール（Instagram/Threads、もしもとは別。12/4からユーザー許可済み）
+## D. アフィリエイト用リール（Instagram/Threads、もしもとは別。12/4からユーザー許可済み。**1日2本**＝テーマ違いで翌日分を2本）
 ### D1. 商品えらび（毎日、その日のベストを選ぶ）
 - WebSearch で次の4つを見る（同じ日付のものを優先）:
   1. Amazon売れ筋の集計（例: matchinfo-rank.com の当日カテゴリ別ランキング）
@@ -97,10 +97,10 @@
 - 3商品で「〇〇消えすぎて逆に怖くなる神商品」型。3位→2位→1位、1位は数字のインパクト。
 - ブランドが特定できないものは「商品ジャンル」で紹介し、リンクはAmazon検索リンク（tag=fpsgearlab-22）。誇大表現・効果の断定はしない。#PR 必須。
 ### D2. 制作
-- `pipeline/affiliate/reel_kanso/` を型にする（lines.txt / render.mjs の RANK / art.mjs に商品イラスト追加）→ `build.sh`。
+- `pipeline/affiliate/reel_kanso/`（1本目）・`reel_kanso2/`（2本目）を型にする（lines.txt / render.mjs の RANK / art.mjs に商品イラスト追加）→ `build.sh`。
 - 見た目: ぼかし夜景背景、赤い極太明朝＋金のDela、冒頭に驚くキャラ＋花火、最後「冬が終わる前に保存してね」。
 ### D3. 予約（getScheduledPosts で重複確認してから）
-- Drive「YouTube投稿」へ上げて anyoneWithLink。Instagram REEL 12:00（キャプションに #PR＋アソシエイト文、リンクは「プロフのリンク（Threadsにまとめ）」へ誘導、firstComment でコメント誘導）。
-- Threads 12:30: 動画＋短い本文、descendants の自己リプに3商品のリンク＋#PR＋アソシエイト文（12/4に descendants で予約できることを確認）。
+- Drive「YouTube投稿」へ上げて anyoneWithLink。Instagram REEL 12:00・20:00（キャプションに #PR＋アソシエイト文、リンクは「プロフのリンク（Threadsにまとめ）」へ誘導、firstComment でコメント誘導）。
+- Threads 12:30・20:30: 動画＋短い本文、descendants の自己リプに3商品のリンク＋#PR＋アソシエイト文（12/4に descendants で予約できることを確認）。
 ### D4. 報告
 - 夜の完成報告に「今日の商品3つ＋リンク」を添える（3件売れるまでユーザーが実物写真を撮る用）。

@@ -57,7 +57,7 @@ YouTubeチャンネル「もしもアニメ研究所」の動画を作り、Metr
   - アカウント: Threads @otoku_mania_jp（Metricool接続済み）／Instagram も otoku_mania_jp に改名（表示名「お得マニア｜Amazon・楽天セール速報」）。X は無料プランで接続不可のため保留。
   - 楽天アフィリエイトID: 5a51877d.b041dad3.5a51877e.52f0c3f6（リンク = https://hb.afl.rakuten.co.jp/hgc/<ID>/?pc=<URLエンコードした楽天URL>）
   - AmazonトラッキングID: fpsgearlab-22（リンク = https://www.amazon.co.jp/dp/<ASIN>?tag=fpsgearlab-22）
-  - 12/4 からユーザー許可で投稿開始（Threads＋IGリール）。X は無料プランで不可のため保留。商品は「直近の売れ筋＋累計の売れ数」で毎日選ぶ（AUTOPILOT D）。
+  - 12/4 からユーザー許可で投稿開始（Threads＋IGリール）。**1日2本**（ユーザー指示 12/4）: IGリール 12:00・20:00、Threads 12:30・20:30（テーマは別々に）。X は無料プランで不可のため保留。商品は「直近の売れ筋＋累計の売れ数」で毎日選ぶ（AUTOPILOT D）。
   - 画像はオリジナルで作る（Amazonの商品画像は使わない）。必ず #PR と「Amazonのアソシエイトとして適格販売により収入を得ています」。IGは「プロフのリンクから」誘導、Xはリンク直貼り。
 - メディアは `https://drive.google.com/uc?export=download&id=<DriveID>` で渡す（Metricoolが再ホスト）。
 - updateScheduledPost は全内容が必要。id が変わり uuid は残る。
@@ -119,6 +119,7 @@ YouTubeチャンネル「もしもアニメ研究所」の動画を作り、Metr
 | 公開日 | テーマ / 3商品 | Drive | IG uuid | Threads uuid |
 |---|---|---|---|---|
 | 12/4 12:00/12:30 | 寒さ消えすぎて逆に怖くなる神商品 / 裏起毛インナー・スマホ対応防寒手袋・電気毛布（Amazon検索リンク） | 1o6z3dEuoLjqi7hBlGk5badrw8OdRlT8Q | -2477534107766141823 | 5225650452518554182 |
+| 12/4 20:00/20:30 | 乾燥消えすぎて逆に怖くなる神コスメ / ユースキン・メディプラスゲル・ニベア青缶 | 1mtB4HmGFGj-1Q_7gOujz6zw_XVhK2aII | 8528417923873653744 | -8677095627126914423 |
 
 ## トレンドメモ
 - 12/3 ユーザー共有: 他チャンネルの「【年末ジャンボ】7億円が当たる前に見ておく動画【アニメで解説】」(11分)が8日で250万回（同チャンネル他動画は数千回）。年末ジャンボは発売中〜12/31抽選で旬。
