@@ -52,7 +52,9 @@ YouTubeチャンネル「もしもアニメ研究所」の動画を作り、Metr
 ## Metricool
 - brand (blogId) 8503738, timezone Asia/Tokyo
 - YouTube: UCHMqS5In3yzOJ8whZerPmZA / TikTok: 野﨑大翔
-- Instagram (toaru_shufu_diary) は無関係。投稿しない。
+- Instagram (toaru_shufu_diary) は「もしも」には使わない。12/3 ユーザー決定(案A): **Amazonアフィリエイト専用**として X＋Instagram で自動投稿する（TikTokは「もしも」専用のまま）。
+  - 開始条件（ユーザー待ち）: X をMetricoolに接続／AmazonアソシエイトID（xxx-22）／IGプロフにリンク集。
+  - 画像はオリジナルで作る（Amazonの商品画像は使わない）。必ず #PR と「Amazonのアソシエイトとして適格販売により収入を得ています」。IGは「プロフのリンクから」誘導、Xはリンク直貼り。
 - メディアは `https://drive.google.com/uc?export=download&id=<DriveID>` で渡す（Metricoolが再ホスト）。
 - updateScheduledPost は全内容が必要。id が変わり uuid は残る。
 - **YouTube投稿は無料プランで「直近24時間に10本まで」（Metricool側の上限。超えると ERROR: account limit）**。予約前に直近24時間のYouTube公開数を数え、10本を超えないよう時間をずらす。通常の1日=本編2＋バズ1＋ショート最大6=9本。12/3に10本出したため、12/4の週休4日本編は10:00→11:45に移動。失敗ショート7本（給料③・税金③・スマホ②③・宝くじ①②③）は空き枠に1日1本ずつ回す。
