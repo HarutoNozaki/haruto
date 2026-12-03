@@ -1,0 +1,38 @@
+# Build a <=7.3MB vertical Short from a main video.  usage: python3 mkshort.py config.json
+import json, subprocess, sys, os
+C = json.load(open(sys.argv[1])); T = json.load(open(C['timeline'])); Ls = T['lines']; W = C['work']; os.makedirs(W, exist_ok=True)
+segs = [(max(0, Ls[a - 1]['start'] - 0.35), min(T['duration'], Ls[b - 1]['end'] + 0.35)) for a, b in C['lines']]
+def ts(t): return f"{int(t//3600)}:{int(t%3600//60):02d}:{t%60:05.2f}"
+ev, off = [], 0
+for a, b in segs:
+    for l in Ls:
+        for c in l['caps']:
+            s, e = max(c['s'], a), min(c['e'], b)
+            if e - s > 0.2: ev.append([s - a + off, e - a + off, c['text']])
+    off += b - a
+for i in range(len(ev) - 1): ev[i][1] = min(ev[i][1], ev[i + 1][0] - 0.01)
+def wrap(t):
+    if len(t) <= 13: return t
+    m = len(t) / 2; cands = [i + 1 for i, ch in enumerate(t) if ch in '、。' and 3 < i + 1 < len(t) - 2]
+    k = min(cands, key=lambda i: abs(i - m)) if cands and min(abs(i - m) for i in cands) < 5 else len(t) // 2
+    return t[:k] + r'\N' + t[k:]
+with open(f'{W}/caps.ass', 'w') as f:
+    f.write("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Cap,Zen Maru Gothic,64,&H00FFFFFF,&H00FFFFFF,&H002A2B2B,&H00000000,-1,0,0,0,100,100,0,0,1,9,0,5,40,40,0,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
+    for s, e, t in ev: f.write(f"Dialogue: 0,{ts(s)},{ts(e)},Cap,,0,0,0,,{{\\pos(540,1300)}}{wrap(t)}\n")
+here = os.path.dirname(os.path.abspath(__file__))
+subprocess.run(['node', f'{here}/bg2.mjs', f'{W}/bg.png', C['title1'], C['title2']], check=True, cwd=here)
+run = lambda *a: subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *a], check=True)
+lst = []
+for i, (a, b) in enumerate(segs):
+    d = b - a; p = f'{W}/seg{i}.mkv'; lst.append(p)
+    run('-ss', str(a), '-i', C['src'], '-t', str(d), '-vf', 'crop=1676:950:122:0,scale=1020:578', '-af', f'afade=t=in:d=0.05,afade=t=out:st={d-0.12}:d=0.12', '-r', '30', '-c:v', 'libx264', '-preset', 'fast', '-crf', '17', '-c:a', 'pcm_s16le', '-ar', '48000', '-ac', '2', p)
+open(f'{W}/list.txt', 'w').write(''.join(f"file '{os.path.abspath(p)}'\n" for p in lst))
+run('-f', 'concat', '-safe', '0', '-i', f'{W}/list.txt', '-c', 'copy', f'{W}/cat.mkv')
+vb = int((6.3e6 * 8 / off - 130e3) / 1000)
+sc = C.get('scale', 1080)
+fc = f"[0:v][1:v]overlay=30:630:shortest=1,subtitles={W}/caps.ass:fontsdir={here}/../fonts,scale={sc}:-2:flags=lanczos,format=yuv420p[v]"
+for p in (1, 2):
+    run('-threads', '2', '-loop', '1', '-framerate', '30', '-i', f'{W}/bg.png', '-i', f'{W}/cat.mkv', '-filter_complex', fc, '-map', '[v]', *(['-an', '-f', 'null'] if p == 1 else ['-map', '1:a', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart']),
+        '-c:v', 'libx264', '-preset', 'slow', '-b:v', f'{min(vb, 2500)}k', '-pass', str(p), '-passlogfile', f'{W}/pass', *(['/dev/null'] if p == 1 else [C['out']]))
+for p in lst + [f'{W}/cat.mkv']: os.remove(p)
+print(C['out'], round(off, 1), 's', os.path.getsize(C['out']))

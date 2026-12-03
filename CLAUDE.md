@@ -1,0 +1,49 @@
+# もしもアニメ研究所 — 作業ルール
+
+YouTubeチャンネル「もしもアニメ研究所」の動画を作り、Metricoolで自動投稿する。
+
+## ユーザーへの返信
+- 日本語で、短く。「何をすればいいか」だけ書く。
+- 予約できた時点では「予約済み」と書く（公開完了とは分けて報告）。
+- APIキーを貼らせない。メールアドレスなど個人情報を外部に出さない。PRは頼まれたときだけ。
+
+## 毎日の量
+- 1日2話の本編。毎日すべて投稿する。
+- 第1話 (lEoPuI8E11Y) は参照用。再投稿しない。
+- 再投稿・リトライの前に必ず getScheduledPosts で予約済み・公開済みを確認し、重複させない。
+
+## 1話あたりの成果物
+1. 本編 1920x1080（約4〜5分）+ 共通エンディング `ending/append.sh in.mp4 out.mp4`（毎回同じ）
+2. サムネイル 1280x720（`episodes/<ep>/thumb.mjs`）
+3. YouTubeショート 3本（1080x1920, `pipeline/short/mkshort.py config.json`）
+4. TikTok 3パート（本編を3分割、各70〜100秒, config に `"scale":720`）
+- Driveのアップロード上限は1回約7.5MB → ショート/TikTokは約6.4MBにする（mkshortが自動）。
+- 本編（60〜80MB）はユーザーにスマホから Drive「YouTube投稿」フォルダ (1r98g3kOhxtEOwTsZ38LZ7r5Qlpe8DOS9) へ入れてもらう。
+
+## 投稿スケジュール（Asia/Tokyo）
+- YouTube本編: 16:00（次点10:00）。サムネ・チャプター・タグ・固定コメント付き。category EDUCATION, madeForKids false。
+- ショート: 1話につき1日1本、最大3本。本編公開日に1本目、翌日・翌々日に2・3本目（16:00頃）。話が違えば同じ日に何本でもOK。本編URLが出てから説明文と最初のコメントに本編リンクを入れる。
+- TikTok: 本編と同じ日に Part1〜3 を数時間おき（例 16:30/18:00/20:00、2話目は17/19/21時）。`tiktokData.title` 必須。
+  キャプション: 【PartN】フック + 続きはPartN（今日HH時）+ ハッシュタグ。最終回はコメント誘導。
+
+## Metricool
+- brand (blogId) 8503738, timezone Asia/Tokyo
+- YouTube: UCHMqS5In3yzOJ8whZerPmZA / TikTok: 野﨑大翔
+- Instagram (toaru_shufu_diary) は無関係。投稿しない。
+- メディアは `https://drive.google.com/uc?export=download&id=<DriveID>` で渡す（Metricoolが再ホスト）。
+- updateScheduledPost は全内容が必要。id が変わり uuid は残る。
+
+## 制作パイプライン（`pipeline/`）
+- 描画: Node + @napi-rs/canvas（`pipeline/moshimo/flat.mjs`、フォント Zen Maru Gothic）。生フレームを ffmpeg に流す。
+- ナレーション: VOICEVOX engine（speaker 13 青山龍星）。同じコマンド内で `./run --host 127.0.0.1 &` → /version を待つ → 合成 → kill。
+- 読み間違いは tts.py の FIX 辞書で直す（例: 日本→ニホン、分→ぶん、千八十円→センハチジュウエン）。
+- 新しい話は `pipeline/episodes/zeikin/` をコピーして lines.txt / build_tl.py(SECTION) / scenes.mjs / sfx.py / thumb.mjs を書き換え、`build.sh`。
+- ffmpeg でトリムを1入力に多数かけるとOOM → 区間ごとに切り出して concat（mkshortはそうしている）。
+- ショートのタイトルはShorts UIに隠れない位置（bg2.mjs: タイトル y≈440/555、映像 y630、字幕 y1300）。
+- キャラはオリジナル（takeru, misaki）。参考チャンネルのキャラを真似しない。
+
+## 投稿済みの話
+| 話 | YouTube本編 | 公開日 |
+|---|---|---|
+| 給料が全員同じになったら | l045ZC1dAW8 | 12/2 |
+| 税金がゼロになったら | (12/3 16:00 予約) | 12/3 |
