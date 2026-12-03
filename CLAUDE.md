@@ -12,6 +12,17 @@ YouTubeチャンネル「もしもアニメ研究所」の動画を作り、Metr
 - 第1話 (lEoPuI8E11Y) は参照用。再投稿しない。
 - 再投稿・リトライの前に必ず getScheduledPosts で予約済み・公開済みを確認し、重複させない。
 
+## 量産判定（YouTubeの「不自然なコンテンツ」）を避けるルール
+- 冒頭は毎回変える。その話で一番衝撃的な場面から始め、背景・色・キャストも話ごとに変える（街に5人が並ぶ冒頭は使用済み）。
+- 構成は5つの型を順番に回し、同じ型を続けない：
+  1. 時系列型（翌日→1か月後→…）※給料・税金で使用済み
+  2. ランキング型（起きること ワースト5）
+  3. 物語型（1人の主人公の1日を追う）
+  4. 対決型（得する人 vs 損する人）
+  5. クイズ型（あなたならどうする？と問いかけ）
+- 本物の数字・事例を入れ、説明欄に出典を書く。
+- エンディング（登録・いいね）だけは毎回同じでよい。
+
 ## 1話あたりの成果物
 1. 本編 1920x1080（約4〜5分）+ 共通エンディング `ending/append.sh in.mp4 out.mp4`（毎回同じ）
 2. サムネイル 1280x720（`episodes/<ep>/thumb.mjs`）
@@ -43,7 +54,13 @@ YouTubeチャンネル「もしもアニメ研究所」の動画を作り、Metr
 - キャラはオリジナル（takeru, misaki）。参考チャンネルのキャラを真似しない。
 
 ## 投稿済みの話
-| 話 | YouTube本編 | 公開日 |
-|---|---|---|
-| 給料が全員同じになったら | l045ZC1dAW8 | 12/2 |
-| 税金がゼロになったら | (12/3 16:00 予約) | 12/3 |
+| 話 | YouTube本編 | 公開日 | 型 |
+|---|---|---|---|
+| 給料が全員同じになったら | l045ZC1dAW8 | 12/2 | 時系列型 |
+| 税金がゼロになったら | (12/3 16:00 予約) | 12/3 | 時系列型 |
+| スマホが消えたら | 制作中 | | ランキング型 |
+
+## Drive ID（スマホ回）
+- shorts: 1vKRZ0fILQ2mS7fRWhJ6imt_J4HiEutQg / 1KHzrJ_sEm87kVFPIWtid24P4gZ_ZIIZg / 1ehQxmj9Ls__A1THrvDrQ_zU41EGaxtuY
+- tiktok: 1sLsyKen_l2nz6OQSYJ5129PKAbMmldnA / 11uIWXBqCUXJvIWKAAJEZ4FFRHDtHYws5 / 1qHREStgjOrmi7LBFFHBMVMPoh468absg
+- thumbnail: 1f05mmipxwTpFovs1X-MEGZYXo8bUcHaJ
