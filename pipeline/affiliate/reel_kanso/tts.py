@@ -2,7 +2,7 @@ import json, sys, urllib.request, urllib.parse
 op = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 B = 'http://127.0.0.1:50021'; SPK = 8  # 春日部つむぎ
 lines = [l.strip() for l in open('audio/lines.txt', encoding='utf-8') if l.strip()]
-FIX = {'第3位': 'だいさんい', '第2位': 'だいにい', '第1位': 'だいいちい', '卓上': 'たくじょう', '白色': 'はくしょく', '枕元': 'まくらもと', '一つ': 'ひとつ', 'プロフ': 'プロフ', '最強': 'さいきょう'}
+FIX = {'第3位': 'だいさんい', '第2位': 'だいにい', '第1位': 'だいいちい', '卓上': 'たくじょう', '白色': 'はくしょく', '枕元': 'まくらもと', '一つ': 'ひとつ', 'プロフ': 'プロフ', '最強': 'さいきょう', '大洋製薬': 'たいようせいやく', '大容量': 'だいようりょう', 'USB': 'ユーエスビー', '小ささ': 'ちいささ'}
 ONLY = set(map(int, sys.argv[1:]))
 for i, t in enumerate(lines, 1):
     if ONLY and i not in ONLY: continue

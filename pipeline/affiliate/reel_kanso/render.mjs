@@ -65,9 +65,9 @@ function crown(x, y, s) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); poly
 function confetti(u) { for (let i = 0; i < 60; i++) { const x = rnd(i) * W + Math.sin(u * 3 + i) * 40, y = ((rnd(i + 9) * H + u * (500 + rnd(i + 3) * 400)) % (H + 100)) - 50; ctx.save(); ctx.translate(x, y); ctx.rotate(u * 5 + i); ctx.fillStyle = ['#ffd400', '#ff2436', '#2fa0ff', '#ffffff', '#3ddc84'][i % 5]; ctx.fillRect(-12, -6, 24, 12); ctx.restore(); } }
 
 const RANK = [
-  { n: 3, th: 3, name: '卓上加湿器', art: (u) => humidifier(0, 0, 1.0, u), good: ['枕元に置くだけ', '手軽さ最強'], bad: ['水の入れかえは', 'ちょっと面倒'] },
-  { n: 2, th: 2, name: '白色ワセリン', art: () => jar(0, 0, 1.0), good: ['唇も手もかかとも', 'これ一つ'], bad: ['べたつくから', 'ほんの少しでOK'] },
-  { n: 1, th: 1, name: 'ぬれマスク', art: (u) => mask(0, 0, 0.95, u), good: ['寝てる間に', 'のどをしっとり'] },
+  { n: 3, th: 3, brand: 'Troston', name: '卓上加湿器', art: (u) => humidifier(0, 0, 1.0, u), good: ['USBで動いて', '枕元に置ける'], bad: ['水の入れかえは', 'こまめにね'] },
+  { n: 2, th: 2, brand: '大洋製薬', name: '白色ワセリン', art: () => jar(0, 0, 1.0), good: ['大容量で唇も手も', 'かかともこれ一つ'], bad: ['べたつくから', 'ほんの少しでOK'] },
+  { n: 1, th: 1, brand: 'のどぬーる', name: 'ぬれマスク', art: (u) => mask(0, 0, 0.95, u), good: ['寝てる間に', 'のどをしっとり'] },
 ];
 const PLAN = ['hook', [0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], 'end'];
 let SHAKE = 0;
@@ -92,12 +92,13 @@ const S = PLAN.map((p, i) => (u, t) => {
   const [r, nb] = p, R = RANK[r], first = PLAN[i - 1][0] !== r, U = first ? u : u + 10;
   bg(t, R.th); if (R.n === 1) confetti(t);
   if (first && u < 0.3) SHAKE = 26 * (1 - u / 0.3);
-  big(`第${R.n}位`, W / 2, 300, 170, R.n === 1 ? GOLD : WHITE, { rot: -0.04, k: slam(U, 0) });
-  big(R.name, W / 2, 480, fit(R.name, 150), RED, { rot: -0.04, k: slam(U, 0.15) });
-  const ka = pop(U, 0.3), y = 790 + Math.sin(t * 4) * 12;
-  if (ka > 0) { halo(W / 2, y, 230, t); ctx.save(); ctx.translate(W / 2, y); ctx.scale(ka, ka); ctx.rotate(Math.sin(t * 3) * 0.04); R.art(t); ctx.restore(); if (R.n === 1) crown(W / 2 + 230, y - 230, 0.6 * ka); }
-  if (nb >= 1) box('いいところ', R.good, 1060, RED, u, nb === 1 ? 0.05 : -1, true);
-  if (nb >= 2 && R.bad) box('注意点', R.bad, 1340, BLUE, u, 0.05, false);
+  big(`第${R.n}位`, W / 2, 270, 160, R.n === 1 ? GOLD : WHITE, { rot: -0.04, k: slam(U, 0) });
+  big(R.brand, W / 2, 415, 80, WHITE, { rot: -0.04, k: slam(U, 0.12) });
+  big(R.name, W / 2, 545, fit(R.name, 160), RED, { rot: -0.04, k: slam(U, 0.2) });
+  const ka = pop(U, 0.3), y = 850 + Math.sin(t * 4) * 12;
+  if (ka > 0) { halo(W / 2, y, 200, t); ctx.save(); ctx.translate(W / 2, y); ctx.scale(ka, ka); ctx.rotate(Math.sin(t * 3) * 0.04); ctx.scale(0.85, 0.85); R.art(t); ctx.restore(); if (R.n === 1) crown(W / 2 + 290, 190, 0.55 * ka); }
+  if (nb >= 1) box('いいところ', R.good, 1110, RED, u, nb === 1 ? 0.05 : -1, true);
+  if (nb >= 2 && R.bad) box('注意点', R.bad, 1385, BLUE, u, 0.05, false);
 });
 function frame(t) {
   const i = lineAt(t), u = t - LS[i]; SHAKE = 0;
