@@ -11,6 +11,7 @@
    VOICEVOX: `V=/opt/vv/opt/voicevox_engine`
 
 ## A. 今日公開された本編のショートを予約（最初にやる）
+0. まず今日16:00の本編が公開されたかをユーザーに短く報告（タイトル・URL）。
 1. Metricool `getScheduledPosts`（blogId 8503738, Asia/Tokyo, 今日〜3日後）で、CLAUDE.md「自動制作ログ」にある今日公開の本編の状態と publicUrl を確認（ログに無い話は対象外。無ければ B へ）。
    まだ PUBLISHED でなければ `send_later` 15分後に「A を再実行」して、先に B に進む。
 2. 各話のショート3本（Drive に upload 済み。ID は CLAUDE.md の「自動制作ログ」）を予約。重複がないか必ず確認してから。
