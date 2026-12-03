@@ -11,26 +11,22 @@ const lineAt = t => { let i = 0; while (i + 1 < LS.length && t >= LS[i + 1]) i++
 const rnd = (k) => { const x = Math.sin(k * 127.1) * 43758.5453; return x - Math.floor(x); };
 
 // 背景: ぼかした夜の街（1回だけ描いてキャッシュ）＋シーンごとの色味＋ゆっくりズーム
-const THEME = { hook: 'rgba(120,0,20,0.25)', 3: 'rgba(0,70,200,0.30)', 2: 'rgba(200,90,0,0.28)', 1: 'rgba(200,0,30,0.30)', end: 'rgba(110,0,160,0.30)' };
+const THEME = { hook: 'rgba(0,20,80,0.25)', 3: 'rgba(0,120,160,0.25)', 2: 'rgba(120,40,160,0.25)', 1: 'rgba(200,20,90,0.25)', end: 'rgba(0,40,120,0.3)' };
 const CITY = (() => {
   const c = createCanvas(1300, 2200), g = c.getContext('2d');
-  const sky = g.createLinearGradient(0, 0, 0, 2200); sky.addColorStop(0, '#05060f'); sky.addColorStop(0.6, '#1a1230'); sky.addColorStop(1, '#2a1320'); g.fillStyle = sky; g.fillRect(0, 0, 1300, 2200);
-  const neon = ['#ff2e63', '#ffcc00', '#00e1ff', '#ff7b00', '#b14dff', '#36ff9a'];
-  for (let i = 0; i < 26; i++) {
-    const bw = 120 + rnd(i) * 220, bx = rnd(i + 3) * 1300 - 60, top = 200 + rnd(i + 7) * 900;
-    g.fillStyle = `hsl(${230 + rnd(i + 1) * 40},25%,${8 + rnd(i + 2) * 10}%)`; g.fillRect(bx, top, bw, 2200);
-    for (let wy = top + 30; wy < 2200; wy += 46) for (let wx = bx + 16; wx < bx + bw - 20; wx += 34) if (rnd(wx * 0.13 + wy * 0.07) > 0.45) { g.fillStyle = rnd(wx + wy) > 0.7 ? '#ffe7a8' : '#9fd3ff'; g.globalAlpha = 0.35 + rnd(wx * wy) * 0.6; g.fillRect(wx, wy, 18, 24); }
-    g.globalAlpha = 1;
-    if (rnd(i + 11) > 0.35) { g.fillStyle = neon[i % neon.length]; g.shadowColor = g.fillStyle; g.shadowBlur = 40; g.fillRect(bx + 20, top + 80 + rnd(i + 5) * 500, 40 + rnd(i + 8) * 70, 160 + rnd(i + 9) * 260); g.shadowBlur = 0; }
-  }
-  for (let i = 0; i < 40; i++) { g.fillStyle = neon[i % 6]; g.globalAlpha = 0.5; g.beginPath(); g.arc(rnd(i + 50) * 1300, 1500 + rnd(i + 60) * 700, 20 + rnd(i + 70) * 40, 0, 7); g.fill(); }
-  g.globalAlpha = 1;
-  const out = createCanvas(1300, 2200), o = out.getContext('2d'); o.filter = 'blur(16px)'; o.drawImage(c, 0, 0); return out;
+  const sky = g.createLinearGradient(0, 0, 0, 2200); sky.addColorStop(0, '#0a2a66'); sky.addColorStop(0.55, '#2b78d6'); sky.addColorStop(1, '#bfe6ff'); g.fillStyle = sky; g.fillRect(0, 0, 1300, 2200);
+  // 窓わくと結露
+  g.fillStyle = 'rgba(255,255,255,0.18)'; for (const x of [0, 640]) g.fillRect(x + 20, 120, 620, 1900);
+  g.strokeStyle = 'rgba(255,255,255,0.55)'; g.lineWidth = 30; g.strokeRect(20, 120, 1260, 1900); g.beginPath(); g.moveTo(650, 120); g.lineTo(650, 2020); g.stroke();
+  for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(255,255,255,${0.15 + rnd(i) * 0.5})`; g.beginPath(); g.arc(rnd(i + 1) * 1300, rnd(i + 2) * 2200, 3 + rnd(i + 3) * 16, 0, 7); g.fill(); }
+  g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(650, 2250, 1100, 420, 0, 0, 7); g.fill();
+  const out = createCanvas(1300, 2200), o = out.getContext('2d'); o.filter = 'blur(10px)'; o.drawImage(c, 0, 0); return out;
 })();
 function bg(t, th) {
   const z = 1 + 0.04 * Math.sin(t * 0.25); ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.drawImage(CITY, -650 + Math.sin(t * 0.2) * 40, -1100); ctx.restore();
   ctx.fillStyle = THEME[th]; ctx.fillRect(0, 0, W, H);
   const v = ctx.createRadialGradient(W / 2, H / 2, 300, W / 2, H / 2, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.7)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 60; i++) { const x = (rnd(i) * W + Math.sin(t + i) * 30) % W, y = (rnd(i + 5) * H + t * (80 + rnd(i + 9) * 120)) % H; ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.beginPath(); ctx.arc(x, y, 3 + rnd(i + 7) * 7, 0, 7); ctx.fill(); }
   // 漂うボケ光
   for (let i = 0; i < 14; i++) { const x = (rnd(i) * W + t * 20 * (rnd(i + 2) - 0.5)) % W, y = rnd(i + 30) * H, r = 25 + rnd(i + 4) * 45; const gg = ctx.createRadialGradient(x, y, 0, x, y, r); gg.addColorStop(0, 'rgba(255,240,200,0.35)'); gg.addColorStop(1, 'rgba(255,240,200,0)'); ctx.fillStyle = gg; ctx.fillRect(x - r, y - r, 2 * r, 2 * r); }
 }
@@ -43,7 +39,7 @@ function big(s, x, y, size, col, { rot = 0, k = 1, alpha = 1, sx = 1 } = {}) {
   const d = Math.max(4, Math.round(size * 0.05));
   // いちばん外の黒（立体の厚み込み）
   ctx.strokeStyle = '#000'; ctx.lineWidth = size * (gold ? 0.26 : 0.36); for (let i = d; i >= 0; i -= 2) ctx.strokeText(s, i * 0.4, i);
-  if (!gold) { ctx.strokeStyle = WHITE; ctx.lineWidth = size * 0.17; ctx.strokeText(s, 0, 0); }
+  if (!gold && col !== WHITE) { ctx.strokeStyle = WHITE; ctx.lineWidth = size * 0.17; ctx.strokeText(s, 0, 0); }
   let g = ctx.createLinearGradient(0, -size * 0.5, 0, size * 0.5);
   if (gold) [[0, '#fffbe0'], [0.3, '#ffd700'], [0.5, '#a86b00'], [0.56, '#fff3a0'], [0.8, '#ffc400'], [1, '#7a4a00']].forEach(([o, c]) => g.addColorStop(o, c));
   else if (col === RED) [[0, '#ff5a5a'], [0.45, '#d4001c'], [1, '#4e0008']].forEach(([o, c]) => g.addColorStop(o, c));
@@ -120,21 +116,20 @@ const S = PLAN.map((p, i) => (u, t) => {
   if (p === 'hook') {
     bg(t, 'hook');
     for (const [fx, fy, c, o] of [[160, 1420, '#ff4fd8', 0], [930, 1380, '#ffe600', 0.5], [560, 1500, '#4fe3ff', 0.9]]) firework(fx, fy, 170, u + o, c);
-    big('乾燥', W / 2, 300, 340, RED, { rot: -0.03, k: slam(u, 0) });
-    big('消えすぎて', W / 2, 560, 140, RED, { rot: -0.03, k: slam(u, 0.25) });
-    big('逆に怖くなる', W / 2, 760, 170, RED, { rot: -0.03, k: slam(u, 0.5) });
-    const g = 1 + 0.05 * Math.sin(u * 14); big('神コスメ', W / 2, 1030, 230 * g, GOLD, { rot: -0.03, k: slam(u, 0.85, 0.2) });
-    big('挙げてくw', W / 2 + 120, 1250, 130, WHITE, { rot: -0.05, k: pop(u, 1.15) });
-    if (u >= 0.85 && u < 1.15) SHAKE = 26 * (1 - (u - 0.85) / 0.3);
+    big('乾燥肌の人', W / 2, 330, 190, WHITE, { rot: -0.03, k: slam(u, 0) });
+    big('これ知らずに', W / 2, 560, 150, RED, { rot: -0.03, k: slam(u, 0.3) });
+    big('冬をこすのは', W / 2, 750, 150, RED, { rot: -0.03, k: slam(u, 0.55) });
+    const g = 1 + 0.05 * Math.sin(u * 14); big('損です', W / 2, 1020, 290 * g, GOLD, { rot: -0.03, k: slam(u, 0.9, 0.2) });
+    if (u >= 0.9 && u < 1.2) SHAKE = 26 * (1 - (u - 0.85) / 0.3);
     const ks = pop(u, 1.3); if (ks > 0) { ctx.save(); ctx.translate(0, (1 - ks) * 500); shocked(300, 1870, 1.05, u); ctx.restore(); }
     [[700, 1570, (uu) => creamTube(0, 0, 0.36, uu)], [930, 1650, (uu) => gelJar(0, 0, 0.34, uu)], [760, 1820, (uu) => blueTin(0, 0, 0.34, uu)]].forEach(([x, y, f], j) => { const k = pop(u, 1.5 + j * 0.12); if (k > 0) { burst(x, y, 130 * k, t + j, WHITE, '#fff7d6'); ctx.save(); ctx.translate(x, y + Math.sin(u * 6 + j) * 8); ctx.scale(k, k); f(u); ctx.restore(); } });
     return;
   }
   if (p === 'end') {
     bg(t, 'end');
-    big('冬が終わる前に', W / 2, 420, 130, RED, { rot: -0.03, k: slam(u, 0) });
-    big('保存', W / 2, 680, 330, GOLD, { rot: -0.03, k: slam(u, 0.3, 0.2) });
-    big('してね！', W / 2, 920, 160, WHITE, { rot: -0.03, k: slam(u, 0.6) });
+    big('あなたは', W / 2, 400, 130, WHITE, { rot: -0.03, k: slam(u, 0) });
+    big('どれ派？', W / 2, 640, 215, GOLD, { rot: -0.03, k: slam(u, 0.3, 0.2) });
+    big('コメントで教えて', W / 2, 900, 110, RED, { rot: -0.03, k: slam(u, 0.6) });
     const k = pop(u, 1.0), b = 1 + 0.05 * Math.sin(u * 10); if (k > 0) { ctx.save(); ctx.translate(W / 2, 1180); ctx.scale(k * b, k * b); rrect(ctx, -420, -85, 840, 170, 85, RED, { stroke: WHITE, w: 12 }); ctx.font = '70px Dela'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = WHITE; ctx.fillText('リンクはプロフから', 0, 4); ctx.restore(); }
     ctx.font = '44px Dela'; ctx.textAlign = 'center'; ctx.fillStyle = WHITE; ctx.fillText('#PR', W / 2, 1340);
     const ks = pop(u, 0.9); if (ks > 0) { ctx.save(); ctx.translate(0, (1 - ks) * 500); shocked(250, 1880, 0.9, u); ctx.restore(); }
