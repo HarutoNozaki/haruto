@@ -100,7 +100,7 @@ def main(fn):
         media = upload(s["img"], s["slug"]) if s.get("img") else 0
         p = upsert("posts", s["slug"], {
             "title": s["title"], "content": post_html(s), "status": "publish",
-            "categories": [cat], "featured_media": media,
+            "categories": [cat], "featured_media": media, "excerpt": "【PR】" + s["lead"],
         })
         done.append((s, p))
         print("post", p["id"], p["link"])
