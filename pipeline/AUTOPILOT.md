@@ -75,5 +75,6 @@
 2. `git add -A pipeline CLAUDE.md && git commit` → `git push -u origin claude/stickman-video-director-setup-dqcujk`
 3. 最後の返信（ユーザーのスマホに通知される）は日本語で短く:
    「明日の予約済み: ①タイトル 10:00 ②タイトル 16:00」（ショート・TikTokの件数は書かない。失敗時だけ書く）
+   **続けて「明日の投稿スケジュール」の表を必ず付ける（ユーザー希望）**: getScheduledPosts で翌日の全予約を取得し、時間順に「時間 / YouTube / TikTok」の表（本編・ショート①②③・バズショート・TikTokパート）。予約と表がずれていたら直してから送る。
    サムネ2枚と本編2本（圧縮版 out/<slug>-up.mp4、約7MB）を SendUserFile で送る（ユーザー希望: 毎日完成動画を送る）。
 失敗した工程があれば、何が予約できていないかをそのまま書く（成功したふりをしない）。
