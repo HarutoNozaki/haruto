@@ -1,0 +1,66 @@
+# 毎日の自動制作（無人実行の手順書）
+
+毎日 16:20 (Asia/Tokyo) に新しいセッションが起動し、この手順を上から順に実行する。
+ユーザーは見ていない前提。質問はしない（判断に迷ったら CLAUDE.md の方針で決める）。
+作業ブランチ: `claude/stickman-video-director-setup-dqcujk`（ここに commit / push する。PRは作らない）。
+
+## 0. 準備
+1. `git fetch origin claude/stickman-video-director-setup-dqcujk && git checkout claude/stickman-video-director-setup-dqcujk && git pull`
+2. `CLAUDE.md` を全部読む（ルール・投稿済み一覧・型の順番）。
+3. `bash pipeline/setup.sh`（描画ライブラリ + VOICEVOX を /opt/vv に。数分）
+   VOICEVOX: `V=/opt/vv/opt/voicevox_engine`
+
+## A. 今日公開された本編のショートを予約（最初にやる）
+1. Metricool `getScheduledPosts`（blogId 8503738, Asia/Tokyo, 今日〜3日後）で、今日公開予定だった本編2本の状態と publicUrl を確認。
+   まだ PUBLISHED でなければ `send_later` 15分後に「A を再実行」して、先に B に進む。
+2. 各話のショート3本（Drive に upload 済み。ID は CLAUDE.md の「自動制作ログ」）を予約。重複がないか必ず確認してから。
+   - 1話目(10:00公開): 当日17:00 / 翌日17:00 / 翌々日17:00
+   - 2話目(16:00公開): 当日18:00 / 翌日18:00 / 翌々日18:00
+   - 説明: フック1行 / `▼フル版はこちら` + 本編URL / `音声：VOICEVOX:青山龍星` / `#shorts #もしも #アニメ #雑学` ほか
+   - タイトル末尾 `#shorts #もしも`、firstCommentText `フル版はこちら👉 <本編URL>`
+   - type short, privacy public, category EDUCATION, madeForKids false, isAiGeneratedContent false
+
+## B. 明日の2話を作る
+### B1. テーマとタイトル
+- WebSearch で今の日本のトレンド（季節行事・ニュースの話題・YouTubeで伸びている「もしも」系アニメ）を調べる。
+- CLAUDE.md の「投稿済みの話」と被らないテーマを2つ。お金・生活・社会・雑学・歴史・科学など。
+- **扱わない**: 宗教、政治・選挙、特定の国や民族、実在の事件・事故・災害の被害、実在の人物・企業の批判、性的・暴力的な話、医療の断定。アンチが湧きそうな対立ネタは避ける。
+- 構成の型は CLAUDE.md の順番を回す（直前の話と同じ型にしない）。1話目と2話目も違う型。
+- タイトル: 【もしも】+ 数字/金額 + 結果が気になる形 + 【アニメ】（CLAUDE.md「タイトルの付け方」）。
+- 本物の数字・事例を3つ以上。出典（官公庁・統計・大手報道）をメモして説明欄に書く。
+
+### B2. 台本・絵
+- 似た型の過去回 `pipeline/episodes/<ep>/` をコピーして新しいフォルダ `pipeline/episodes/<slug>/`。
+- `audio/lines.txt` 32〜40行（3〜4.5分）。**1行目は必ず「もしも、〇〇したら、何が起きる？」**。
+- 冒頭の絵はその話で一番衝撃的な場面。背景・色・キャストを過去回と変える（街に5人並ぶ冒頭は禁止）。
+- `build_tl.py` の SECTION（話の区切り行）、`scenes.mjs`（各行の絵）、`sfx.py`、`thumb.mjs` を書き換え。キャラはオリジナル（takeru, misaki ほか）。
+- 読みが怪しい語（数字+単位、人名、難読語）は `tts.py` の FIX に追加。
+
+### B3. 音声・確認・書き出し（各話）
+1. `(cd $V && ./run --host 127.0.0.1 >/dev/null 2>&1 &)` → `curl 127.0.0.1:50021/version` が返るまで待つ → `python3 tts.py` → `pkill -f voicevox_engine`
+2. `node render.mjs line 1 2 ... N` で全行の静止画を出し、PIL で4x4程度のコンタクトシートにして**全部目で確認**。
+   直す: 文字とキャラの重なり、浮いている/めり込んでいる人物、画面外、吹き出しのはみ出し、誤字。直したら再確認。
+3. `bash build.sh` → `bash ../../../ending/append.sh out/<slug>-main.mp4 out/<slug>-end.mp4`
+4. `node thumb.mjs`（1280x720、白文字に白フチを付けない）→ 目で確認
+5. 本編圧縮: `bash pipeline/short/compress_main.sh out/<slug>-end.mp4 out/<slug>-up.mp4`（7.3MB 未満であること）
+6. ショート3本: `pipeline/short/configs/shorts/<x>.json` を参考に config を作り `python3 pipeline/short/mkshort.py cfg.json`
+   （1本目は冒頭行+一番盛り上がる区間、各40〜58秒）
+7. TikTok: 本編の長さ÷65秒で2〜3パート、**各パート65秒以上**、`"scale":720`。区切りは話の切れ目。ffprobe で長さを確認。
+8. 全ファイルを Drive「YouTube投稿」(1r98g3kOhxtEOwTsZ38LZ7r5Qlpe8DOS9) へ `create_file`（base64Content は `sha256:<hex>:<絶対パス>`、disableConversionToGoogleType true）。
+
+### B4. 予約（明日の日付）
+- YouTube本編: 1話目 **10:00**、2話目 **16:00**。type video, public, EDUCATION, madeForKids false, isAiGeneratedContent false,
+  videoThumbnailUrl（サムネ Drive）, 説明（要約 / 目次=チャプター / 出典 / 音声：VOICEVOX:青山龍星 / ハッシュタグ）, タグ, firstCommentText（問いかけ）。
+- TikTok（本編と同じ日）: 1話目 10:30 / 13:30 / 18:00(3パート時)、2話目 16:30 / 19:00 / 21:00。
+  キャプション `【PartN】フック 続きはPartN+1（今日HH時）#もしも #アニメ #雑学 …`、最終パートは「あなたならどうする？コメントで教えて」。
+  tiktokData.title 必須, privacyOption PUBLIC_TO_EVERYONE, isAigc false。
+- メディアURLは `https://drive.google.com/uc?export=download&id=<DriveID>`。
+- 予約後 `getScheduledPosts` で全件入ったか確認。
+
+### B5. 記録と報告
+1. CLAUDE.md の「投稿済みの話」表と「自動制作ログ」に、タイトル・型・公開日・uuid・Drive ID（本編/サムネ/ショート3/TikTok）を追記。
+2. `git add -A pipeline CLAUDE.md && git commit` → `git push -u origin claude/stickman-video-director-setup-dqcujk`
+3. 最後の返信（ユーザーのスマホに通知される）は日本語で短く:
+   「明日の予約済み: ①タイトル 10:00 ②タイトル 16:00 / ショート・TikTok 予約済み / 止めたいときは『ストップ』」
+   サムネ2枚を SendUserFile で送る。
+失敗した工程があれば、何が予約できていないかをそのまま書く（成功したふりをしない）。

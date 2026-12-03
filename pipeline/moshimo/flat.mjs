@@ -1,6 +1,9 @@
 // Flat "explainer anime" style: clean outlines, flat fills, round white faces. Code-drawn.
 import { createRequire } from 'node:module';
-const require = createRequire('/root/.claude/skills/directing-stickman-videos/package.json');
+import { existsSync } from 'node:fs';
+const _local = new URL('../package.json', import.meta.url).pathname;
+const _skill = '/root/.claude/skills/directing-stickman-videos/package.json';
+const require = createRequire(existsSync(new URL('../node_modules/@napi-rs/canvas', import.meta.url).pathname) ? _local : _skill);
 export const { createCanvas, GlobalFonts } = require('@napi-rs/canvas');
 const FONT_DIR = process.env.FONT_DIR || new URL('./fonts', import.meta.url).pathname;
 GlobalFonts.registerFromPath(`${FONT_DIR}/ZenMaruGothic-Bold.ttf`, 'ZenMaru');
