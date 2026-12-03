@@ -60,9 +60,21 @@ YouTubeチャンネル「もしもアニメ研究所」の動画を作り、Metr
 | 給料が全員同じになったら | l045ZC1dAW8 | 12/2 | 時系列型 |
 | 税金がゼロになったら | (12/3 16:00 予約) | 12/3 | 時系列型 |
 | スマホが消えたら | (12/4 16:00 予約) | 12/4 | ランキング型 |
+| 宝くじ7億円当たった男の1年後 | 制作済み・本編アップ待ち | | 物語型 |
 
 ## Drive ID（スマホ回）
 - shorts: 1QCXG28_gLDqCFpdW6Nvj5R5HdKb-6F6t / 1SUBq5B49vT7dzVluEiBoT-rjqNEIXKb5 / 1YketiFvMz42J1-FbCq3P9tVpoa1-Tx7h
 - tiktok (2パート): 1_oHOeE74q5E36gvFW61N6tDrCJF7I7g7 / 1LVP97mTGXrAX5PR_NizQwXBTEj4eXxjT
 - 本編: 1s5cFgh7bY4wgeW8mISOHxccb6JDrrdBj（YouTube 12/4 16:00 予約済み uuid 3911066511776564347）
 - thumbnail: 1f05mmipxwTpFovs1X-MEGZYXo8bUcHaJ
+
+## Drive ID（宝くじ回）
+- shorts: 157TaafgxuUYlQ8yVcgfXV_MPZxk6-s9B / 1HtrhIY_nsPKo2nxIo9enwgcF9ndI5W9Z / 1N329_uAj-izLy_Vp1dKLzET2BACGnpmT
+- tiktok (3パート, 75/66/63秒): 1FW7CVaYpSGxOc83wwz_uZ9OrVMKBlwdG / 12fpwiCKIwZy7U_8-q12ILpPOmDnjir0r / 1x80j5uy0idV9Kyh0ySC91FXy8r0BYosP
+- thumbnail: 1zr89oGCc6UzSUurJYNB3Y_IQfvxiID8y
+- 章: 0:00 / 0:12 主人公 / 0:41 銀行へ / 1:15 うわさ / 1:59 散財 / 2:27 1年後 / 2:44 どうすれば / 3:16 まとめ
+
+## タイトルの付け方（伸びやすい型）
+- 【もしも】＋数字・金額＋「〜した男の◯年後…」「〜したら…ヤバいことワースト5」など結果が気になる形＋【アニメ】
+- 季節ネタを合わせる（12月=年末ジャンボ、年末年始、受験、夏休みなど）
+- サムネの白文字は白フチを付けない（つぶれる）
