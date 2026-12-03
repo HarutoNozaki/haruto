@@ -51,12 +51,14 @@ body{background:#fbf4ea radial-gradient(#ecd6bd 1.3px,transparent 1.4px) 0 0/22p
 .main{background:rgba(255,255,255,.92)!important;border:none!important;border-radius:18px;box-shadow:0 6px 24px rgba(120,80,50,.12)}
 .article h2{background:linear-gradient(90deg,#e07a5f,#f2b880)!important;color:#fff!important;border:none!important;border-radius:14px;padding:14px 18px!important;font-size:21px;box-shadow:0 4px 12px rgba(224,122,95,.3)}
 .article h3{border:none!important;padding:0!important;background:none!important}
+.article h3.kr-name{display:inline-block;color:#3b2f4a!important;background:linear-gradient(transparent 58%,#ffe27a 58%)!important;padding:0 4px!important}
 .kami-card{background:#fff!important;border-width:0 0 0 6px!important;box-shadow:0 4px 16px rgba(0,0,0,.08)}
 .kami-card a:hover{opacity:.85;transform:translateY(-1px)}
-.footer{background:#3b2f4a!important}.footer,.footer *{color:#fff!important}
+.footer{background:#3b2f4a!important}
+.kr-reel summary::-webkit-details-marker{display:none}.kr-reel .kr-close{display:none}.kr-reel[open] .kr-open{display:none}.kr-reel[open] .kr-close{display:inline}.kr-reel[open] .kr-btn{background:#999!important}.footer,.footer *{color:#fff!important}
 #index-top .widget,.index-top{margin-bottom:16px}
 </style>"""
-TODAY_STYLE = """<style>.page .entry-title,.page .date-tags{display:none!important}.kr-reel summary::-webkit-details-marker{display:none}.kr-reel .kr-close{display:none}.kr-reel[open] .kr-open{display:none}.kr-reel[open] .kr-close{display:inline}.kr-reel[open] .kr-btn{background:#999!important}</style>"""
+TODAY_STYLE = """<style>.page .entry-title,.page .date-tags{display:none!important}</style>"""
 HERO = ('<div style="text-align:center;padding:30px 16px 24px;margin:0 0 22px;border-radius:20px;'
         'background:linear-gradient(135deg,#3b2f4a,#7b4b6a 55%,#e07a5f);color:#fff;box-shadow:0 8px 24px rgba(59,47,74,.3);">'
         "<div style='font-size:14px;letter-spacing:.3em;opacity:.85;'>TODAY'S PICK</div>"
@@ -65,12 +67,15 @@ HERO = ('<div style="text-align:center;padding:30px 16px 24px;margin:0 0 22px;bo
         '<div style="font-size:14px;margin-top:12px;opacity:.95;">Instagram・Threadsで紹介した商品をまとめています</div></div>')
 
 
+MEDAL = {1: "#d4a017", 2: "#5b8db8", 3: "#c0702f"}
+
+
 def item_html(it):
-    medal = {1: "#e6b422", 2: "#a8a9ad", 3: "#c47a3a"}.get(it["rank"], "#888")
+    medal = MEDAL.get(it["rank"], "#888")
     return f'''
 <div class="kami-card" style="border:2px solid {medal};border-color:{medal};border-radius:14px;padding:16px 18px;margin:22px 0;background:#fffdf6;">
 <p style="margin:0 0 6px;"><span style="background:{medal};color:#fff;font-weight:bold;padding:4px 14px;border-radius:20px;">第{it["rank"]}位</span></p>
-<h3 style="margin:8px 0 10px;font-size:22px;">{E(it["name"])}</h3>
+<h3 class="kr-name" style="margin:8px 0 12px;font-size:23px;">{E(it["name"])}</h3>
 <p style="margin-bottom:4px;">👍 <strong>ここがおすすめ</strong></p>
 <ul style="list-style:none;padding:0 0 0 4px;margin:0 0 14px;">{"".join(f'<li style="margin:6px 0;">✅ {E(g)}</li>' for g in (it["good"] if isinstance(it["good"], list) else [it["good"]]))}</ul>
 <p>⚠️ <strong>注意点：</strong>{E(it["bad"])}</p>
@@ -82,7 +87,7 @@ def item_html(it):
 
 def post_html(s):
     items = sorted(s["items"], key=lambda x: -x["rank"])  # 3位→1位の順（リールと同じ）
-    body = STYLE + PRTAG + f'<p>{E(s["lead"])}</p>' + "".join(item_html(i) for i in items)
+    body = STYLE + PRTAG + f'<p>{E(s["lead"])}</p>' + reel_card(s, show_title=False)
     body += ('<p style="font-size:13px;color:#666;">※価格・在庫は変動します。購入前にリンク先で最新情報をご確認ください。</p>'
              '<p style="font-size:13px;color:#666;">リール動画の音声：VOICEVOX</p>') + DISCLOSURE
     return "<!-- wp:html -->\n" + body + "\n<!-- /wp:html -->"
@@ -94,10 +99,10 @@ def media_url(mid):
         return ""
 
 
-def reel_card(s, p):
+def reel_card(s, p=None, show_title=True):
     """/today 用: リール1本 = 1枚のカード。押すとその場で下に3商品が開く（<details>、JS不要）。"""
-    img = media_url(p.get("featured_media"))
-    names = "".join(f'<span style="display:inline-block;background:#fff3e6;color:#a0522d;border-radius:14px;padding:3px 10px;margin:3px 4px 3px 0;font-size:13px;">{i["rank"]}位 {E(i["name"])}</span>'
+    img = media_url(p.get("featured_media")) if p else ""
+    names = "".join(f'<span style="display:inline-block;background:{MEDAL.get(i["rank"], "#888")};color:#fff;font-weight:bold;border-radius:16px;padding:5px 12px;margin:4px 5px 4px 0;font-size:15px;box-shadow:0 2px 4px rgba(0,0,0,.15);">{"👑 " if i["rank"] == 1 else ""}{i["rank"]}位 {E(i["name"])}</span>'
                     for i in sorted(s["items"], key=lambda x: x["rank"]))
     pic = f'<img src="{img}" alt="" style="width:100%;display:block;aspect-ratio:1200/630;object-fit:cover;">' if img else ""
     items = "".join(item_html(i) for i in sorted(s["items"], key=lambda x: -x["rank"]))
@@ -105,7 +110,7 @@ def reel_card(s, p):
 <summary style="list-style:none;cursor:pointer;">{pic}
 <div style="padding:14px 16px 18px;">
 <span style="background:#3b2f4a;color:#fff;font-size:12px;font-weight:bold;border-radius:10px;padding:3px 10px;">🎬 {E(s["slot"])}のリール</span>
-<div style="font-size:19px;font-weight:bold;margin:10px 0 8px;line-height:1.5;">{E(s["title"])}</div>
+{f'<div style="font-size:19px;font-weight:bold;margin:10px 0 8px;line-height:1.5;">{E(s["title"])}</div>' if show_title else '<div style="height:10px"></div>'}
 <div>{names}</div>
 <div class="kr-btn" style="margin-top:14px;text-align:center;background:linear-gradient(90deg,#e07a5f,#f2b880);color:#fff;font-weight:bold;border-radius:30px;padding:12px;"><span class="kr-open">この3商品を見る ▼</span><span class="kr-close">閉じる ▲</span></div>
 </div></summary>
