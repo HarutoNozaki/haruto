@@ -42,11 +42,31 @@ DISCLOSURE = ('<p style="font-size:13px;color:#666;border:1px solid #ddd;padding
               '<strong>#PR</strong> この記事には広告（アフィリエイトリンク）が含まれます。'
               'Amazonのアソシエイトとして、暮らしらくナビは適格販売により収入を得ています。</p>')
 
+STYLE = """<style>
+body{background:#fbf4ea radial-gradient(#ecd6bd 1.3px,transparent 1.4px) 0 0/22px 22px fixed !important;}
+.sns-share,.sns-follow,.toc{display:none!important}
+.header-container{background:linear-gradient(135deg,#3b2f4a,#7b4b6a 55%,#e07a5f)!important}
+.header-container .site-name-text{color:#fff!important;letter-spacing:.15em;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.25)}
+.main{background:rgba(255,255,255,.92)!important;border:none!important;border-radius:18px;box-shadow:0 6px 24px rgba(120,80,50,.12)}
+.article h2{background:linear-gradient(90deg,#e07a5f,#f2b880)!important;color:#fff!important;border:none!important;border-radius:14px;padding:14px 18px!important;font-size:21px;box-shadow:0 4px 12px rgba(224,122,95,.3)}
+.article h3{border:none!important;padding:0!important;background:none!important}
+.kami-card{background:#fff!important;border-width:0 0 0 6px!important;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.kami-card a:hover{opacity:.85;transform:translateY(-1px)}
+.footer{background:#3b2f4a!important;color:#fff}
+</style>"""
+TODAY_STYLE = """<style>.page .entry-title,.page .date-tags{display:none!important}</style>"""
+HERO = ('<div style="text-align:center;padding:30px 16px 24px;margin:0 0 22px;border-radius:20px;'
+        'background:linear-gradient(135deg,#3b2f4a,#7b4b6a 55%,#e07a5f);color:#fff;box-shadow:0 8px 24px rgba(59,47,74,.3);">'
+        "<div style='font-size:14px;letter-spacing:.3em;opacity:.85;'>TODAY'S PICK</div>"
+        '<div style="font-size:34px;font-weight:900;margin:6px 0 8px;">🎁 今日の神商品</div>'
+        '<div style="display:inline-block;background:#fff;color:#7b4b6a;font-weight:bold;border-radius:20px;padding:4px 16px;font-size:15px;">{date} 更新</div>'
+        '<div style="font-size:14px;margin-top:12px;opacity:.95;">Instagram・Threadsで紹介した商品をまとめています</div></div>')
+
 
 def item_html(it):
     medal = {1: "#e6b422", 2: "#a8a9ad", 3: "#c47a3a"}.get(it["rank"], "#888")
     return f'''
-<div style="border:2px solid {medal};border-radius:14px;padding:16px 18px;margin:22px 0;background:#fffdf6;">
+<div class="kami-card" style="border:2px solid {medal};border-color:{medal};border-radius:14px;padding:16px 18px;margin:22px 0;background:#fffdf6;">
 <p style="margin:0 0 6px;"><span style="background:{medal};color:#fff;font-weight:bold;padding:4px 14px;border-radius:20px;">第{it["rank"]}位</span></p>
 <h3 style="margin:8px 0 10px;font-size:22px;">{E(it["name"])}</h3>
 <p>👍 <strong>ここが神：</strong>{E(it["good"])}</p>
@@ -59,7 +79,7 @@ def item_html(it):
 
 def post_html(s):
     items = sorted(s["items"], key=lambda x: -x["rank"])  # 3位→1位の順（リールと同じ）
-    body = DISCLOSURE + f'<p>{E(s["lead"])}</p>' + "".join(item_html(i) for i in items)
+    body = STYLE + DISCLOSURE + f'<p>{E(s["lead"])}</p>' + "".join(item_html(i) for i in items)
     body += ('<p style="font-size:13px;color:#666;">※価格・在庫は変動します。購入前にリンク先で最新情報をご確認ください。</p>'
              '<p style="font-size:13px;color:#666;">リール動画の音声：VOICEVOX</p>')
     return "<!-- wp:html -->\n" + body + "\n<!-- /wp:html -->"
@@ -106,7 +126,7 @@ def main(fn):
         print("post", p["id"], p["link"])
 
     # /today 固定ページ: 今日の全セット＋最近の記事一覧
-    parts = [DISCLOSURE, f'<p style="text-align:center;font-weight:bold;font-size:18px;">📅 {d["date"].replace("-", "/")} 更新｜InstagramとThreadsで紹介した商品はここにまとめています</p>']
+    parts = [STYLE, TODAY_STYLE, HERO.format(date=d["date"].replace("-", "/")), DISCLOSURE]
     for s, p in done:
         parts.append(f'<h2>{E(s["title"])}</h2>')
         items = sorted(s["items"], key=lambda x: -x["rank"])
