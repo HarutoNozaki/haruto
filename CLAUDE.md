@@ -58,6 +58,7 @@ YouTubeチャンネル「もしもアニメ研究所」の動画を作り、Metr
   - 楽天アフィリエイトID: 5a51877d.b041dad3.5a51877e.52f0c3f6（リンク = https://hb.afl.rakuten.co.jp/hgc/<ID>/?pc=<URLエンコードした楽天URL>）
   - AmazonトラッキングID: fpsgearlab-22（リンク = https://www.amazon.co.jp/dp/<ASIN>?tag=fpsgearlab-22）
   - 12/4 からユーザー許可で投稿開始（Threads＋IGリール）。量産判定を避けるため型・背景・声・キャプションを毎回変える（AUTOPILOT D2）。**1日2本**（ユーザー指示 12/4）: IGリール 12:00・20:00、Threads 12:30・20:30（テーマは別々に）。X は無料プランで不可のため保留。商品は「直近の売れ筋＋累計の売れ数」で毎日選ぶ（AUTOPILOT D）。
+  - **サイト「暮らしらくナビ」https://kurashiraku-navi.site/today/**（WordPress/Xserver, user kurasiraku, REST認証はプロキシが付与）。IG・Threadsのプロフ欄リンク＝/today/、Amazonアソシエイトにも登録済み（12/4）。毎日 `pipeline/affiliate/site/publish.py` で記事2本＋/today 更新（AUTOPILOT D4.5）。lit.link は使わない。
   - 画像はオリジナルで作る（Amazonの商品画像は使わない）。必ず #PR と「Amazonのアソシエイトとして適格販売により収入を得ています」。IGは「プロフのリンクから」誘導、Xはリンク直貼り。
 - メディアは `https://drive.google.com/uc?export=download&id=<DriveID>` で渡す（Metricoolが再ホスト）。
 - updateScheduledPost は全内容が必要。id が変わり uuid は残る。
