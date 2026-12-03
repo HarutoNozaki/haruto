@@ -1,6 +1,6 @@
 # Concatenate VOICEVOX line wavs into narration.wav and write timeline.json with caption timing.
 import json, re, wave, numpy as np
-SR = 24000; GAP = 0.25; SECTION = set(); LEAD = 0.15
+SR = 24000; GAP = 0.05; SECTION = set(); LEAD = 0.1
 lines = [l.strip() for l in open('audio/lines.txt', encoding='utf-8') if l.strip()]
 def parts(s): return re.findall(r'[^、。？！]+[、。？！」]*|[、。？！」]+', s) or [s]
 def chunks(s):
@@ -31,7 +31,7 @@ for i, s in enumerate(lines, 1):
     for k in range(len(caps)): caps[k]['e'] = caps[k + 1]['s'] if k + 1 < len(caps) else en
     TL.append({'text': s, 'start': st, 'end': en, 'caps': caps})
     audio.append(x); audio.append(np.zeros(int(GAP * SR), np.int16)); t += dur + GAP
-audio.append(np.zeros(int(0.8 * SR), np.int16)); t += 0.8
+audio.append(np.zeros(int(0.6 * SR), np.int16)); t += 0.6
 y = np.concatenate(audio); o = wave.open('audio/narration.wav', 'wb'); o.setnchannels(1); o.setsampwidth(2); o.setframerate(SR); o.writeframes(y.tobytes()); o.close()
 json.dump({'duration': t, 'voice': 'VOICEVOX ずんだもん ノーマル (speaker 3), default params', 'lines': TL}, open('audio/timeline.json', 'w'), ensure_ascii=False, indent=1)
 print('duration', round(t, 2))

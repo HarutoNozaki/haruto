@@ -1,99 +1,109 @@
-// アフィリエイト用リール「冬の乾燥がバカらしくなる神アイテム」 縦1080x1920。 usage: node render.mjs line 1 2 .. | still t | frames
+// アフィリエイト用リール「冬の乾燥がバカらしくなる神アイテム」 縦1080x1920（派手版）。 usage: node render.mjs line 1 2 .. | still t | frames
 import fs from 'node:fs';
 import { createCanvas, W, H, INK, lerp, easeOut, easeBack, prog, circ, ell, rrect, line, poly, text } from '../../moshimo/flat.mjs';
 const TL = JSON.parse(fs.readFileSync(new URL('./audio/timeline.json', import.meta.url)));
-const LS = TL.lines.map((l, i) => i === 0 ? 0 : l.start - 0.12);
+const LS = TL.lines.map((l, i) => i === 0 ? 0 : l.start - 0.08);
 const FPS = 30, canvas = createCanvas(W, H), ctx = canvas.getContext('2d');
-const RED = '#e3262f', GOLD = '#ffd400', BLUE = '#1e6fd9', WHITE = '#ffffff';
+const RED = '#ff2436', GOLD = '#ffd400', BLUE = '#1e6fd9', WHITE = '#ffffff';
 const lineAt = t => { let i = 0; while (i + 1 < LS.length && t >= LS[i + 1]) i++; return i; };
+const rnd = (k) => { const x = Math.sin(k * 127.1) * 43758.5453; return x - Math.floor(x); };
 
-// 背景: ぼかした街の夜景風のドット（オリジナル）
-function bg(t) {
-  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2a2f5a'); g.addColorStop(1, '#4b2d5e'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  for (let i = 0; i < 46; i++) {
-    const x = (i * 211.7) % W, y = (i * 137.3 + t * (8 + i % 5 * 3)) % H, r = 40 + (i * 37) % 90;
-    const cols = ['255,200,80', '255,110,150', '120,200,255', '255,255,255'];
-    const rg = ctx.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, `rgba(${cols[i % 4]},0.35)`); rg.addColorStop(1, `rgba(${cols[i % 4]},0)`);
-    ctx.fillStyle = rg; ctx.fillRect(x - r, y - r, r * 2, r * 2);
-  }
+// 背景: 回転する集中線（シーンごとに配色）＋キラキラ
+const THEME = { hook: ['#ff2436', '#ff7a00'], 3: ['#0b5cd6', '#2fa0ff'], 2: ['#ff7a00', '#ffb300'], 1: ['#c4001d', '#ffcc00'], end: ['#7a1fd6', '#ff3ea5'] };
+function bg(t, th) {
+  const [a, b] = THEME[th]; ctx.fillStyle = a; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.translate(W / 2, 760); ctx.rotate(t * 0.35); ctx.fillStyle = b;
+  for (let i = 0; i < 28; i += 2) { const q = i / 28 * 6.2832, r = (i + 1) / 28 * 6.2832; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(q) * 2600, Math.sin(q) * 2600); ctx.lineTo(Math.cos(r) * 2600, Math.sin(r) * 2600); ctx.fill(); }
+  ctx.restore();
+  const rg = ctx.createRadialGradient(W / 2, 760, 60, W / 2, 760, 700); rg.addColorStop(0, 'rgba(255,255,255,0.55)'); rg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 18; i++) { const tw = 0.5 + 0.5 * Math.sin(t * 6 + i * 1.7); star(rnd(i) * W, 200 + rnd(i + 40) * 1500, 10 + 22 * tw, WHITE, tw); }
 }
-// 太い見出し（黒フチ＋白フチ）
-function big(s, x, y, size, col, { rot = 0, k = 1 } = {}) {
-  if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k, k);
+function star(x, y, r, col, a = 1) { ctx.save(); ctx.globalAlpha = a; poly(ctx, [[x, y - r], [x + r * 0.22, y - r * 0.22], [x + r, y], [x + r * 0.22, y + r * 0.22], [x, y + r], [x - r * 0.22, y + r * 0.22], [x - r, y], [x - r * 0.22, y - r * 0.22]], col, { stroke: null }); ctx.restore(); }
+// 太い見出し（白フチ＋黒フチ＋影）
+function big(s, x, y, size, col, { rot = 0, k = 1, alpha = 1 } = {}) {
+  if (k <= 0) return; ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k, k);
   ctx.font = `700 ${size}px ZenMaru`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
-  ctx.lineWidth = size * 0.32; ctx.strokeStyle = WHITE; ctx.strokeText(s, 0, 0);
-  ctx.lineWidth = size * 0.18; ctx.strokeStyle = INK; ctx.strokeText(s, 0, 0);
+  ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillText(s, size * 0.06, size * 0.08);
+  ctx.lineWidth = size * 0.34; ctx.strokeStyle = INK; ctx.strokeText(s, 0, 0);
+  if (col !== WHITE) { ctx.lineWidth = size * 0.2; ctx.strokeStyle = WHITE; ctx.strokeText(s, 0, 0); }
   ctx.fillStyle = col; ctx.fillText(s, 0, 0); ctx.restore();
 }
-function fit(s, max, w = 980) { return Math.min(max, Math.floor(w / (s.length * 1.02))); }
-// 赤 or 青 の枠つきコメント箱
-function box(label, rows, y, col, u, t0) {
-  const k = easeBack(prog(u, t0, t0 + 0.3)); if (k <= 0) return;
-  const h = 70 + rows.length * 80;
-  ctx.save(); ctx.translate(W / 2, y + h / 2); ctx.scale(k, k); ctx.translate(-W / 2, -(y + h / 2));
-  rrect(ctx, 70, y, 940, h, 8, WHITE, { stroke: col, w: 14 });
-  rrect(ctx, 70, y - 34, 230, 60, 8, col, { stroke: null }); text(ctx, label, 185, y - 4, { size: 38, color: WHITE, outline: null });
-  rows.forEach((r, i) => text(ctx, r, 110, y + 80 + i * 80, { size: 66, color: INK, outline: null, align: 'left' }));
+const fit = (s, max, w = 1000) => Math.min(max, Math.floor(w / (s.length * 1.02)));
+const slam = (u, t0, d = 0.18) => { const k = prog(u, t0, t0 + d); return k <= 0 ? 0 : lerp(2.6, 1, easeOut(k)); };
+const pop = (u, t0) => easeBack(prog(u, t0, t0 + 0.22));
+// コメント箱（左右からスライドイン）
+function box(label, rows, y, col, u, t0, fromLeft) {
+  const k = easeOut(prog(u, t0, t0 + 0.2)); if (k <= 0) return;
+  const h = 60 + rows.length * 86, dx = (1 - k) * (fromLeft ? -1100 : 1100);
+  ctx.save(); ctx.translate(dx, 0); ctx.rotate(fromLeft ? -0.015 : 0.015);
+  rrect(ctx, 60, y, 960, h, 10, WHITE, { stroke: col, w: 16 });
+  rrect(ctx, 60, y - 40, 260, 70, 10, col, { stroke: null }); text(ctx, label, 190, y - 5, { size: 44, color: WHITE, outline: null });
+  rows.forEach((r, i) => text(ctx, r, W / 2, y + 74 + i * 86, { size: 74, color: INK, outline: null }));
   ctx.restore();
 }
 // ── 商品イラスト（オリジナル・ブランドなし）──
+function halo(x, y, r, t) { for (let i = 0; i < 3; i++) { ctx.globalAlpha = 0.25; circ(ctx, x, y, r + 18 * i + 8 * Math.sin(t * 5 + i), WHITE, { stroke: null }); } ctx.globalAlpha = 1; }
 function humidifier(x, y, s, u) {
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-  for (let i = 0; i < 5; i++) { const p = (u * 0.6 + i / 5) % 1; ctx.globalAlpha = (1 - p) * 0.8; circ(ctx, Math.sin(i * 2 + u) * 30, -190 - p * 110, 22 + p * 30, '#e8f6ff', { stroke: null }); }
-  ctx.globalAlpha = 1;
-  rrect(ctx, -110, -180, 220, 340, 90, '#f4f7fb', { w: 8 }); rrect(ctx, -70, -60, 140, 150, 30, '#bfe6ff', { w: 6 });
-  circ(ctx, 0, 125, 16, '#7ad0ff', { w: 5 }); ell(ctx, 0, -180, 40, 14, '#d0d8e2', 0, { w: 6 });
-  text(ctx, 'USB', 0, 15, { size: 40, color: '#4a86b8', outline: null }); ctx.restore();
+  for (let i = 0; i < 5; i++) { const p = (u * 0.8 + i / 5) % 1; ctx.globalAlpha = (1 - p) * 0.85; circ(ctx, Math.sin(i * 2 + u) * 26, -190 - p * 90, 20 + p * 26, WHITE, { stroke: null }); }
+  ctx.globalAlpha = 1; rrect(ctx, -110, -180, 220, 340, 90, '#f4f7fb', { w: 9 }); rrect(ctx, -70, -60, 140, 150, 30, '#9fdcff', { w: 7 });
+  circ(ctx, 0, 125, 16, '#38b6ff', { w: 5 }); ell(ctx, 0, -180, 40, 14, '#d0d8e2', 0, { w: 6 }); text(ctx, 'USB', 0, 15, { size: 42, color: '#2a74b0', outline: null }); ctx.restore();
 }
 function jar(x, y, s) {
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-  rrect(ctx, -170, -60, 340, 210, 40, '#ffffff', { w: 8 }); rrect(ctx, -185, -140, 370, 100, 30, '#3d8de0', { w: 8 });
-  rrect(ctx, -120, 0, 240, 100, 16, '#eaf3ff', { w: 5 }); text(ctx, '白色ワセリン', 0, 50, { size: 40, color: '#2b5fa0', outline: null });
-  circ(ctx, 120, -200, 46, '#fffbe8', { w: 6 }); text(ctx, '数百円', 120, -200, { size: 26, color: RED, outline: null }); ctx.restore();
+  rrect(ctx, -170, -60, 340, 210, 40, '#ffffff', { w: 9 }); rrect(ctx, -185, -140, 370, 100, 30, '#2f86ff', { w: 9 });
+  rrect(ctx, -120, 0, 240, 100, 16, '#eaf3ff', { w: 5 }); text(ctx, 'ワセリン', 0, 50, { size: 50, color: '#1f5fae', outline: null }); ctx.restore();
 }
 function mask(x, y, s, u) {
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-  line(ctx, [-230, -40], [-330, -120], { w: 10 }); line(ctx, [-230, 60], [-330, 120], { w: 10 }); line(ctx, [230, -40], [330, -120], { w: 10 }); line(ctx, [230, 60], [330, 120], { w: 10 });
-  rrect(ctx, -240, -120, 480, 250, 70, '#ffffff', { w: 8 });
-  for (let k = -1; k <= 1; k++) line(ctx, [-200, k * 55], [200, k * 55], { color: '#cfd8e3', w: 6 });
-  for (let i = 0; i < 4; i++) { const yy = -60 + ((u * 90 + i * 60) % 200); poly(ctx, [[-150 + i * 100, yy - 30], [-130 + i * 100, yy + 5], [-170 + i * 100, yy + 5]], '#7cc8ff', { w: 4 }); circ(ctx, -150 + i * 100, yy + 8, 20, '#7cc8ff', { stroke: null }); }
-  text(ctx, 'うるおい', 0, 190, { size: 46, color: '#2b7fd0', outline: WHITE, ow: 10 }); ctx.restore();
+  for (const [a, b] of [[[-230, -40], [-330, -120]], [[-230, 60], [-330, 120]], [[230, -40], [330, -120]], [[230, 60], [330, 120]]]) line(ctx, a, b, { w: 11 });
+  rrect(ctx, -240, -120, 480, 250, 70, '#ffffff', { w: 9 }); for (let k = -1; k <= 1; k++) line(ctx, [-200, k * 55], [200, k * 55], { color: '#cfd8e3', w: 6 });
+  for (let i = 0; i < 4; i++) { const yy = -60 + ((u * 110 + i * 60) % 200); poly(ctx, [[-150 + i * 100, yy - 30], [-130 + i * 100, yy + 5], [-170 + i * 100, yy + 5]], '#38b6ff', { w: 4 }); circ(ctx, -150 + i * 100, yy + 8, 20, '#38b6ff', { stroke: null }); }
+  ctx.restore();
 }
-function rankHead(n, name, u, first) {
-  const k = first ? easeOut(prog(u, 0, 0.25)) : 1;
-  big(`第${n}位`, W / 2, 330, 150, WHITE, { rot: -0.03, k: first ? lerp(1.6, 1, k) : 1 });
-  big(name, W / 2, 500, fit(name, 130), RED, { rot: -0.03, k });
-}
+function crown(x, y, s) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); poly(ctx, [[-120, 60], [-140, -60], [-60, 0], [0, -90], [60, 0], [140, -60], [120, 60]], GOLD, { w: 10 }); for (const cx of [-140, 0, 140]) circ(ctx, cx, cx === 0 ? -100 : -70, 18, RED, { w: 6 }); ctx.restore(); }
+function confetti(u) { for (let i = 0; i < 60; i++) { const x = rnd(i) * W + Math.sin(u * 3 + i) * 40, y = ((rnd(i + 9) * H + u * (500 + rnd(i + 3) * 400)) % (H + 100)) - 50; ctx.save(); ctx.translate(x, y); ctx.rotate(u * 5 + i); ctx.fillStyle = ['#ffd400', '#ff2436', '#2fa0ff', '#ffffff', '#3ddc84'][i % 5]; ctx.fillRect(-12, -6, 24, 12); ctx.restore(); } }
+
 const RANK = [
-  { n: 3, name: '卓上加湿器', art: (u) => humidifier(W / 2, 800, 0.9, u), good: ['枕元に置くだけ', 'この手軽さが最強'], bad: ['毎日の水の入れかえは', 'ちょっと面倒'] },
-  { n: 2, name: '白色ワセリン', art: () => jar(W / 2, 800, 0.95), good: ['唇・手・かかとに', '少しずつで長持ち'], bad: ['べたつくので', 'ほんの少しでOK'] },
-  { n: 1, name: 'ぬれマスク', art: (u) => mask(W / 2, 800, 0.95, u), good: ['寝ている間に', 'のどをしっとり'] },
+  { n: 3, th: 3, name: '卓上加湿器', art: (u) => humidifier(0, 0, 1.0, u), good: ['枕元に置くだけ', '手軽さ最強'], bad: ['水の入れかえは', 'ちょっと面倒'] },
+  { n: 2, th: 2, name: '白色ワセリン', art: () => jar(0, 0, 1.0), good: ['唇も手もかかとも', 'これ一つ'], bad: ['べたつくから', 'ほんの少しでOK'] },
+  { n: 1, th: 1, name: 'ぬれマスク', art: (u) => mask(0, 0, 0.95, u), good: ['寝てる間に', 'のどをしっとり'] },
 ];
-// 各行 → [ランキング番号, 表示する箱の数]
-const PLAN = [null, [0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], 'end'];
-const S = PLAN.map((p, i) => (u) => {
-  if (p === null) { // つかみ
-    big('冬の乾燥が', W / 2, 420, 120, WHITE, { rot: -0.04, k: easeBack(prog(u, 0, 0.3)) });
-    big('バカらしくなる', W / 2, 590, 130, GOLD, { rot: -0.04, k: easeBack(prog(u, 0.25, 0.55)) });
-    big('神アイテム', W / 2, 800, 190, RED, { rot: -0.04, k: easeBack(prog(u, 0.5, 0.8)) });
-    big('挙げてくw', W / 2 + 160, 990, 100, WHITE, { rot: -0.04, k: easeBack(prog(u, 0.9, 1.2)) });
-    humidifier(230, 1230, 0.55, u); jar(560, 1270, 0.55); mask(860, 1240, 0.45, u); return;
+const PLAN = ['hook', [0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], 'end'];
+let SHAKE = 0;
+const S = PLAN.map((p, i) => (u, t) => {
+  if (p === 'hook') {
+    bg(t, 'hook');
+    big('冬の乾燥が', W / 2, 380, 130, WHITE, { rot: -0.05, k: slam(u, 0) });
+    big('バカらしくなる', W / 2, 560, 132, GOLD, { rot: -0.05, k: slam(u, 0.35) });
+    const g = 1 + 0.06 * Math.sin(u * 14); big('神アイテム', W / 2, 790, 210 * g, RED, { rot: -0.05, k: slam(u, 0.7, 0.2) });
+    big('挙げてくw', W / 2 + 170, 990, 110, WHITE, { rot: -0.08, k: pop(u, 1.1) });
+    if (u >= 0.7 && u < 1.0) SHAKE = 22 * (1 - (u - 0.7) / 0.3);
+    [[200, 1290, (uu) => humidifier(0, 0, 0.5, uu)], [540, 1330, () => jar(0, 0, 0.5)], [880, 1290, (uu) => mask(0, 0, 0.42, uu)]].forEach(([x, y, f], j) => { const k = pop(u, 1.3 + j * 0.12); if (k > 0) { ctx.save(); ctx.translate(x, y + Math.sin(u * 6 + j) * 10); ctx.scale(k, k); f(u); ctx.restore(); } });
+    return;
   }
   if (p === 'end') {
-    big('保存して', W / 2, 520, 140, WHITE, { rot: -0.04, k: easeBack(prog(u, 0, 0.3)) });
-    big('買い物のときに', W / 2, 690, 110, GOLD, { rot: -0.04, k: easeBack(prog(u, 0.3, 0.6)) });
-    big('見返してね', W / 2, 850, 130, WHITE, { rot: -0.04, k: easeBack(prog(u, 0.6, 0.9)) });
-    const k = easeBack(prog(u, 2.0, 2.3)); if (k > 0) { ctx.save(); ctx.translate(W / 2, 1080); ctx.scale(k, k); rrect(ctx, -380, -70, 760, 140, 70, RED, { w: 8 }); text(ctx, 'リンクはプロフィールから', 0, 0, { size: 58, color: WHITE, outline: null }); ctx.restore(); }
-    text(ctx, '#PR', W / 2, 1220, { size: 40, color: '#ddd', outline: null }); return;
+    bg(t, 'end');
+    big('保存して', W / 2, 520, 160, WHITE, { rot: -0.05, k: slam(u, 0) });
+    big('見返してね！', W / 2, 720, 150, GOLD, { rot: -0.05, k: slam(u, 0.3) });
+    const k = pop(u, 1.0), b = 1 + 0.05 * Math.sin(u * 10); if (k > 0) { ctx.save(); ctx.translate(W / 2, 960); ctx.scale(k * b, k * b); rrect(ctx, -400, -80, 800, 160, 80, RED, { w: 10 }); text(ctx, 'リンクはプロフから', 0, 0, { size: 64, color: WHITE, outline: null }); ctx.restore(); }
+    text(ctx, '#PR', W / 2, 1120, { size: 42, color: WHITE, outline: null }); return;
   }
-  const [r, nb] = p, R = RANK[r], prevSame = PLAN[i - 1] && PLAN[i - 1][0] === r;
-  rankHead(R.n, R.name, u, !prevSame); R.art(u);
-  if (nb >= 1) box("いいところ", R.good, 1030, RED, u, PLAN[i - 1][1] >= 1 ? -1 : 0.15);
-  if (nb >= 2 && R.bad) box('注意点', R.bad, 1310, BLUE, u, 0.15);
+  const [r, nb] = p, R = RANK[r], first = PLAN[i - 1][0] !== r, U = first ? u : u + 10;
+  bg(t, R.th); if (R.n === 1) confetti(t);
+  if (first && u < 0.3) SHAKE = 26 * (1 - u / 0.3);
+  big(`第${R.n}位`, W / 2, 300, 170, R.n === 1 ? GOLD : WHITE, { rot: -0.04, k: slam(U, 0) });
+  big(R.name, W / 2, 480, fit(R.name, 150), RED, { rot: -0.04, k: slam(U, 0.15) });
+  const ka = pop(U, 0.3), y = 790 + Math.sin(t * 4) * 12;
+  if (ka > 0) { halo(W / 2, y, 230, t); ctx.save(); ctx.translate(W / 2, y); ctx.scale(ka, ka); ctx.rotate(Math.sin(t * 3) * 0.04); R.art(t); ctx.restore(); if (R.n === 1) crown(W / 2 + 230, y - 230, 0.6 * ka); }
+  if (nb >= 1) box('いいところ', R.good, 1060, RED, u, nb === 1 ? 0.05 : -1, true);
+  if (nb >= 2 && R.bad) box('注意点', R.bad, 1340, BLUE, u, 0.05, false);
 });
 function frame(t) {
-  const i = lineAt(t), u = t - LS[i]; bg(t); S[i](u);
-  const f = Math.max(0, 1 - u / 0.1); if (f > 0 && i > 0) { ctx.fillStyle = `rgba(255,255,255,${0.4 * f})`; ctx.fillRect(0, 0, W, H); }
+  const i = lineAt(t), u = t - LS[i]; SHAKE = 0;
+  ctx.save(); ctx.clearRect(0, 0, W, H); S[i](u, t); ctx.restore();
+  if (SHAKE > 0) { const img = ctx.getImageData(0, 0, W, H); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.putImageData(img, Math.round((rnd(t * 97) - 0.5) * SHAKE * 2), Math.round((rnd(t * 61) - 0.5) * SHAKE * 2)); }
+  const f = Math.max(0, 1 - u / 0.12); if (f > 0 && i > 0) { ctx.fillStyle = `rgba(255,255,255,${0.7 * f})`; ctx.fillRect(0, 0, W, H); }
 }
 const a = process.argv;
 if (a[2] === 'line') for (const s of a.slice(3)) { const i = +s - 1; frame(TL.lines[i].end - 0.05); fs.writeFileSync(new URL(`./out/l-${s}.png`, import.meta.url), canvas.toBuffer('image/png')); }
