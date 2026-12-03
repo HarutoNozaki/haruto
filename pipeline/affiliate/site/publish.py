@@ -87,6 +87,36 @@ def post_html(s):
              '<p style="font-size:13px;color:#666;">リール動画の音声：VOICEVOX</p>') + DISCLOSURE
     return "<!-- wp:html -->\n" + body + "\n<!-- /wp:html -->"
 
+def media_url(mid):
+    try:
+        return api("GET", f"/media/{mid}")["source_url"] if mid else ""
+    except Exception:
+        return ""
+
+
+def reel_card(s, p):
+    """/today 用: リール1本 = 1枚のカード（押すとその3商品だけの記事へ）。"""
+    img = media_url(p.get("featured_media"))
+    names = "".join(f'<span style="display:inline-block;background:#fff3e6;color:#a0522d;border-radius:14px;padding:3px 10px;margin:3px 4px 3px 0;font-size:13px;">{i["rank"]}位 {E(i["name"])}</span>'
+                    for i in sorted(s["items"], key=lambda x: x["rank"]))
+    pic = f'<img src="{img}" alt="" style="width:100%;display:block;aspect-ratio:1200/630;object-fit:cover;">' if img else ""
+    return f'''<a href="{p["link"]}" style="display:block;text-decoration:none;color:inherit;margin:18px 0 26px;">
+<div style="border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.12);">{pic}
+<div style="padding:14px 16px 18px;">
+<span style="background:#3b2f4a;color:#fff;font-size:12px;font-weight:bold;border-radius:10px;padding:3px 10px;">🎬 {E(s["slot"])}のリール</span>
+<div style="font-size:19px;font-weight:bold;margin:10px 0 8px;line-height:1.5;">{E(s["title"])}</div>
+<div>{names}</div>
+<div style="margin-top:14px;text-align:center;background:linear-gradient(90deg,#e07a5f,#f2b880);color:#fff;font-weight:bold;border-radius:30px;padding:12px;">この3商品を見る ▶</div>
+</div></div></a>'''
+
+
+def past_card(r):
+    m = (r.get("_embedded", {}).get("wp:featuredmedia") or [{}])[0].get("source_url", "")
+    pic = f'<img src="{m}" alt="" style="width:110px;height:58px;object-fit:cover;border-radius:8px;flex:none;">' if m else ""
+    return (f'<a href="{r["link"]}" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit;'
+            f'background:#fff;border-radius:12px;padding:8px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.08);">{pic}'
+            f'<span style="font-size:14px;font-weight:bold;line-height:1.4;">{r["title"]["rendered"]}</span></a>')
+
 
 def ensure_cat():
     r = api("GET", "/categories?search=" + urllib.parse.quote(CAT_NAME))
@@ -146,14 +176,13 @@ def main(fn):
 
     # /today 固定ページ: 今日の全セット＋最近の記事一覧
     parts = [STYLE, TODAY_STYLE, HERO.format(date=d["date"].replace("-", "/")), PRTAG]
+    parts.append('<p style="text-align:center;font-weight:bold;margin:8px 0 4px;">見たいリールを選んでください 👇</p>')
     for s, p in done:
-        parts.append(f'<h2>{E(s["title"])}</h2>')
-        items = sorted(s["items"], key=lambda x: -x["rank"])
-        parts += [item_html(i) for i in items]
-        parts.append(f'<p style="text-align:right;"><a href="{p["link"]}">→ くわしい記事を読む</a></p>')
-    recent = api("GET", f"/posts?categories={cat}&per_page=10")
-    parts.append("<h2>過去のおすすめ商品</h2><ul>" + "".join(
-        f'<li><a href="{r["link"]}">{r["title"]["rendered"]}</a></li>' for r in recent) + "</ul>")
+        parts.append(reel_card(s, p))
+    recent = [r for r in api("GET", f"/posts?categories={cat}&per_page=12&_embed=wp:featuredmedia")
+              if r["id"] not in {p["id"] for _, p in done}]
+    if recent:
+        parts.append("<h2>過去のおすすめ商品</h2>" + "".join(past_card(r) for r in recent))
     parts.append(DISCLOSURE)
     pg = upsert("pages", "today", {"title": "今日のおすすめ商品", "status": "publish",
                                    "content": "<!-- wp:html -->\n" + "".join(parts) + "\n<!-- /wp:html -->"})
