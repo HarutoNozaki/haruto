@@ -115,7 +115,7 @@
 - Drive「YouTube投稿」へ上げて anyoneWithLink。Instagram REEL 12:00・20:00（キャプションに #PR＋アソシエイト文、リンクは「プロフのリンク（サイト https://kurashiraku-navi.site/today/）」へ誘導、firstComment でコメント誘導）。
 - Threads 12:30・20:30: 動画＋短い本文、descendants の自己リプに3商品のリンク＋#PR＋アソシエイト文（12/4に descendants で予約できることを確認）。
 ### D4.5 サイト更新（暮らしらくナビ WordPress, 12/4〜）
-- `pipeline/affiliate/site/data/<公開日>.json` に2セット（slot, slug=YYYYMMDD-英字, title, lead, img, items[rank,name,kw,good,bad,tip]）を書き、アイキャッチはリールの冒頭フレームから作る（`ffmpeg -ss 2.2 ... img/<名前>.jpg`、12/4分と同じフィルタ）。
+- `pipeline/affiliate/site/data/<公開日>.json` に2セット（slot, slug=YYYYMMDD-英字, title, lead, img, items[rank,name,kw,good=いいところ2〜3個のリスト,bad,tip]）を書き、アイキャッチはリールの冒頭フレームから作る（`ffmpeg -ss 2.2 ... img/<名前>.jpg`、12/4分と同じフィルタ）。
 - `python3 pipeline/affiliate/site/publish.py data/<日付>.json` → 記事2本を公開し `/today/`（プロフのリンク先）を今日の商品に差し替え。認証はプロキシが自動付与（ユーザー kurasiraku、パスワードはコードに書かない）。同じslugなら上書き。
 - Threads の自己リプにも記事URLを入れてよい。商品の事実（年・本数など）は調べて確かなものだけ書く。
 ### D5. 報告

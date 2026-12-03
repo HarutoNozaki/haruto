@@ -71,7 +71,8 @@ def item_html(it):
 <div class="kami-card" style="border:2px solid {medal};border-color:{medal};border-radius:14px;padding:16px 18px;margin:22px 0;background:#fffdf6;">
 <p style="margin:0 0 6px;"><span style="background:{medal};color:#fff;font-weight:bold;padding:4px 14px;border-radius:20px;">第{it["rank"]}位</span></p>
 <h3 style="margin:8px 0 10px;font-size:22px;">{E(it["name"])}</h3>
-<p>👍 <strong>ここがおすすめ：</strong>{E(it["good"])}</p>
+<p style="margin-bottom:4px;">👍 <strong>ここがおすすめ</strong></p>
+<ul style="list-style:none;padding:0 0 0 4px;margin:0 0 14px;">{"".join(f'<li style="margin:6px 0;">✅ {E(g)}</li>' for g in (it["good"] if isinstance(it["good"], list) else [it["good"]]))}</ul>
 <p>⚠️ <strong>注意点：</strong>{E(it["bad"])}</p>
 <p>💡 <strong>選び方のコツ：</strong>{E(it["tip"])}</p>
 <a href="{amazon(it["kw"])}" target="_blank" rel="nofollow sponsored noopener" style="{BTN}background:linear-gradient(#ffd814,#f7ca00);color:#111;">Amazonで最新価格を見る</a>
