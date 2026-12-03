@@ -28,14 +28,14 @@ YouTubeチャンネル「もしもアニメ研究所」の動画を作り、Metr
 1. 本編 1920x1080（約4〜5分）+ 共通エンディング `ending/append.sh in.mp4 out.mp4`（毎回同じ）
 2. サムネイル 1280x720（`episodes/<ep>/thumb.mjs`）
 3. YouTubeショート 3本（1080x1920, `pipeline/short/mkshort.py config.json`）
-4. TikTok 3パート（本編を3分割、各70〜100秒, config に `"scale":720`）
+4. TikTok パート（config に `"scale":720`）。**収益化条件のため各パート必ず1分超（目安65秒以上）**。本編の長さ÷65秒で2〜3分割（約3分なら2パート、4分超なら3パート）。区切りはランキングの切れ目など話の区切りで。
 - Driveのアップロード上限は1回約7.5MB → ショート/TikTokは約6.4MBにする（mkshortが自動）。
 - 本編（60〜80MB）はユーザーにスマホから Drive「YouTube投稿」フォルダ (1r98g3kOhxtEOwTsZ38LZ7r5Qlpe8DOS9) へ入れてもらう。
 
 ## 投稿スケジュール（Asia/Tokyo）
 - YouTube本編: 16:00（次点10:00）。サムネ・チャプター・タグ・固定コメント付き。category EDUCATION, madeForKids false。
 - ショート: 1話につき1日1本、最大3本。本編公開日に1本目、翌日・翌々日に2・3本目（16:00頃）。話が違えば同じ日に何本でもOK。本編URLが出てから説明文と最初のコメントに本編リンクを入れる。
-- TikTok: 本編と同じ日に Part1〜3 を数時間おき（例 16:30/18:00/20:00、2話目は17/19/21時）。`tiktokData.title` 必須。
+- TikTok: 本編と同じ日に全パートを数時間おき（例 16:30/18:00/20:00、2話目は17/19/21時）。`tiktokData.title` 必須。
   キャプション: 【PartN】フック + 続きはPartN（今日HH時）+ ハッシュタグ。最終回はコメント誘導。
 
 ## Metricool
@@ -59,9 +59,10 @@ YouTubeチャンネル「もしもアニメ研究所」の動画を作り、Metr
 |---|---|---|---|
 | 給料が全員同じになったら | l045ZC1dAW8 | 12/2 | 時系列型 |
 | 税金がゼロになったら | (12/3 16:00 予約) | 12/3 | 時系列型 |
-| スマホが消えたら | 制作中 | | ランキング型 |
+| スマホが消えたら | (12/4 16:00 予約) | 12/4 | ランキング型 |
 
 ## Drive ID（スマホ回）
 - shorts: 1QCXG28_gLDqCFpdW6Nvj5R5HdKb-6F6t / 1SUBq5B49vT7dzVluEiBoT-rjqNEIXKb5 / 1YketiFvMz42J1-FbCq3P9tVpoa1-Tx7h
-- tiktok: 1NLVyXRWxb7dJkW5-lVRA0ZmUBPbFHpDK / 11uIWXBqCUXJvIWKAAJEZ4FFRHDtHYws5 / 1qHREStgjOrmi7LBFFHBMVMPoh468absg
+- tiktok (2パート): 1_oHOeE74q5E36gvFW61N6tDrCJF7I7g7 / 1LVP97mTGXrAX5PR_NizQwXBTEj4eXxjT
+- 本編: 1s5cFgh7bY4wgeW8mISOHxccb6JDrrdBj（YouTube 12/4 16:00 予約済み uuid 3911066511776564347）
 - thumbnail: 1f05mmipxwTpFovs1X-MEGZYXo8bUcHaJ
