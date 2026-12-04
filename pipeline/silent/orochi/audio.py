@@ -33,11 +33,11 @@ def growl(d=2.5, f0=70):
     x = (np.sin(ph) + 0.6 * np.sin(2 * ph) + 0.4 * np.sin(3.1 * ph)) * (0.6 + 0.4 * lp(noise(d), 0.01) * 4)
     return 0.35 * x * np.sin(np.linspace(0, np.pi, len(tt))) ** 0.6
 def thunder(d=3.0): x = lp(noise(d), 0.01) * 6; e = np.exp(-np.arange(len(x)) / SR * 1.5); e[:int(0.05 * SR)] *= np.linspace(0, 1, int(0.05 * SR)); return x * e
-def thud(): return tone(55, 0.6, 6, 0.9) + lp(noise(0.3), 0.05) * np.exp(-np.arange(int(0.3 * SR)) / SR * 15) * 2
+def thud(): return tone(55, 0.6, 6, 0.9) + np.pad(lp(noise(0.3), 0.05) * np.exp(-np.arange(int(0.3 * SR)) / SR * 15) * 2, (0, int(0.3 * SR)))
 def clang(): tt = np.arange(int(1.6 * SR)) / SR; return 0.22 * sum(np.sin(2 * np.pi * f * tt) * np.exp(-tt * d) for f, d in ((1870, 3), (2630, 4), (3470, 5), (4210, 6), (5130, 8)))
 def gulp(): tt = np.arange(int(0.18 * SR)) / SR; return 0.3 * np.sin(2 * np.pi * (180 - 300 * tt) * tt) * np.exp(-tt * 18)
 def snore(d=3.0): tt = np.arange(int(d * SR)) / SR; return lp(noise(d), 0.03) * 3 * (np.sin(2 * np.pi * 0.45 * tt) ** 8)
-def knock(): return tone(420, 0.12, 40, 0.4) + lp(noise(0.05), 0.2) * 0.5
+def knock(): return tone(420, 0.12, 40, 0.4) + np.pad(lp(noise(0.05), 0.2) * 0.5, (0, int(0.12 * SR) - int(0.05 * SR)))
 fire = lambda d: lp(noise(d), 0.05) * 1.2 + (rng.random(int(d * SR)) > 0.9995) * rng.standard_normal(int(d * SR)) * 0.8
 # 雨・雷（オープニング）
 sfx += lp(noise(D), 0.3) * 0.18 * gate(0, S[1])
