@@ -1,7 +1,7 @@
 # ヤマタノオロチ ナレーション＋セリフ → audio/n*.wav, audio/narr.json
 import json, wave, urllib.request, urllib.parse
 op = urllib.request.build_opener(urllib.request.ProxyHandler({})); B = 'http://127.0.0.1:50021'
-N, SUSA, JII = 31, 13, 42
+N, SUSA, JII = 3, 13, 42
 LINES = [
   (0, 1.4, '山をひとまたぎする巨人。世界中の伝説に出てくる巨人は、本当に実在したのでしょうか？', N),
   (1, 0.4, '今回は、日本と世界の巨人伝説の正体を、ひとつずつ調べていきます。', N),
@@ -42,7 +42,7 @@ for i, (sc, gap, s, spk) in enumerate(LINES):
     r = s
     for k in sorted(FIX, key=len, reverse=True): r = r.replace(k, FIX[k])
     q = json.loads(op.open(urllib.request.Request(f'{B}/audio_query?speaker={spk}&text={urllib.parse.quote(r)}', method='POST')).read())
-    q['speedScale'] = 1.12; q['intonationScale'] = 1.2; q['postPhonemeLength'] = 0.1
+    q['speedScale'] = 1.08; q['intonationScale'] = 1.2; q['postPhonemeLength'] = 0.1
     req = urllib.request.Request(f'{B}/synthesis?speaker={spk}', data=json.dumps(q).encode(), headers={'Content-Type': 'application/json'}, method='POST')
     open(f'audio/n{i}.wav', 'wb').write(op.open(req).read())
     w = wave.open(f'audio/n{i}.wav'); d = round(w.getnframes() / w.getframerate(), 2)
