@@ -15,9 +15,10 @@
 1. Metricool `getScheduledPosts`（blogId 8503738, Asia/Tokyo, 今日〜3日後）で、CLAUDE.md「自動制作ログ」にある今日公開の本編の状態と publicUrl を確認（ログに無い話は対象外。無ければ B へ）。
    まだ PUBLISHED でなければ `send_later` 15分後に「A を再実行」して、先に B に進む。
 2. 各話のショート3本（Drive に upload 済み。ID は CLAUDE.md の「自動制作ログ」）を予約。重複がないか必ず確認してから。
-   - 1話目(10:00公開): 当日17:00 / 翌日12:00 / 翌々日20:00
-   - 2話目(16:00公開): 当日18:00 / 翌日13:00 / 翌々日20:30
-   （毎日 12:00,13:00=2本目 / 17:00,18:00=1本目 / 20:00,20:30=3本目 で同じ時刻に重ならない）
+   - **3本とも本編と同じ日に出す**（12/4 ユーザー決定。前日以前の話のショートは出さない）
+   - 1話目(10:00公開): 当日18:30 / 19:30 / 20:30
+   - 2話目(16:00公開): 当日19:00 / 20:00 / 21:00
+   （YouTubeは毎日 10:00本編・14:00バズ・16:00本編・18:30〜21:00ショート6本＝9本。毎日同じ時刻なので24時間10本の上限に当たらない）
    - 説明: フック1行（答えは書かない）/ `▼答えはフル版で` + 本編URL / `毎日10時・16時に新しいもしもを公開中！チャンネル登録はこちら https://www.youtube.com/channel/UCHMqS5In3yzOJ8whZerPmZA?sub_confirmation=1` / `音声：VOICEVOX:青山龍星` / `#shorts #もしも #アニメ #雑学` ほか
    - タイトル末尾 `#shorts #もしも`、firstCommentText `フル版はこちら👉 <本編URL>`
    - type short, privacy public, category EDUCATION, madeForKids false, isAiGeneratedContent false
