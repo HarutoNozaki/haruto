@@ -5,10 +5,10 @@ export const INK = '#2a2220', TAU = Math.PI * 2;
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, prog = (t, a, b) => clamp((t - a) / (b - a));
 export const ease = t => { t = clamp(t); return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }, easeOut = t => 1 - Math.pow(1 - clamp(t), 3);
 export const easeBack = t => { t = clamp(t); const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
-export const G = { ctx: null, sc: 1, camz: 1, t: 0 };
-const lw = (k = 1) => 3.6 * k * Math.pow(G.camz, 0.45) / (G.sc * G.camz);
+export const G = { ctx: null, sc: 1, camz: 1, t: 0, clean: false };
+const lw = (k = 1) => (G.clean ? 4.6 : 3.6) * k * Math.pow(G.camz, 0.45) / (G.sc * G.camz);
 const jit = (x, y, k) => { const b = Math.floor(G.t * 8); const h = Math.sin(x * 12.9898 + y * 78.233 + b * 37.7 + k * 3.1) * 43758.5453; return (h - Math.floor(h)) - 0.5; };
-function wob(pts, close) { const amp = 2.2 / (G.sc * G.camz), out = []; const n = pts.length, m = close ? n : n - 1;
+function wob(pts, close) { if (G.clean) return pts; const amp = 2.2 / (G.sc * G.camz), out = []; const n = pts.length, m = close ? n : n - 1;
   for (let i = 0; i < m; i++) { const a = pts[i], b = pts[(i + 1) % n], d = Math.hypot(b[0] - a[0], b[1] - a[1]), steps = Math.max(1, Math.min(12, Math.round(d * G.sc * G.camz / 18)));
     for (let k = 0; k < steps; k++) { const u = k / steps, x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u; out.push([x + jit(x, y, 1) * amp, y + jit(x, y, 2) * amp]); } }
   if (!close) out.push(pts[n - 1]); return out; }
@@ -20,7 +20,7 @@ function pathPts(pts, close, smooth) { const c = G.ctx; c.beginPath(); if (!smoo
 function fs(fill, o) { const c = G.ctx; if (fill) { c.fillStyle = fill; c.fill(); } if (o.stroke !== null) { c.lineWidth = lw(o.w ?? 1); c.lineJoin = 'round'; c.lineCap = 'round'; c.strokeStyle = o.stroke ?? INK; c.stroke(); } }
 export function shape(pts, fill, o = {}) { pathPts(pts, o.close ?? true, o.smooth ?? false); fs(fill, o); }
 export function E(x, y, rx, ry, fill, o = {}) { const c = G.ctx; rx = Math.abs(rx); ry = Math.abs(ry); const scr = Math.max(rx, ry) * G.sc * G.camz;
-  if (scr < 14) { c.beginPath(); c.ellipse(x, y, rx, ry, o.rot ?? 0, o.a0 ?? 0, o.a1 ?? TAU); if (o.a0 !== undefined && fill) c.closePath(); fs(fill, o); return; }
+  if (scr < 14 || G.clean) { c.beginPath(); c.ellipse(x, y, rx, ry, o.rot ?? 0, o.a0 ?? 0, o.a1 ?? TAU); if (o.a0 !== undefined && fill) c.closePath(); fs(fill, o); return; }
   const a0 = o.a0 ?? 0, a1 = o.a1 ?? TAU, full = o.a0 === undefined, n = Math.min(64, Math.max(16, Math.round(scr / 5))), r = o.rot ?? 0, amp = 1.6 / (G.sc * G.camz), pts = [];
   for (let i = 0; i <= n; i++) { if (full && i === n) break; const a = a0 + (a1 - a0) * i / n, ex = Math.cos(a) * rx, ey = Math.sin(a) * ry; const px = x + ex * Math.cos(r) - ey * Math.sin(r), py = y + ex * Math.sin(r) + ey * Math.cos(r); pts.push([px + jit(px, py, 3) * amp, py + jit(px, py, 4) * amp]); }
   c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); if (full || fill) c.closePath(); fs(fill, o); }
