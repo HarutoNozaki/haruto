@@ -22,7 +22,7 @@ with open(f'{W}/caps.ass', 'w') as f:
     f.write("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Cap,Zen Maru Gothic,64,&H00FFFFFF,&H00FFFFFF,&H002A2B2B,&H00000000,-1,0,0,0,100,100,0,0,1,9,0,5,40,40,0,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
     for s, e, t in ev: f.write(f"Dialogue: 0,{ts(s)},{ts(e)},Cap,,0,0,0,,{{\\pos(540,1300)}}{wrap(t)}\n")
 here = os.path.dirname(os.path.abspath(__file__))
-subprocess.run(['node', f'{here}/bg2.mjs', f'{W}/bg.png', C['title1'], C['title2']], check=True, cwd=here)
+subprocess.run(['node', f'{here}/bg2.mjs', f'{W}/bg.png', C['title1'], C['title2'], C.get('badge', 'もしも'), C.get('theme', 'moshimo')], check=True, cwd=here)
 run = lambda *a: subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *a], check=True)
 lst = []
 for i, (a, b) in enumerate(segs):
@@ -31,7 +31,7 @@ for i, (a, b) in enumerate(segs):
 open(f'{W}/list.txt', 'w').write(''.join(f"file '{os.path.abspath(p)}'\n" for p in lst))
 run('-f', 'concat', '-safe', '0', '-i', f'{W}/list.txt', '-c', 'copy', f'{W}/cat.mkv')
 sc = C.get('scale', 1080)
-OD = 4.3 if C.get('outro', True) else 0   # 最後に「続きは本編で＋チャンネル登録」カード（ショート用。TikTokパートは outro:false）
+OD = C.get('outro_dur', 4.3) if C.get('outro', True) else 0   # 最後に「続きは本編で＋チャンネル登録」カード（ショート用。TikTokパートは outro:false）
 vb = min(2500, int((6.3e6 * 8 / (off + OD) - 130e3) / 1000))
 fc = f"[0:v][1:v]overlay=30:630:shortest=1,subtitles={W}/caps.ass:fontsdir={here}/../fonts,scale={sc}:-2:flags=lanczos,format=yuv420p[v]"
 X = ['-r', '30', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-b:v', f'{vb}k', '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-ac', '2']
@@ -40,8 +40,8 @@ for p in (1, 2):
     run('-threads', '2', '-loop', '1', '-framerate', '30', '-i', f'{W}/bg.png', '-i', f'{W}/cat.mkv', '-filter_complex', fc, '-map', '[v]', '-map', '1:a', *X,
         '-pass', str(p), '-passlogfile', f'{W}/pass', *(['-f', 'null', '/dev/null'] if p == 1 else ['-movflags', '+faststart', body]))
 if OD:  # カードを別に作って、同じ設定のままつなぐ
-    subprocess.run(['node', f'{here}/outro_card.mjs', f'{W}/outro.png', C.get('outro_text', '続きは本編で！')], check=True, cwd=here)
-    run('-loop', '1', '-framerate', '30', '-t', str(OD), '-i', f'{W}/outro.png', '-i', f'{here}/outro_voice.wav', '-filter_complex', f'[0:v]scale={sc}:-2,format=yuv420p[v];[1:a]apad=whole_dur={OD}[a]',
+    subprocess.run(['node', f'{here}/outro_card.mjs', f'{W}/outro.png', C.get('outro_text', '続きは本編で！'), C.get('badge', 'もしも'), C.get('name', 'アニメ研究所'), C.get('sched', '毎日 10時・16時に新作！')], check=True, cwd=here)
+    run('-loop', '1', '-framerate', '30', '-t', str(OD), '-i', f'{W}/outro.png', '-i', C.get('outro_voice', f'{here}/outro_voice.wav'), '-filter_complex', f'[0:v]scale={sc}:-2,format=yuv420p[v];[1:a]apad=whole_dur={OD}[a]',
         '-map', '[v]', '-map', '[a]', '-t', str(OD), *X, f'{W}/outro.mp4')
     open(f'{W}/l2.txt', 'w').write(f"file '{body}'\nfile '{W}/outro.mp4'\n")
     run('-f', 'concat', '-safe', '0', '-i', f'{W}/l2.txt', '-c', 'copy', '-movflags', '+faststart', C['out'])

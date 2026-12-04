@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import * as L from '../episodes/kyuryo/lib2.mjs';
 const { createCanvas, INK, rrect, text, circ, poly } = L;
-const [out, head = '続きは本編で！'] = process.argv.slice(2);
+const [out, head = '続きは本編で！', badge = 'もしも', name = 'アニメ研究所', sched = '毎日 10時・16時に新作！'] = process.argv.slice(2);
 const c = createCanvas(1080, 1920), ctx = c.getContext('2d');
 ctx.fillStyle = '#1b2a4e'; ctx.fillRect(0, 0, 1080, 1920);
 ctx.fillStyle = '#223563';
@@ -17,9 +17,9 @@ poly(ctx, [[490, 580], [590, 580], [590, 660], [640, 660], [540, 760], [440, 660
 text(ctx, '説明欄・コメントのリンクから', 540, 830, { size: 52, color: '#ffffff', ow: 10 });
 // チャンネル名と更新時間
 rrect(ctx, 110, 930, 860, 250, 40, '#ffffff', { w: 8 });
-rrect(ctx, 170, 960, 220, 76, 20, '#e0493b', { w: 6 }); text(ctx, 'もしも', 280, 1000, { size: 50, color: '#fff', outline: null });
-text(ctx, 'アニメ研究所', 640, 1000, { size: 64, color: INK, outline: null });
-text(ctx, '毎日 10時・16時に新作！', 540, 1110, { size: 58, color: '#e0493b', outline: null });
+if (badge) { const bw = 60 + badge.length * 50; rrect(ctx, 280 - bw / 2, 960, bw, 76, 20, '#e0493b', { w: 6 }); text(ctx, badge, 280, 1000, { size: 50, color: '#fff', outline: null }); }
+text(ctx, name, badge ? 640 : 540, 1000, { size: Math.min(64, Math.floor((badge ? 560 : 780) / name.length)), color: INK, outline: null });
+text(ctx, sched, 540, 1110, { size: 58, color: '#e0493b', outline: null });
 // 登録ボタン
 rrect(ctx, 220, 1230, 640, 130, 65, '#e0493b', { w: 8 });
 text(ctx, 'チャンネル登録', 540, 1297, { size: 64, color: '#ffffff', outline: null });
