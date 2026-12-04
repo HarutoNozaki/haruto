@@ -15,9 +15,11 @@ def lp(x, k):
         blk = x[b:b + 4096]; n = len(blk); p = a ** np.arange(1, n + 1)
         y[b:b + n] = p * s + k * np.convolve(blk, a ** np.arange(n))[:n]; s = y[b + n - 1]
     return y
+def ma(x, k):
+    c = np.concatenate(([0.0], np.cumsum(x))); h = k // 2; i = np.arange(len(x)); lo = np.clip(i - h, 0, len(x)); hi = np.clip(i - h + k, 0, len(x)); return (c[hi] - c[lo]) / k
 def noise(d): return rng.standard_normal(int(d * SR))
 def tone(f, d, dec=6, a=0.3): tt = np.arange(int(d * SR)) / SR; return a * np.sin(2 * np.pi * f * tt) * np.exp(-tt * dec)
-def gate(a, b, fade=0.5): g = np.zeros(N); i0, i1 = int(a * SR), int(min(b, D) * SR); g[i0:i1] = 1; k = int(fade * SR); return np.convolve(g, np.ones(k) / k, 'same')
+def gate(a, b, fade=0.5): g = np.zeros(N); i0, i1 = int(a * SR), int(min(b, D) * SR); g[i0:i1] = 1; k = int(fade * SR); return ma(g, k)
 S = ST
 splash = lambda d=0.7: lp(noise(d), 0.25) * np.exp(-np.arange(int(d * SR)) / SR * 6)
 def sting(base=440, d=1.0): tt = np.arange(int(d * SR)) / SR; return 0.16 * sum(np.sin(2 * np.pi * f * tt) for f in (base, base * 1.19, base * 1.5, base * 2)) * np.exp(-tt * 3)
@@ -110,7 +112,7 @@ for v in json.load(open('audio/voices.json')):
 nar = np.zeros(N); duck = np.ones(N)
 for n, (a, b) in zip(NARR, NW):
     add(nar, a, readwav(n['f']), 1.0); i0, i1 = int(a * SR), min(N, int(b * SR)); duck[i0:i1] = 0.25
-duck = np.convolve(duck, np.ones(int(0.3 * SR)) / int(0.3 * SR), 'same')
+duck = ma(duck, int(0.3 * SR))
 sfx = np.tanh(sfx * 2) / 2
 mix = sfx * 0.4 * (0.4 + 0.6 * duck) + bgm * 0.3 * duck + vox * 0.8 + nar * 3.2
 fo = int(1.0 * SR); mix[-fo:] *= np.linspace(1, 0, fo)
