@@ -97,6 +97,7 @@ YouTubeチャンネルの動画を作り、Metricoolで自動投稿する。
 | 【年末ジャンボ】7億円当たったらやること5つ | (12/5 10:00 予約) | 12/5 | 時系列型 |
 | 冬のボーナスが全員100万円になったら | (12/5 16:00 予約) | 12/5 | ランキング型 |
 | **↓ 12/6〜 なぞチャンネル** | | | |
+| 【ヤマタノオロチは実在した？】8つの頭の大蛇の正体を調べたら… | (12/5 10:00 予約 uuid 1212451361184106068) | 12/5 | ①実在した？ |
 | 【巨人は実在した？】ダイダラボッチ・一つ目の巨人の正体を調べたら… | (12/5 16:00 予約 uuid -2652586881011597228) | 12/5 | ①実在した？ |
 
 ## Drive ID（スマホ回）
@@ -127,6 +128,7 @@ YouTubeチャンネルの動画を作り、Metricoolで自動投稿する。
 | 12/5 10:00 | 【年末ジャンボ】7億円当たったらやること5つ（3:35。ショート予告編: ①年末ジャンボ7億円 当たった日にやる事は？→続きは本編で ②7億円が消える！？まさかの落とし穴→答えは本編で ③7億円当たってもすぐもらえない！？→答えは本編で） | 時系列型 | -6095881469932057288 | 1kwXO9-OW_vQLR0BB-fHnNr1TezRQ4s87 / 1_xmSsCJ9mjLl-lK2U8WqZN7TEVE-wSde | 1-KJYLTMTmSk4Bas3KXHiB9w29m1SUppZ / 1iZjaVmCzU58H6dJMrnr4z6VamVo7Zg32 / 1hl28hkHFKcOLq6-e1002bVr41oJkUlug | 1iGQzHoQ6B8W2tRYW7Ck4xmNGX_KPZa2x / 10gtf_tVA6ov5k0J0C0ZiAKjR0iQ370Zb / 1-muxW6f7GIvk5dkIgSpyx-ZkCCmYDzaQ (予約済 10:30/11:30/12:30) |
 | 12/5 16:00 | 冬のボーナスが全員100万円になったら（2:50。ショート予告編: ①ボーナス全員100万円 手取りはいくら？→続きは本編で ②起きるヤバいこと→1位は本編で ③会社が悲鳴！？→続きは本編で） | ランキング型 | -9161893977812156127 | 14XqhcWPACMpnIke0HZVaZJAnLlxzKL7x / 1VtIWlywjjrnU_yxFJ6CYfLaMrLmd1JCO | 18AZxA1HAgZCPGtR1qC56n4utpp8AvrbJ / 1aaSocYwdHlWay9yNBEOKhznfqe4wnAVM / 1YzUkrP6fKi7qlgoDseVoYUGuR6EC7A-C | 1DhhN5AimuIHGoQn3czs38cYSmQ5tUAee / 1gP56mfvsBrt3PJ7cTb4Piaz7E5ZYzusr / 1X0ZDAF6ZmtgrohBc8M2PwpAONOubFTkq (予約済 16:30/17:30/18:30) |
 
+| 12/5 10:00 | 【ヤマタノオロチは実在した？】（4:48・ずんだもん。ショート予告編: ①酔わせて退治！しっぽから出てきたのは…(lines12-15)→続きは本編で ②だれも見られない なぞの剣の正体(17-18) ③オロチの正体は鉄だった！？(29-31)→もうひとつの説は本編で。**①②は10:12の予約タスクで11:00/13:00、③は16:20のAで17:30**） | ①実在した？ | 1212451361184106068 | 1pgOrVOm39IDCg-11HgdrAArEN8H_7YZ1 / 1ryqU4LtzCgKB-oIaK7YYflF6uMQ53KbC | 1Y2H_W4vNct9J6A6d7GPp41pvrgbesHMJ / 1buveONclcrEOFpow1SasbRqRFQJ8tQ9y / 1iZKPa6x7MadskjNO5IXHljPoNmcn27dz | 1gQeN8xP7CHGAvFJm6_07UbqzStX5n_Wq / 1Gm6fHkWHk7x8RWvo4pjgnqJnZi03nGwj / 1HDmEv7iTwOXZOM6rFWSWHRRN5SjBNrz4 / 1bq5hbIY5dp-Fh5ZEGcT5YLEf8whPx-gU / 1aPrVsnKZ7hJ0nB1XTqpb4n-f--RESqLX (予約済 10:30〜14:30 1時間おき) |
 | 12/5 16:00 | 【巨人は実在した？】（4:06・ずんだもん。ショート予告編: ①富士山を作った巨人 その正体は…(lines3-7)→正体は本編で ②本当にいた！身長3mの巨大ザル(12-14)→なぜ消えた？本編で ③人間はどこまで大きくなれる？(19-22)→答えは本編で。**ショートは12/5 16:20のAで17:00/18:00/19:00に予約**） | ①実在した？ | -2652586881011597228 | 1V_LzQr9t1SYDk8vaHaY2OMby_HY_G3eS / 1t6YmyN822Aeklt5W_bBh1FA5EtF2Xk2g | 1nvIBaiEmEJZu4xAZAqdEH66epTIQ3xCq / 1MFHjl-Gto10J2eEw_JUJ1n-0EQTU5Gez / 10xT1pUy-crKONSCeSGfr6UTCcTcqAzPy (v2=毎日10時・16時カード) | 1xjg03AZffCWBoSdD_24gMCQ7D2U1wdZ2 / 1pGGtYqu5rObAVvxxvcGXdRnfVuR9dMrT / 1_CL-ePg9tw1OZrQryaHSb27uRe61JaU7 / 1VO_xJF5fZ2fmtgXM9PlCF19h41hlK7tx (予約済 12/5 16:30/17:30/18:30/20:30) |
 
 ## バズショートログ（AUTOPILOT が追記）
