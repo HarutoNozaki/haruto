@@ -1,7 +1,7 @@
 # ヤマタノオロチ ナレーション＋セリフ → audio/n*.wav, audio/narr.json
 import json, wave, urllib.request, urllib.parse
 op = urllib.request.build_opener(urllib.request.ProxyHandler({})); B = 'http://127.0.0.1:50021'
-N, SUSA, JII = 31, 13, 42
+N, SUSA, JII = 3, 13, 42
 LINES = [  # (scene, gap or None=直前の続き, text, speaker)
   (0, 1.6, '8つの頭と、8つの尾をもつ巨大な大蛇、ヤマタノオロチ。こんな怪物、本当にいたのでしょうか？', N),
   (1, 0.5, 'むかしむかし。乱暴なふるまいで、天の国、高天原を追い出された神さま、スサノオが、出雲の国の、肥の川のほとりにおりてきました。', N),
@@ -47,7 +47,7 @@ for i, (sc, gap, s, spk) in enumerate(LINES):
     r = s
     for k in sorted(FIX, key=len, reverse=True): r = r.replace(k, FIX[k])
     q = json.loads(op.open(urllib.request.Request(f'{B}/audio_query?speaker={spk}&text={urllib.parse.quote(r)}', method='POST')).read())
-    q['speedScale'] = {N: 1.12, SUSA: 1.0, JII: 1.0}[spk]; q['intonationScale'] = 1.2; q['postPhonemeLength'] = 0.1
+    q['speedScale'] = {N: 1.08, SUSA: 1.0, JII: 1.0}[spk]; q['intonationScale'] = 1.2; q['postPhonemeLength'] = 0.1
     req = urllib.request.Request(f'{B}/synthesis?speaker={spk}', data=json.dumps(q).encode(), headers={'Content-Type': 'application/json'}, method='POST')
     open(f'audio/n{i}.wav', 'wb').write(op.open(req).read())
     w = wave.open(f'audio/n{i}.wav'); d = round(w.getnframes() / w.getframerate(), 2)

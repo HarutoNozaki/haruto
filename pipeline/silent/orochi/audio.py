@@ -109,9 +109,10 @@ for v in json.load(open('audio/voices.json')):
     v['t'] = ST[v['sc']] + v['off']; under = any(a - 0.1 <= v['t'] <= b for a, b in NW); add(vox, v['t'], readwav(v['f']), v['vol'] * (0.45 if under else 1.0))
 nar = np.zeros(N); duck = np.ones(N)
 for n, (a, b) in zip(NARR, NW):
-    add(nar, a, readwav(n['f']), 1.0); i0, i1 = int(a * SR), min(N, int(b * SR)); duck[i0:i1] = 0.35
+    add(nar, a, readwav(n['f']), 1.0); i0, i1 = int(a * SR), min(N, int(b * SR)); duck[i0:i1] = 0.25
 duck = np.convolve(duck, np.ones(int(0.3 * SR)) / int(0.3 * SR), 'same')
-mix = sfx * 0.55 * (0.45 + 0.55 * duck) + bgm * 0.42 * duck + vox * 0.9 + nar * 2.2
+sfx = np.tanh(sfx * 2) / 2
+mix = sfx * 0.4 * (0.4 + 0.6 * duck) + bgm * 0.3 * duck + vox * 0.8 + nar * 3.2
 fo = int(1.0 * SR); mix[-fo:] *= np.linspace(1, 0, fo)
 mix /= max(1e-6, np.abs(mix).max()) / 0.9
 o = wave.open('audio/mix_raw.wav', 'wb'); o.setnchannels(1); o.setsampwidth(2); o.setframerate(SR); o.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes()); o.close(); print('ok')

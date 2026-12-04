@@ -14,13 +14,13 @@
 0. まず今日16:00の本編が公開されたかをユーザーに短く報告（タイトル・URL）。
 1. Metricool `getScheduledPosts`（blogId 8503738, Asia/Tokyo, 今日〜3日後）で、CLAUDE.md「自動制作ログ」にある今日公開の本編の状態と publicUrl を確認（ログに無い話は対象外）。
    まだ PUBLISHED でなければ `send_later` 15分後に「A を再実行」して、先に C に進む。
-2. その話のショート3本（Drive ID は「自動制作ログ」）を **当日 17:00 / 18:00 / 19:00** に予約（重複確認してから）。前日以前の話のショートは出さない。
-   - 説明: フック1行（答えは書かない）/ `▼答えはフル版で` + 本編URL / `毎日16時に、伝説・昔話のなぞをアニメで公開中！チャンネル登録はこちら https://www.youtube.com/channel/UCHMqS5In3yzOJ8whZerPmZA?sub_confirmation=1` / `音声：VOICEVOX:ずんだもん` / `#shorts #伝説 #歴史 #雑学` ほか
+2. ショートを予約（重複確認してから）: **2話目(16:00)の3本を 17:00 / 18:00 / 19:00**、**1話目(10:00)の③を 17:30**（①②は10:12の予約タスクが11:00/13:00に予約済み。無ければここで予約）。Drive ID は「自動制作ログ」。前日以前の話のショートは出さない。
+   - 説明: フック1行（答えは書かない）/ `▼答えはフル版で` + 本編URL / `毎日10時・16時に、伝説・昔話のなぞをアニメで公開中！チャンネル登録はこちら https://www.youtube.com/channel/UCHMqS5In3yzOJ8whZerPmZA?sub_confirmation=1` / `音声：VOICEVOX:ずんだもん` / `#shorts #伝説 #歴史 #雑学` ほか
    - タイトル末尾 `#shorts`、firstCommentText `フル版はこちら👉 <本編URL>`
    - type short, privacy public, category EDUCATION, madeForKids false, isAiGeneratedContent false
 
-## B. 明日の本編（1話）を作る
-**12/5夜の回（12/7公開分）は新しく作らず `pipeline/silent/orochi/`（ヤマタノオロチ v3）を使う: narr.py のナレーターを ずんだもん(3, speed 1.08) に変え、audio.py の mix を巨人回と同じ（sfx tanh・nar*3.2）にして作り直し → B3の5〜9 → B4。**
+## B. 明日の本編（2話: 10:00・16:00）を作る
+**12/6 10:00 はヤマタノオロチ（pipeline/silent/orochi、ずんだもん版・予約済み）。12/5夜は 12/6 16:00 の1話だけ作る。12/6夜からは毎晩2話（翌日10:00・16:00、型を変える）。**
 ※12/5〜 昔話・伝説「なぞ」チャンネル（12/5 ユーザー決定「もしもをやめてこっちに変更」）
 ### B1. テーマとタイトル
 - 題材: 日本・世界の昔話、伝説、神話の生き物、歴史のなぞ、古代遺跡、昔の暮らし。「本当にあった？」だけでなく型を回す（同じ型を2日続けない）:
@@ -46,15 +46,15 @@
 4. `node render.mjs frames | ffmpeg ... out/video.mp4` → 音声と mux → `out/<slug>-main.mp4`（時間がかかるので run_in_background）
 5. `node thumb.mjs` → 1280x720。大きな問いの文字（黄色＋こげ茶フチ）＋主役キャラ＋「正体は…」など赤ラベル。目で確認。
 6. `python3 pipeline/silent/mktl.py pipeline/silent/<slug>`（ショート/TikTok用 timeline.json）
-7. ショート3本（予告編。答えの直前で切る、各30〜55秒）: config に `"badge":"なぞ","theme":"nazo","name":"伝説・昔話のなぞ","sched":"毎日16時に新作！","outro_voice":"../../short/outro_voice_nazo.wav","outro_dur":4.6` を付けて `mkshort.py`（例 `pipeline/silent/kyojin/out/shorts/s1.json` は out/ なので git に無い → 下の例を見る）。
+7. ショート3本（予告編。答えの直前で切る、各30〜55秒）: config に `"badge":"なぞ","theme":"nazo","name":"伝説・昔話のなぞ","sched":"毎日10時・16時に新作！","outro_voice":"../../short/outro_voice_nazo2.wav","outro_dur":4.6` を付けて `mkshort.py`（例 `pipeline/silent/kyojin/out/shorts/s1.json` は out/ なので git に無い → 下の例を見る）。
    例: `{"src":"out/kyojin-main.mp4","timeline":"audio/timeline.json","work":"out/shorts/w_s1","out":"out/shorts/s1.mp4","lines":[[3,7]],"title1":"富士山を作った巨人","title2":"その正体は…！？","outro_text":"正体は本編で！", ...上の5項目}`
 8. TikTok: `python3 pipeline/short/tiktok_split.py audio/timeline.json out/<slug>-main.mp4 out/tiktok "<タイトル>"` → 各 part を mkshort。7.3MB を超えたら `-b:v 520k` で再圧縮。
 9. 本編圧縮 `bash pipeline/short/compress_main.sh out/<slug>-main.mp4 out/<slug>-up.mp4` → Drive「YouTube投稿」へ本編・サムネ・ショート3・TikTok を create_file。
 
 ### B4. 予約（明日の日付）
-- YouTube本編 **16:00**（1日1本）。type video, public, EDUCATION, madeForKids false, isAiGeneratedContent false, サムネ, 説明（要約2行 / ▼目次 / 「毎日16時に、伝説・昔話のなぞをアニメで公開中！」＋登録リンク / ▼参考 / 音声クレジット全員 / ハッシュタグ）, タグ, firstCommentText（4択の「一番おどろいたのは？」＋毎日16時更新）。見本は 12/6 巨人回（uuid -2652586881011597228）。
-- TikTok: 16:30 から1時間おき（バズTikTokの19:30 とは重ねない＝19:30 は飛ばして 20:30）。`【PartN】フック 続きはPartN+1（今日HH:MM）`、最終回はコメント誘導。tiktokData.title 必須。
-- ショートは A（翌日16:20）で本編URLが出てから予約する。
+- YouTube本編 **10:00・16:00**（1日2本。2話は型・背景・色を変える）。type video, public, EDUCATION, madeForKids false, isAiGeneratedContent false, サムネ, 説明（要約2行 / ▼目次 / 「毎日10時・16時に、伝説・昔話のなぞをアニメで公開中！」＋登録リンク / ▼参考 / 音声クレジット全員 / ハッシュタグ）, タグ, firstCommentText（4択の「一番おどろいたのは？」＋毎日16時更新）。見本は 12/6 巨人回（uuid -2652586881011597228）。
+- TikTok: 1話目 10:30、2話目 16:30 から1時間おき（バズTikTokの13:30・19:30 とは重ねない＝飛ばす）。`【PartN】フック 続きはPartN+1（今日HH:MM）`、最終回はコメント誘導。tiktokData.title 必須。
+- ショートは公開日に本編URLが出てから予約する（1話目①②=10:12の予約タスク、1話目③と2話目=16:20のA）。
 - 予約後 `getScheduledPosts` で全件入ったか確認。
 
 ## C. バズ狙いの単発ショート（毎日1本、本編とは無関係）
@@ -83,9 +83,9 @@
 1. CLAUDE.md の「投稿済みの話」表と「自動制作ログ」に、タイトル・型・公開日・uuid・Drive ID（本編/サムネ/ショート3/TikTok）を追記。
 2. `git add -A pipeline CLAUDE.md && git commit` → `git push -u origin claude/stickman-video-director-setup-dqcujk`
 3. 最後の返信（ユーザーのスマホに通知される）は日本語で短く:
-   「明日の予約済み: タイトル 16:00」（ショート・TikTokの件数は書かない。失敗時だけ書く）
+   「明日の予約済み: ①タイトル 10:00 ②タイトル 16:00」（ショート・TikTokの件数は書かない。失敗時だけ書く）
    **続けて「明日の投稿スケジュール」の表を必ず付ける（ユーザー希望）**: getScheduledPosts で翌日の全予約を取得し、時間順に「時間 / YouTube / TikTok」の表（本編・ショート①②③・バズショート・TikTokパート）。予約と表がずれていたら直してから送る。
-   サムネと本編（圧縮版 out/<slug>-up.mp4、約7MB）を SendUserFile で送る（ユーザー希望: 毎日完成動画を送る）。
+   サムネ2枚と本編2本（圧縮版 out/<slug>-up.mp4、約7MB）を SendUserFile で送る（ユーザー希望: 毎日完成動画を送る）。
 失敗した工程があれば、何が予約できていないかをそのまま書く（成功したふりをしない）。
 4. サムネA/Bテストはしない（12/4 ユーザー「めんどい」）。サムネは伸びたサムネの型（数字大きく＋驚き顔＋8文字以内）で1枚に絞る。
 5. **コメント返信の文案**: Metricoolではコメントが読めないので、報告の最後に「コメントのスクショを送ってくれたら返信文を作るよ」＋よくあるコメント向けの返信例を2つ（その日の話に合わせて）。
