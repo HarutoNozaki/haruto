@@ -25,8 +25,10 @@ function stamp(s, x, y, u, t0, { size = 110, col = RED, rot = -0.05, outline = '
   const k = prog(u, t0, t0 + 0.22); if (k <= 0) return;
   const sc = lerp(2.0, 1, easeOut(k)); ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); text(ctx, s, 0, 0, { size, color: col, outline, ow: Math.max(12, size * 0.18), rot, alpha: k }); ctx.restore();
 }
-function bag(x, y, s = 1, n = 3) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); rrect(ctx, -110, -40, 220, 200, 16, '#fff4d6', { w: 6 }); ctx.beginPath(); ctx.arc(0, -40, 50, Math.PI, 0); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.stroke();
-  for (let i = 0; i < n; i++) rrect(ctx, -90 + i * 62, -90 - (i % 2) * 20, 56, 70, 8, ['#7fc8f8', '#ffb347', '#9be37a'][i], { w: 4 }); text(ctx, '半額', 0, 80, { size: 50, color: RED, outline: null }); ctx.restore(); }
+function bag(x, y, s = 1, n = 3) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  for (let i = 0; i < n; i++) { const yy = 120 - i * 62; rrect(ctx, -120, yy - 50, 240, 60, 10, '#ffffff', { w: 5 }); rrect(ctx, -110, yy - 42, 220, 44, 8, ['#f4a259', '#e9c46a', '#e76f51'][i], { w: 3 });
+    ctx.beginPath(); ctx.arc(70, yy - 22, 30, 0, 7); ctx.fillStyle = YEL; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = RED; ctx.stroke(); text(ctx, '半額', 70, yy - 20, { size: 24, color: RED, outline: null }); }
+  ctx.restore(); }
 function bubble(x, y, w, h, tx, ty, label, size = 56) {
   rrect(ctx, x - w / 2, y - h / 2, w, h, 40, '#ffffff', { w: 6 }); poly(ctx, [[x - 30, y + h / 2 - 4], [tx, ty], [x + 30, y + h / 2 - 4]], '#ffffff', { w: 6 }); ctx.fillStyle = '#fff'; ctx.fillRect(x - 33, y + h / 2 - 14, 66, 14);
   const ls = label.split('\n'); ls.forEach((l, i) => text(ctx, l, x, y + (i - (ls.length - 1) / 2) * size * 1.2, { size, color: INK, outline: null }));
@@ -35,16 +37,16 @@ const MX = 300, TX = 790, GY = 1040, SC = 1.25;
 const S = [
   (u, t) => { bg(t); guy(ctx, 'misaki', MX, GY - Math.abs(Math.sin(u * 8)) * 18, SC, { pose: 'cheer', face: { eyes: 'closed', mouth: 'wide' } }, t);
     guy(ctx, 'takeru', TX, GY, SC, { facing: -1, pose: 'stand' }, t); bag(MX + 40, 1210, 0.9);
-    stamp('半額だから3つ買った！', W / 2, 300, u, 0.05, { size: 78, col: PINK }); },
+    stamp('半額惣菜 3つ買った！', W / 2, 300, u, 0.05, { size: 86, col: PINK }); },
   (u, t) => { bg(t); guy(ctx, 'misaki', MX, GY, SC, { pose: 'cheer', face: { mouth: 'open' } }, t); bag(MX + 40, 1210, 0.9);
     guy(ctx, 'takeru', TX, GY, SC, { facing: -1, pose: 'point', face: { eyes: 'sly', mouth: 'flat' } }, t);
-    const k = easeBack(prog(u, 0.15, 0.45)); if (k > 0) { ctx.save(); ctx.translate(760, 330); ctx.scale(k, k); bubble(0, 0, 560, 190, 60, 180, '1個しか\nいらなくない？', 60); ctx.restore(); } },
+    const k = easeBack(prog(u, 0.15, 0.45)); if (k > 0) { ctx.save(); ctx.translate(760, 330); ctx.scale(k, k); bubble(0, 0, 560, 190, 60, 180, '全部\n今日までだよ？', 60); ctx.restore(); } },
   (u, t) => { bg(t); guy(ctx, 'misaki', MX, GY - Math.abs(Math.sin(u * 9)) * 22, SC, { pose: 'cheer', face: { eyes: 'closed', mouth: 'wide' } }, t); bag(MX + 40, 1210, 0.9);
     guy(ctx, 'takeru', TX, GY, SC, { facing: -1, pose: 'stand', face: { eyes: 'sly' } }, t); stamp('おトクじゃん！', 330, 330, u, 0.1, { size: 110, col: PINK, rot: -0.08 }); },
   (u, t) => { bg(t); guy(ctx, 'misaki', MX, GY, SC, { pose: 'stand', face: { mouth: 'o' } }, t); bag(MX + 40, 1210, 0.9);
     guy(ctx, 'takeru', TX, GY, SC, { facing: -1, pose: 'think', face: { eyes: 'sly', mouth: 'smirk' } }, t);
     const k = easeBack(prog(u, 0.1, 0.4)); if (k > 0) { ctx.save(); ctx.translate(W / 2, 360); ctx.scale(k, k); rrect(ctx, -470, -160, 940, 320, 30, '#2f5d46', { w: 10 });
-      text(ctx, '半額 × 3個 = 1.5個分', 0, -60, { size: 70, color: '#fff', outline: null }); if (u > 1.3) text(ctx, '1個ふつうに買う < 1.5個分', 0, 70, { size: 58, color: YEL, outline: null }); ctx.restore(); } },
+      text(ctx, '半額×3個 = 1.5個分', 0, -60, { size: 70, color: '#fff', outline: null }); if (u > 1.6) text(ctx, '食べるのは1個だけ…', 0, 40, { size: 58, color: YEL, outline: null }); if (u > 3.4) text(ctx, '定価より高い！', 0, 115, { size: 58, color: '#ff8fa3', outline: null }); ctx.restore(); } },
   (u, t) => { bg(t, Math.min(0.55, u * 1.5)); const z = 1 + Math.min(1, u * 1.2) * 0.6; ctx.save(); ctx.translate(MX, 760); ctx.scale(z, z); ctx.translate(-MX, -760);
     guy(ctx, 'misaki', MX, GY, SC, { pose: 'shock', face: { eyes: 'shock', mouth: 'o', sweat: true } }, t); ctx.restore();
     text(ctx, '……え。', 760, 420, { size: 140, color: '#fff', outline: NAVY, ow: 18, alpha: prog(u, 0.4, 0.6) }); },

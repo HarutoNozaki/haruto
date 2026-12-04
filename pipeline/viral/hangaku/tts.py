@@ -3,7 +3,7 @@ import json, sys, urllib.request, urllib.parse
 op = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 B = 'http://127.0.0.1:50021'
 SPK = [2, 11, 2, 11, 2, 40]
-FIX = {'3つ': 'みっつ', '1個': 'いっこ', '1.5個分': 'いってんごこぶん', 'おトク': 'おとく', 'ムダづかい': 'むだづかい'}
+FIX = {'お惣菜': 'おそうざい', '1人': 'ひとり', '今日まで': 'きょうまで', '3つ': 'みっつ', '1個': 'いっこ', '1.5個分': 'いってんごこぶん', 'おトク': 'おとく', 'ムダづかい': 'むだづかい'}
 lines = [l.strip() for l in open('audio/lines.txt', encoding='utf-8') if l.strip()]
 for i, t in enumerate(lines, 1):
     s = t
