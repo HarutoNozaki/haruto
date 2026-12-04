@@ -62,20 +62,25 @@ export function ohead(x, y, ang, s, st = {}) { const c = G.ctx; c.save(); c.tran
     E(ex, ey, 14, 13, '#ff3b2a', { w: 0.9 }); E(ex + 2, ey, 3.5, 10, INK, { stroke: null }); L([ex - 14, ey - 18], [ex + 18, ey - 10], { w: 1.2 }); }
   if (st.drunk || st.sleep) { c.save(); c.globalAlpha = 0.6; E(40, 4, 16, 9, '#ff6a7a', { stroke: null }); c.restore(); }
   G.sc = sc0; c.restore(); }
-// state: {sway, targets:[[x,y]...]|null, drunk, sleep, dead, open, red}
-export function orochi(x, y, s, st = {}) { const c = G.ctx, t = G.t; c.save(); c.translate(x, y); c.scale(s, s); const sc0 = G.sc; G.sc = s; const dead = st.dead, low = st.sleep || dead;
-  for (let i = 0; i < 8; i++) { const a0 = 0.15 + i * 0.1, sw = Math.sin(t * 1.4 + i) * 40; neck([380, -40 + i * 6], [620 + i * 40, -140 + Math.sin(t * 2 + i) * 30 + (low ? 120 : 0)], [520 + i * 20, 60 + sw * 0.5], 30, OC); }
+// state: {targets:[[x,y]...]|null, blend, drunk, sleep, dead, open, red}
+const qpt = (a, c, b, u) => [(1 - u) * (1 - u) * a[0] + 2 * (1 - u) * u * c[0] + u * u * b[0], (1 - u) * (1 - u) * a[1] + 2 * (1 - u) * u * c[1] + u * u * b[1]];
+export function orochi(x, y, s, st = {}) { const c = G.ctx, t = G.t; c.save(); c.translate(x, y); c.scale(s, s); const sc0 = G.sc; G.sc = s; const low = st.sleep || st.dead;
+  // しっぽ：地面をはうように右へ
+  for (let i = 0; i < 8; i++) { const wag = Math.sin(t * 1.6 + i * 0.8) * (low ? 6 : 22), a0 = [360, -10 + i * 7], b0 = [760 + i * 34, 70 + i * 6 + wag], c0 = [560 + i * 10, 90 + i * 4 - wag * 0.5];
+    neck(a0, b0, c0, 24 - i, OC); E(b0[0], b0[1], 10, 8, OD, { w: 0.6 }); }
   const body = () => { c.beginPath(); c.ellipse(0, 0, 440, 180, 0, Math.PI, TAU); c.lineTo(440, 40); c.quadraticCurveTo(0, 90, -440, 40); c.closePath(); };
   body(); c.fillStyle = OC; c.fill(); c.save(); body(); c.clip(); c.fillStyle = st.red ? '#b5483a' : OB; c.fillRect(-460, 0, 920, 120);
   for (let k = 0; k < 30; k++) E(-400 + hash(k) * 800, -150 + hash(k + 3) * 140, 20 + hash(k + 5) * 20, 10, '#7fa35a', { stroke: null }); c.restore(); body(); c.lineWidth = 5 / (G.sc * G.camz) * Math.pow(G.camz, 0.45); c.strokeStyle = INK; c.stroke();
   for (let k = 0; k < 9; k++) cedar(-360 + k * 90, -150 - Math.sin(k / 8 * Math.PI) * 30 + (k % 2) * 10, 0.55 + (k % 3) * 0.1, '#2f5e3b');
-  for (let i = 0; i < 8; i++) { const bx = -330 + i * 94, by = -150 - Math.sin(i / 7 * Math.PI) * 30;
-    let hx, hy; const sw = Math.sin(t * 1.3 + i * 0.9) * 26 * (low ? 0.2 : 1);
-    if (st.targets) [hx, hy] = st.targets[i]; else { hx = bx * 1.75 + sw; hy = (low ? -40 : -470 + Math.abs(i - 3.5) * 55) + Math.cos(t * 1.1 + i) * 20 * (low ? 0.1 : 1); }
-    const ctl = [bx + (hx - bx) * 0.2 + (i - 3.5) * 30, low ? -260 : by - 260];
-    neck([bx, by + 20], [hx, hy], ctl, 54, OC);
-    const ang = st.targets ? Math.PI / 2 + (i - 3.5) * 0.05 : Math.atan2(hy - ctl[1], hx - ctl[0]) * 0.6 + (hx < 0 ? Math.PI * 0.4 : -0.1);
-    const flip = !st.targets && hx < 0; c.save(); c.translate(hx, hy); if (flip) c.scale(-1, 1); ohead(0, 0, flip ? Math.PI - ang : ang, 1.15, { ...st, open: st.open ? (0.5 + 0.5 * Math.sin(t * 6 + i)) * st.open : 0, tongue: !low && !st.drunk && !st.targets }); c.restore(); }
+  const bl = st.targets ? (st.blend ?? 1) : 0, order = [0, 7, 1, 6, 2, 5, 3, 4];
+  for (const i of order) { const bx = -300 + i * 86, by = -140 - Math.sin(i / 7 * Math.PI) * 30, B0 = [bx, by];
+    const th = Math.PI * (1.12 + i * 0.76 / 7) + Math.sin(t * 1.1 + i * 0.7) * 0.07, R = 430 + Math.sin(t * 1.6 + i * 1.3) * 18 + (i === 3 || i === 4 ? 40 : 0);
+    const rest = [Math.cos(th) * R * 1.25, -120 + Math.sin(th) * R], restC = [bx + (rest[0] - bx) * 0.12, by + (rest[1] - by) * 0.9];
+    let H0 = rest, C0 = restC;
+    if (bl > 0) { const tg = st.targets[i], tc = [bx * 0.3 + tg[0] * 0.7, -230]; H0 = [lerp(rest[0], tg[0], bl), lerp(rest[1], tg[1], bl)]; C0 = [lerp(restC[0], tc[0], bl), lerp(restC[1], tc[1], bl)]; }
+    neck(B0, H0, C0, 54, OC);
+    const p2 = qpt(B0, C0, H0, 0.97), dx = H0[0] - p2[0], dy = H0[1] - p2[1], left = dx < 0;
+    c.save(); c.translate(H0[0], H0[1]); if (left) c.scale(-1, 1); ohead(-20, 0, Math.atan2(dy, Math.abs(dx)), 1.15, { ...st, open: st.open ? (0.5 + 0.5 * Math.sin(t * 5 + i * 1.7)) * st.open : 0, tongue: !low && !st.drunk && bl === 0 }); c.restore(); }
   G.sc = sc0; c.restore(); }
 // ---------- 説明用の紙 ----------
 export function paper(t, title) { const c = G.ctx; c.fillStyle = '#efe3c4'; c.fillRect(-600, -600, W + 1200, H + 1200);

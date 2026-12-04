@@ -71,20 +71,20 @@ const SC = [
     for (let i = 0; i < 8; i++) { const k = prog(u, 0.6 + i * 0.55, 0.9 + i * 0.55); } }],
   [0, (u, t) => { // 8 夜、オロチあらわる
     const rise = ease(prog(u, 0.3, 4.0)), sh = u < 4.5 ? 5 * (1 - prog(u, 3.5, 4.5)) : 0;
-    cam(960, 560, 1.0, () => { valley(t, { tod: 'night' }); orochi(960, lerp(1100, 640, rise), 0.8, {}); fence(GX, 760, 8, 0, t); GX.forEach(x => vat(x, 820, 0.62, 1, 0));
+    cam(960, 560, 1.0, () => { valley(t, { tod: 'night' }); G.ctx.save(); G.ctx.beginPath(); G.ctx.rect(-600, -600, W + 1200, 600 + 760); G.ctx.clip(); orochi(960, lerp(1100, 640, rise), 0.8, {}); G.ctx.restore(); fence(GX, 760, 8, 0, t); GX.forEach(x => vat(x, 820, 0.62, 1, 0));
       person(1840, GR + 40, 'susa', { f: -1, face: { eyes: 'wide', mouth: 'clench', brows: 'determined', sweat: u > 2 }, propFront: h => swordP(h, 0.2) }); }, sh);
     if (u > 2.4) pop('ズシン…ズシン…', 400, 160, u, 0.6, 3.6, { size: 60, color: '#ffffff', ow: 12 }); }],
   [0, (u, t) => { // 9 お酒を飲んで眠る
-    const drink = prog(u, 0.5, 2.0), drunk = u > 5.0, sleep = u > 8.4;
-    const tg = GX.map((x, i) => [lerp(x * 1.25 - 1200, (x - 960) / 0.8, ease(drink)), lerp(-470, 60 + (sleep ? 30 : 0) + (drunk && !sleep ? Math.sin(u * 4 + i) * 20 : 0), ease(drink))]);
-    cam(960, lerp(560, 640, ease(prog(u, 2, 4))), lerp(1.0, 1.15, ease(prog(u, 2, 4))), () => { valley(t, { tod: 'night' }); orochi(960, 640, 0.8, { targets: drink > 0 ? tg.map(([x, y]) => [x, y - 80]) : null, drunk: drunk && !sleep, sleep }); fence(GX, 760, 8, 0, t); GX.forEach(x => vat(x, 820, 0.62, u < 4.5 ? 1 : 0, 0));
+    const drink = prog(u, 0.5, 2.2), drunk = u > 5.0, sleep = u > 8.4;
+    const tg = GX.map((x, i) => [(x - 960) / 0.8, 100 + (sleep ? 40 : 0) + (drunk && !sleep ? Math.sin(u * 3 + i) * 18 : 0)]);
+    cam(960, lerp(560, 640, ease(prog(u, 2, 4))), lerp(1.0, 1.15, ease(prog(u, 2, 4))), () => { valley(t, { tod: 'night' }); orochi(960, 640, 0.8, { targets: tg, blend: ease(drink), drunk: drunk && !sleep, sleep }); fence(GX, 760, 8, 0, t); GX.forEach(x => vat(x, 820, 0.62, u < 4.5 ? 1 : 0, 0));
       if (u > 2 && u < 4.8) for (let i = 0; i < 8; i++) for (let k = 0; k < 2; k++) { const ph = (u * 1.5 + k * 0.5 + i * 0.13) % 1; E(GX[i] + Math.sin(i + k) * 20, 740 - ph * 60, 6, 6, 'rgba(255,255,255,0.7)', { w: 0.4 }); }
-      if (sleep) GX.forEach((x, i) => i % 2 === 0 && zzz(x + 30, 560, u + i * 0.3)); });
+      if (sleep) GX.forEach((x, i) => i % 2 === 0 && zzz(x + 30, 600, u + i * 0.3)); });
     if (u > 2.2 && u < 4.8) pop('ごくごく', 960, 230, u, 2.2, 4.8, { size: 70, color: '#ffffff', ow: 12 }); if (drunk && !sleep) pop('ひっく！', 500 + Math.sin(u * 3) * 40, 260, u, 5.4, 8.4, { size: 60, color: '#ff9fb8', ow: 12 }); }],
   [0, (u, t) => { // 10 退治
     const jump = prog(u, 0.5, 1.4), x = lerp(1840, 960, ease(jump)), y = lerp(GR + 40, 520, ease(jump)) - Math.sin(jump * Math.PI) * 200, done = u > 5.0;
-    cam(960, 600, lerp(1.0, 1.15, prog(u, 0, 5)), () => { valley(t, { tod: 'night' }); const tg = GX.map(gx => [(gx - 960) / 0.8, done ? 140 : 90]);
-      orochi(960, 640 + (done ? 30 : 0), 0.8, { targets: tg.map(([a, b]) => [a, b - 80]), sleep: !done, dead: done }); fence(GX, 760, 8, 0, t); GX.forEach(gx => vat(gx, 820, 0.62, 0, 0));
+    cam(960, 600, lerp(1.0, 1.15, prog(u, 0, 5)), () => { valley(t, { tod: 'night' }); const tg = GX.map(gx => [(gx - 960) / 0.8, done ? 150 : 140]);
+      orochi(960, 640, 0.8, { targets: tg, blend: 1, sleep: !done, dead: done }); fence(GX, 760, 8, 0, t); GX.forEach(gx => vat(gx, 820, 0.62, 0, 0));
       if (done) for (let k = 0; k < 8; k++) puff(500 + k * 130, 720 - (k % 2) * 40, 50, 1 - prog(u, 5.0, 6.5));
       if (jump < 1 || u < 5) { const sw = Math.floor(u * 3) % 2; person(u > 1.4 ? 960 + Math.sin(u * 7) * 300 : x, u > 1.4 ? 520 - Math.abs(Math.sin(u * 7)) * 60 : y, 'susa', { f: u > 1.4 ? (Math.cos(u * 7) > 0 ? 1 : -1) : -1, pose: { armF: sw ? [2.8, 3.0] : [0.8, 0.4], armB: [-1.4, -1.0], legF: [0.8, -0.4], legB: [-0.6, -0.8] }, face: { eyes: 'normal', mouth: 'clench', brows: 'angry' }, propFront: h => swordP(h, sw ? -2.8 : 1.2) }); }
       else person(1200, GR - 20, 'susa', { f: -1, face: { eyes: 'happy', mouth: 'grin', brows: 'determined' }, pose: { armF: [2.6, 3.0] }, propFront: h => swordP(h, -2.9), sparkles: true }); });
