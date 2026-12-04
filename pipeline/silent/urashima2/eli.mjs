@@ -5,6 +5,12 @@ export const SPEC = {
   kid1: { r: 50, sh: -122, leg: 46, bw: 36, top: '#d9a441', hair: 'bowl', arm: 62 },
   kid2: { r: 49, sh: -118, leg: 44, bw: 35, top: '#6f9a5a', hair: 'spiky', arm: 60 },
   kid3: { r: 48, sh: -114, leg: 42, bw: 34, top: '#d98aa6', hair: 'buns', arm: 58 },
+  hime: { r: 60, sh: -182, leg: 70, bw: 46, top: '#f08aa8', hair: 'hime', arm: 86, robe: '#f08aa8', obi: '#f6c945', sash: '#fff1b8' },
+  old: { r: 64, sh: -176, leg: 66, bw: 50, top: '#5c6f8f', hair: 'old', arm: 88, beard: true },
+  vil1: { r: 58, sh: -176, leg: 68, bw: 48, top: '#8a6f9e', hair: 'bald', arm: 84 },
+  vil2: { r: 56, sh: -170, leg: 64, bw: 46, top: '#c46b4f', hair: 'bun', arm: 82, robe: '#c46b4f', obi: '#5a3d26' },
+  vil3: { r: 46, sh: -112, leg: 42, bw: 34, top: '#4f9aa0', hair: 'bowl', arm: 58 },
+  taro2: { r: 64, sh: -190, leg: 72, bw: 50, top: '#3d5f8f', hair: 'taro', arm: 92 },
 };
 export const POSE = {
   stand: { armF: [0.2, 0.1], armB: [-0.2, -0.1], legF: [0.08, 0.04], legB: [-0.08, -0.04] },
@@ -14,6 +20,21 @@ export const POSE = {
   kneel: { legF: [1.1, -1.57], legB: [0.5, -1.57], drop: 46 },
 };
 const HAIR = {
+  hime: (r, t) => { const c = G.ctx; const sw = Math.sin(t * 1.5) * 0.05 * r;
+    shape([[-0.2 * r, -1.0 * r], [-1.05 * r, -0.55 * r], [-1.15 * r, 0.4 * r], [-1.1 * r + sw, 1.55 * r], [-0.55 * r + sw, 1.6 * r], [-0.6 * r, 0.6 * r], [-0.5 * r, -0.1 * r]], '#1f1a22', { smooth: true, w: 1 });
+    shape([[-1.02 * r, 0.2 * r], [-1.05 * r, -0.45 * r], [-0.7 * r, -0.95 * r], [0, -1.08 * r], [0.72 * r, -0.92 * r], [1.03 * r, -0.4 * r], [1.0 * r, 0.35 * r], [0.88 * r, 0.35 * r], [0.8 * r, -0.3 * r], [0.45 * r, -0.42 * r], [0.05 * r, -0.4 * r], [-0.3 * r, -0.2 * r], [-0.45 * r, 0.25 * r]], '#1f1a22', { smooth: true, w: 1 });
+    for (const [a, b] of [[-0.25, -1.12], [0.25, -1.16]]) { L([a * r, b * r + 0.1 * r], [a * r, b * r - 0.25 * r], { w: 0.7, color: '#c99a1e' }); E(a * r, b * r - 0.3 * r, 0.1 * r, 0.1 * r, '#f6c945', { w: 0.7 }); }
+    shape([[-0.35 * r, -1.02 * r], [-0.25 * r, -1.3 * r], [-0.1 * r, -1.12 * r], [0, -1.38 * r], [0.1 * r, -1.12 * r], [0.25 * r, -1.3 * r], [0.35 * r, -1.02 * r]], '#f6c945', { w: 0.8 }); E(0, -1.12 * r, 0.05 * r, 0.05 * r, '#e2573f', { w: 0.5 });
+    E(-0.95 * r, -0.2 * r, 0.12 * r, 0.12 * r, '#ff8aa0', { w: 0.6 }); },
+  old: (r) => { E(-0.15 * r, -1.0 * r, 0.14 * r, 0.1 * r, '#f2f2f2', { w: 0.8 });
+    for (const [x, y, rr] of [[-0.85 * r, -0.35 * r, 0.25 * r], [-0.95 * r, 0.05 * r, 0.22 * r], [-0.7 * r, -0.7 * r, 0.2 * r]]) E(x, y, rr, rr * 0.9, '#f2f2f2', { w: 0.8 });
+    for (const x of [0.22 * r, 0.6 * r]) E(x, -0.24 * r, 0.11 * r, 0.05 * r, '#f2f2f2', { w: 0.7 });
+    curve([[-0.3 * r, -0.62 * r], [-0.1 * r, -0.66 * r], [0.1 * r, -0.62 * r]], { w: 0.5 }); curve([[-0.25 * r, -0.5 * r], [0, -0.54 * r], [0.2 * r, -0.5 * r]], { w: 0.5 });
+    shape([[0.02 * r, 0.32 * r], [0.25 * r, 0.5 * r], [0.45 * r, 0.44 * r], [0.68 * r, 0.5 * r], [0.9 * r, 0.3 * r], [0.85 * r, 0.8 * r], [0.6 * r, 1.25 * r], [0.45 * r, 1.55 * r], [0.3 * r, 1.2 * r], [0.05 * r, 0.8 * r]], '#f7f7f7', { smooth: true, w: 1 });
+    for (const x of [0.3, 0.45, 0.6]) curve([[x * r, 0.6 * r], [x * r + 0.02 * r, 0.9 * r], [x * r - 0.02 * r, 1.15 * r]], { w: 0.4, color: '#bdbdbd' });
+    E(0.45 * r, 0.42 * r, 0.06 * r, 0.03 * r, '#5a2b2b', { w: 0.6 }); },
+  bald: (r) => { E(-0.85 * r, -0.1 * r, 0.2 * r, 0.25 * r, '#3a332e', { w: 0.8 }); curve([[0.1 * r, -0.55 * r], [0.3 * r, -0.6 * r]], { w: 0.5 }); },
+  bun: (r) => { E(-0.4 * r, -1.0 * r, 0.32 * r, 0.26 * r, '#4a3a30', { w: 1 }); shape([[-1.02 * r, 0.3 * r], [-1.05 * r, -0.4 * r], [-0.7 * r, -0.95 * r], [0, -1.06 * r], [0.72 * r, -0.9 * r], [1.03 * r, -0.35 * r], [0.6 * r, -0.45 * r], [0, -0.5 * r], [-0.4 * r, -0.25 * r], [-0.55 * r, 0.3 * r]], '#4a3a30', { smooth: true, w: 1 }); L([-0.7 * r, -1.1 * r], [-0.1 * r, -0.92 * r], { w: 0.7, color: '#c99a1e' }); },
   taro: (r, t) => { const c = G.ctx; E(-0.15 * r, -1.02 * r, 0.2 * r, 0.15 * r, '#2b2b2b');
     c.save(); c.beginPath(); c.arc(0, 0, r, 0, TAU); c.clip(); shape([[-1.1 * r, 0.25 * r], [-1.1 * r, -1.2 * r], [1.1 * r, -1.2 * r], [1.1 * r, -0.42 * r], [0.7 * r, -0.5 * r], [0.45 * r, -0.36 * r], [0.15 * r, -0.5 * r], [-0.2 * r, -0.38 * r], [-0.5 * r, -0.2 * r], [-0.62 * r, 0.25 * r]], '#2b2b2b', { stroke: null }); c.restore();
     arc(0, 0, r, Math.PI * 0.62, Math.PI * 1.9, { w: 1.0 }); curve([[-0.98 * r, -0.38 * r], [0, -0.62 * r], [0.95 * r, -0.4 * r]], { w: 4.2, color: INK }); curve([[-0.98 * r, -0.38 * r], [0, -0.62 * r], [0.95 * r, -0.4 * r]], { w: 3.0, color: '#f4f4f4' });
@@ -62,12 +83,14 @@ export function person(x, y, sp, o = {}) {
   const shY = S.sh + drop, a1 = S.arm * 0.52, a2 = S.arm * 0.48;
   const arm = (a, sx) => { const e = [sx + Math.sin(a[0]) * a1, shY + 22 + Math.cos(a[0]) * a1], h = [e[0] + Math.sin(a[1]) * a2, e[1] + Math.cos(a[1]) * a2]; curve([[sx, shY + 22], e, h], { w: 1 }); return h; };
   const hands = {}; hands.back = arm(p.armB, -S.bw * 0.5); if (o.propBack) o.propBack(hands);
-  leg(p.legB, -S.bw * 0.3); leg(p.legF, S.bw * 0.25);
-  const top = shY, bot = Math.max(hipY + 6, top + 40), bw = S.bw;
-  const body = () => { c.beginPath(); c.moveTo(-bw, bot); c.lineTo(-bw, top + bw * 0.8); c.quadraticCurveTo(-bw, top, 0, top); c.quadraticCurveTo(bw, top, bw, top + bw * 0.8); c.lineTo(bw, bot); c.closePath(); };
+  if (!S.robe) { leg(p.legB, -S.bw * 0.3); leg(p.legF, S.bw * 0.25); }
+  const top = shY, bot = S.robe ? drop : Math.max(hipY + 6, top + 40), bw = S.bw, bb = S.robe ? bw * 1.35 : bw;
+  const body = () => { c.beginPath(); c.moveTo(-bb, bot); c.lineTo(-bw, top + bw * 0.8); c.quadraticCurveTo(-bw, top, 0, top); c.quadraticCurveTo(bw, top, bw, top + bw * 0.8); c.lineTo(bb, bot); c.closePath(); };
   body(); c.fillStyle = S.top; c.fill(); shadeClip(body, bw * 0.35, (top + bot) / 2, bw * 1.15);
   shape([[-bw * 0.28, top + 2], [bw * 0.1, top + (bot - top) * 0.42], [bw * 0.5, top + 4]], '#ffffff', { w: 0.8, close: false }); L([bw * 0.1, top + (bot - top) * 0.42], [bw * 0.35, bot], { w: 0.6 });
-  c.fillStyle = '#6b4a2e'; c.fillRect(-bw, top + (bot - top) * 0.62, bw * 2, (bot - top) * 0.1);
+  if (S.robe) { c.save(); body(); c.clip(); c.fillStyle = S.obi; c.fillRect(-bb, top + (bot - top) * 0.33, bb * 2, (bot - top) * 0.14); if (S.sash) { c.globalAlpha = 0.5; for (let k = 0; k < 7; k++) E(-bb + k * bb * 0.34, top + (bot - top) * (0.62 + (k % 2) * 0.18), 9, 9, S.sash, { stroke: null }); } c.restore();
+    L([bw * 0.1, top + (bot - top) * 0.47], [bb * 0.35, bot], { w: 0.6 }); }
+  else { c.fillStyle = '#6b4a2e'; c.fillRect(-bw, top + (bot - top) * 0.62, bw * 2, (bot - top) * 0.1); }
   body(); c.lineWidth = 4.6 / (G.sc * G.camz) * Math.pow(G.camz, 0.45); c.strokeStyle = INK; c.stroke();
   if (o.basket) { const bx = -bw * 0.85, by = top + (bot - top) * 0.7; shape([[bx - 22, by], [bx + 20, by], [bx + 16, by + 38], [bx - 18, by + 38]], '#c9a15b', { w: 0.8 }); if (o.basket > 0) shape([[bx - 3, by], [bx - 12, by - 20], [bx + 5, by - 23], [bx + 3, by]], '#9fb7c9', { w: 0.7 }); }
   c.save(); c.translate(0, top); c.rotate(o.tilt ?? 0); c.translate(4, -r * 0.82);

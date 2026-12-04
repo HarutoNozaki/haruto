@@ -1,7 +1,7 @@
 // 描き込んだ浜辺の背景（影つき・フラット）
 import { G, INK, TAU, lerp, shape, E, L, curve, arc } from './toon.mjs';
 const W = 1920, H = 1080;
-const SKY = { dawn: ['#f7b98f', '#fde3c4'], day: ['#a9dcf0', '#e4f5fb'], morning: ['#b8e2f2', '#fff1d8'] };
+const SKY = { dusk: ['#f2936e', '#fbd3a2'], dawn: ['#f7b98f', '#fde3c4'], day: ['#a9dcf0', '#e4f5fb'], morning: ['#b8e2f2', '#fff1d8'] };
 const shade = (pts, col = 'rgba(0,0,0,0.14)') => shape(pts, col, { stroke: null });
 function cloud(x, y, s) { for (const [a, b, r] of [[0, 0, 60], [55, -24, 50], [108, 0, 46], [52, 12, 56]]) E(x + a * s, y + b * s, r * s, r * 0.68 * s, '#ffffff', { stroke: null }); E(x + 52 * s, y + 18 * s, 120 * s, 22 * s, 'rgba(180,210,230,0.35)', { stroke: null }); }
 function island(x, y, w, h, col) { shape([[x, y], [x + w * 0.15, y - h * 0.6], [x + w * 0.35, y - h], [x + w * 0.55, y - h * 0.75], [x + w * 0.75, y - h * 0.9], [x + w, y]], col, { smooth: true, stroke: null }); }
