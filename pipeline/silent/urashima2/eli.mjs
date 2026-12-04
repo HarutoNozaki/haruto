@@ -15,6 +15,13 @@ export const SPEC = {
   tena: { r: 58, sh: -162, leg: 60, bw: 46, top: '#8a7aa0', hair: 'granny', arm: 80, robe: '#8a7aa0', obi: '#5a3d26' },
   kushi: { r: 58, sh: -176, leg: 68, bw: 44, top: '#f3ead2', hair: 'kushi', arm: 84, robe: '#f3ead2', obi: '#d9443a', sash: '#f08aa8' },
   yamato: { r: 62, sh: -192, leg: 74, bw: 50, top: '#3d6f9f', hair: 'mizura', arm: 92 },
+  daida: { r: 64, sh: -194, leg: 74, bw: 54, top: '#8a6f52', hair: 'spiky', arm: 96 },
+  jomon: { r: 56, sh: -168, leg: 64, bw: 46, top: '#b08a5a', hair: 'bun', arm: 82 },
+  jomon2: { r: 54, sh: -164, leg: 62, bw: 44, top: '#9a7a4a', hair: 'spiky', arm: 80 },
+  cyc: { r: 66, sh: -196, leg: 76, bw: 56, top: '#e8dcc0', hair: 'spiky', arm: 98 },
+  sci: { r: 58, sh: -176, leg: 68, bw: 48, top: '#eeeeee', hair: 'bald', arm: 84 },
+  man: { r: 58, sh: -170, leg: 66, bw: 46, top: '#5a7a9a', hair: 'bowl', arm: 82 },
+  suit: { r: 58, sh: -176, leg: 72, bw: 44, top: '#3a3f4a', hair: 'bowl', arm: 86 },
   taro2: { r: 64, sh: -190, leg: 72, bw: 50, top: '#3d5f8f', hair: 'taro', arm: 92 },
 };
 export const POSE = {
@@ -65,7 +72,8 @@ function shadeClip(pathFn, fx, fy, fr) { const c = G.ctx; c.save(); pathFn(); c.
 function face(r, fc, blink, t) {
   const c = G.ctx, ex = [0.22 * r, 0.6 * r], ey = -0.02 * r, lx = (fc.look?.[0] ?? 0.4) * 0.04 * r, ly = (fc.look?.[1] ?? 0) * 0.04 * r;
   const eyes = blink && !['happy', 'closed', 'squeeze'].includes(fc.eyes) ? 'closed' : (fc.eyes || 'normal');
-  ex.forEach((x, i) => { const k = i ? 0.9 : 1;
+  if (eyes === 'one') { E(0.42 * r, -0.05 * r, 0.24 * r, 0.22 * r, '#fff', { w: 1 }); E(0.42 * r + lx * 2, -0.05 * r + ly * 2, 0.1 * r, 0.12 * r, INK, { stroke: null }); E(0.45 * r + lx * 2, -0.1 * r + ly * 2, 0.035 * r, 0.035 * r, '#fff', { stroke: null }); L([0.15 * r, -0.32 * r], [0.68 * r, -0.28 * r], { w: 1.4 }); }
+  else ex.forEach((x, i) => { const k = i ? 0.9 : 1;
     if (eyes === 'happy') return arc(x, ey + 0.05 * r, 0.08 * r, 1.1 * Math.PI, 1.9 * Math.PI, { w: 1 });
     if (eyes === 'closed') return L([x - 0.07 * r, ey], [x + 0.07 * r, ey], { w: 1 });
     if (eyes === 'squeeze') { L([x - 0.07 * r, ey - 0.06 * r], [x + 0.05 * r, ey], { w: 1 }); return L([x + 0.05 * r, ey], [x - 0.07 * r, ey + 0.06 * r], { w: 1 }); }
@@ -90,6 +98,7 @@ function face(r, fc, blink, t) {
   if (fc.blush) ex.forEach(x => { c.save(); c.globalAlpha = 0.45; E(x, 0.17 * r, 0.07 * r, 0.035 * r, '#ff8aa0', { stroke: null }); c.restore(); });
   if (fc.tears) ex.forEach((x, i) => { c.save(); c.globalAlpha = 0.85; const len = 0.4 * r * fc.tears; c.fillStyle = '#8fd3ff'; c.fillRect(x - 0.025 * r, ey + 0.08 * r, 0.05 * r, len); c.restore(); const ph = (t * 2.2 + i * 0.4) % 1; E(x + (i ? 1 : -1) * 0.15 * r * ph, ey + 0.08 * r + len + ph * 0.2 * r, 0.025 * r, 0.035 * r, '#8fd3ff', { w: 0.4 }); });
   if (fc.sweat) sweat(-0.6 * r, -0.5 * r, r / 80);
+  if (fc.glasses) { for (const x of ex) E(x, ey, 0.15 * r, 0.13 * r, null, { w: 0.9 }); L([ex[0] + 0.15 * r, ey], [ex[1] - 0.15 * r, ey], { w: 0.7 }); L([ex[0] - 0.15 * r, ey], [-0.2 * r, ey - 0.05 * r], { w: 0.7 }); }
 }
 export function person(x, y, sp, o = {}) {
   const c = G.ctx, s = o.s ?? 1, f = o.f ?? 1, p = { ...POSE.stand, ...(o.pose || {}) }, t = G.t, S = SPEC[sp], r = S.r;
