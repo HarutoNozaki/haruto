@@ -82,6 +82,7 @@
    30〜55秒、1秒目に結論か一番強い絵、テロップ大きく、最後にコメント誘導。ナレーションは VOICEVOX（青山龍星以外の声も可）。
    本編ショートとは見た目（背景・色・字幕位置）をはっきり変える。Shorts UI に隠れないよう重要な文字は y 300〜1400。
 4. **毎日2本作る（12/4 ユーザー指示）**。2本はテーマ・型・背景・声を変える（同じ内容の連投はフェアユース違反になる）。6.4MB 以下に圧縮 → Drive → 予約: ①YouTube short 翌日 **12:00**・TikTok 翌日 **13:30**、②YouTube short 翌日 **15:00**・TikTok 翌日 **19:30**（タイトル末尾 #shorts、説明に出典・音声クレジット、キャプション＋ハッシュタグ、tiktokData.title）。
+   - **IG・Threadsにも同じバズを出す（客寄せ、12/4 ユーザー指示）**: ①IGリール 翌日10:00・Threads 10:30、②IGリール 15:00・Threads 15:30。media は予約済みYouTube/TikTokと同じ動画URLでよい。キャプションは「お得マニア（暮らし・お得）」向けに書き直し（#PRなし、商品リンクなし、もしも/YouTubeの宣伝なし、保存・フォロー誘導、出典・音声クレジット）。Threadsは500字以内。**IG・Threadsで客が付くよう、2本のうち少なくとも1本は暮らし・お金・節約・家電・季節の困りごとなど「お得マニア」と相性のよいテーマにする。**
    - 12/4夜だけ: 12/5 の②（冬のスマホ電池）は予約済み（15:00/19:30に移動済み）なので、12/5 の①（12:00/13:30）を1本追加で作る＋12/6の2本を作る。
    最後の1〜2秒は「保存して友だちに教えてね」「フォローで毎日雑学」など登録・保存の一言を必ず入れる。
 5. 完成報告に「バズショート: タイトル」を1行足し、動画も SendUserFile で送る。翌日以降、再生数を getAnalytics 系で見られたら バズショートログ に追記。
@@ -122,8 +123,8 @@
 - `pipeline/affiliate/reel_kanso/`（1本目）・`reel_kanso2/`（2本目）を型にする（lines.txt / render.mjs の RANK / art.mjs に商品イラスト追加）→ `build.sh`。**いいところは各商品3つ**（RANK.good に短い3行、ナレーションも3つ言う。箱は1つずつ表示される）。
 - 見た目: ぼかし夜景背景、赤い極太明朝＋金のDela、冒頭に驚くキャラ＋花火、最後「冬が終わる前に保存してね」。
 ### D4. 予約（getScheduledPosts で重複確認してから）
-- Drive「YouTube投稿」へ上げて anyoneWithLink。Instagram REEL 12:00・20:00（キャプションに #PR＋アソシエイト文、リンクは「プロフのリンク（サイト https://kurashiraku-navi.site/today/）」へ誘導、firstComment でコメント誘導）。
-- Threads 12:30・20:30: 動画＋短い本文、descendants の自己リプに3商品のリンク＋サイト記事URL（選び方・楽天リンク）＋#PR＋アソシエイト文（12/4に descendants で予約できることを確認）。
+- Drive「YouTube投稿」へ上げて anyoneWithLink。Instagram REEL 12:00・18:00（キャプションに #PR＋アソシエイト文、リンクは「プロフのリンク（サイト https://kurashiraku-navi.site/today/）」へ誘導、firstComment でコメント誘導）。
+- Threads 12:30・18:30: 動画＋短い本文、descendants の自己リプに3商品のリンク＋サイト記事URL（選び方・楽天リンク）＋#PR＋アソシエイト文（12/4に descendants で予約できることを確認）。
 ### D4.5 サイト更新（暮らしらくナビ WordPress, 12/4〜）
 - `pipeline/affiliate/site/data/<公開日>.json` に2セット（slot, slug=YYYYMMDD-英字, title, lead, img, items[rank,name,kw,good=いいところ2〜3個のリスト,bad,tip]）を書き、アイキャッチはリール2.2秒目のフレーム（`ffmpeg -ss 2.2 -i reel.mp4 -frames:v 1 img/<名前>_frame.png`）＋ "eye"{frame,label,sub,color1,color2,items[rank,name短く]} を書けば publish.py が eyecatch.mjs で読みやすい1200x630を自動生成（ぼかし版は使わない）。
 - `python3 pipeline/affiliate/site/publish.py data/<日付>.json` → リール1本＝記事1本（3商品）で2本公開し、`/today/`（プロフのリンク先）はリールごとのカード（タップでその場に3商品が開くアコーディオン）＋過去記事一覧に差し替え。認証はプロキシが自動付与（ユーザー kurasiraku、パスワードはコードに書かない）。同じslugなら上書き。
