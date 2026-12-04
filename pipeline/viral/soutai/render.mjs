@@ -39,18 +39,26 @@ function phone(x, y, s, off, ok) { ctx.save(); ctx.translate(x, y); ctx.scale(s,
   rrect(ctx, 40, 0, 110, 90, 10, '#c3d7f0', { w: 3 }); text(ctx, '家', 95, 48, { size: 40, color: INK, outline: null });
   const px = 95 - off * 230, py = 30 - off * 230; ctx.beginPath(); ctx.arc(px, py - 60, 34, Math.PI, 0); ctx.lineTo(px, py); ctx.closePath(); ctx.fillStyle = ok ? '#2bb673' : RED; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke(); circ(ctx, px, py - 62, 12, '#fff', { stroke: null });
   ctx.restore(); }
-function mountain(x, y) { poly(ctx, [[x - 260, y], [x, y - 380], [x + 260, y]], '#6b8f71', { w: 6 }); poly(ctx, [[x - 70, y - 272], [x, y - 380], [x + 70, y - 272], [x + 30, y - 250], [x, y - 270], [x - 30, y - 250]], '#ffffff', { w: 5 }); }
+function tower(x, base, top) { const h = base - top; ctx.fillStyle = '#cfd8e3'; ctx.strokeStyle = INK; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.moveTo(x - 90, base); ctx.lineTo(x - 22, top + 60); ctx.lineTo(x + 22, top + 60); ctx.lineTo(x + 90, base); ctx.closePath(); ctx.fill(); ctx.stroke();
+  for (let k = 1; k < 10; k++) { const y = base - h * k / 10, w = lerp(90, 22, k / 10); line(ctx, [x - w, y], [x + w, y], { w: 3, color: '#8a98a8' }); }
+  rrect(ctx, x - 70, top + 120, 140, 60, 20, '#e8f1ff', { w: 5 }); line(ctx, [x, top + 60], [x, top - 40], { w: 8 }); line(ctx, [0, base], [W, base], { w: 6, color: '#9fb3c8' }); }
 const S = [
-  (u, t) => { title('スマホの地図が使えるのは', 290, 76); phone(W / 2, 800, 0.8, 0, true); stamp('相対性理論のおかげ！？', W / 2, 1180, u, 1.6, { size: 88, col: GOLD, rot: 0 }); },
-  (u, t) => { title('相対性理論を超かんたんに言うと', 290, 66); clock(300, 760, 170, 4, t); clock(780, 760, 170, 2, t); stamp('場所で時間の進み方がちがう', W / 2, 1100, u, 3.0, { size: 70, col: MINT, rot: 0 }); },
-  (u, t) => { title('高い所ほど', 300, 92); line(ctx, [0, 1260], [W, 1260], { w: 6, color: '#9fb3c8' }); mountain(330, 1260); clock(330, 690, 100, 4, t, { label: '山の上' }); clock(820, 1080, 100, 3, t, { label: '地上' });
-    stamp('時計が少し速い！', W / 2, 450, u, 1.2, { size: 90, col: GOLD, rot: 0 }); },
-  (u, t) => { title('宇宙を飛ぶGPS衛星の時計も', 300, 72); earth(W / 2, 1320, 230); sat(W / 2 + Math.sin(u) * 220, 480, 0.9); clock(250, 700, 110, 5, t, { label: '宇宙' }); clock(830, 700, 110, 3, t, { label: '地上' });
-    stamp('速く進む！', W / 2, 960, u, 2.6, { size: 110, col: MINT, rot: -0.04 }); },
-  (u, t) => { title('スマホの地図は', 300, 92); phone(W / 2, 760, 0.95, 0, true); stamp('毎日ズレを直してる', W / 2, 1220, u, 0.8, { size: 90, col: MINT, rot: 0 }); },
-  (u, t) => { title('もし直さなかったら…', 300, 88); const k = easeOut(prog(u, 0.6, 2.6)); phone(W / 2, 760, 0.95, k, false);
-    stamp('1日で10kmズレる！', W / 2, 1220, u, 1.8, { size: 96, col: RED, rot: -0.05 }); },
-  (u, t) => { title('知ってた？', 330, 120, GOLD); clock(W / 2, 760, 190, 3, t); stamp('コメントで教えて！', W / 2, 1150, u, 0.3, { size: 96, col: GOLD, rot: 0 }); },
+  (u, t) => { tower(330, 1250, 380); clock(720, 520, 110, 5, t, { label: '展望台' }); clock(720, 1060, 110, 3, t, { label: '地上' });
+    title('スカイツリーの展望台は', 250, 74); stamp('時間が速く進む！？', W / 2, 360, u, 0.4, { size: 92, col: GOLD, rot: 0 }); },
+  (u, t) => { title('相対性理論では', 300, 92); earth(W / 2, 820, 220); text(ctx, '重力 強い', W / 2, 1110, { size: 54, color: '#fff', ow: 10 }); text(ctx, '重力 弱い', W / 2, 520, { size: 54, color: '#fff', ow: 10 });
+    stamp('弱い所ほど時間が速い', W / 2, 1220, u, 1.6, { size: 84, col: MINT, rot: 0 }); },
+  (u, t) => { tower(330, 1250, 380); const k1 = easeBack(prog(u, 1.2, 1.5)), k2 = easeBack(prog(u, 2.6, 2.9));
+    if (k1 > 0) { ctx.save(); ctx.translate(720, 1060); ctx.scale(k1, k1); clock(0, 0, 110, 3, t, { label: '地上' }); ctx.restore(); }
+    if (k2 > 0) { ctx.save(); ctx.translate(720, 520); ctx.scale(k2, k2); clock(0, 0, 110, 3, t, { label: '展望台' }); ctx.restore(); }
+    title('2020年 東大などの実験', 280, 80); },
+  (u, t) => { tower(330, 1250, 380); clock(720, 520, 110, 5, t, { label: '展望台' }); clock(720, 1060, 110, 3, t, { label: '地上' });
+    title('展望台のほうが', 250, 80); stamp('1日 10億分の4秒 速い！', W / 2, 360, u, 1.6, { size: 80, col: GOLD, rot: 0 }); },
+  (u, t) => { title('GPS衛星も同じ', 300, 92); earth(W / 2, 1320, 230); sat(W / 2 + Math.sin(u) * 220, 520, 1.0); clock(250, 760, 100, 5, t, { label: '宇宙' }); clock(830, 760, 100, 3, t, { label: '地上' });
+    stamp('1日 約38μ秒 速い', W / 2, 1010, u, 3.4, { size: 90, col: MINT, rot: 0 }); },
+  (u, t) => { title('だから衛星の時計は', 300, 88); sat(W / 2, 600, 1.3); clock(W / 2, 860, 110, 1.5, t);
+    stamp('打ち上げ前に調整ずみ', W / 2, 1150, u, 2.0, { size: 88, col: GOLD, rot: 0 }); },
+  (u, t) => { title('知ってた？', 330, 120, GOLD); tower(330, 1250, 520); clock(720, 820, 140, 3, t); stamp('コメントで教えて！', W / 2, 520, u, 0.3, { size: 92, col: GOLD, rot: 0 }); },
 ];
 const POP = [];
 function caption(t) {
