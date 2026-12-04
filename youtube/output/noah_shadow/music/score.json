@@ -1,0 +1,76 @@
+{
+ "dur": 61.4,
+ "bpm": 96,
+ "beat": 0.625,
+ "key": "G pentatonic (G A B D E)",
+ "hits": {
+  "pose": 2.8,
+  "doorShut": 22.5,
+  "lightning": [
+   26.0,
+   28.9,
+   31.3,
+   32.6
+  ],
+  "hardStop": 33.5,
+  "flute": 36.2,
+  "hush": [
+   52.0,
+   52.5
+  ],
+  "rainbow": 52.5,
+  "clap2": 60.6
+ },
+ "cues": [
+  {
+   "name": "C0 light",
+   "t0": 0,
+   "t1": 5.5
+  },
+  {
+   "name": "C1 building",
+   "t0": 5.5,
+   "t1": 14
+  },
+  {
+   "name": "C2 procession",
+   "t0": 14,
+   "t1": 22
+  },
+  {
+   "name": "C3 door/clouds",
+   "t0": 22,
+   "t1": 26
+  },
+  {
+   "name": "C4 storm",
+   "t0": 26,
+   "t1": 33.5
+  },
+  {
+   "name": "C5 silence",
+   "t0": 33.5,
+   "t1": 40
+  },
+  {
+   "name": "C6 dove",
+   "t0": 40,
+   "t1": 47
+  },
+  {
+   "name": "C7 receding",
+   "t0": 47,
+   "t1": 52
+  },
+  {
+   "name": "C8 rainbow",
+   "t0": 52,
+   "t1": 57
+  },
+  {
+   "name": "C9 house",
+   "t0": 57,
+   "t1": 61.4
+  }
+ ]
+}
