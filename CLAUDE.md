@@ -86,7 +86,9 @@ YouTubeチャンネル「もしもアニメ研究所」の動画を作り、Metr
 | スマホが消えたら | w3cL5u_C2JQ | 12/3 | ランキング型 |
 | 宝くじ7億円当たった男の1年後 | Qjtz7njhJRg | 12/3 | 物語型 |
 | 週休4日が当たり前になったら | mzt86UBtHtU | 12/4 14:40 | 対決型 |
-| サンタが本当にいたら | (12/4 16:00 予約) | 12/4 | クイズ型 |
+| サンタが本当にいたら | GTNmR4LVcnE | 12/4 | クイズ型 |
+| 【年末ジャンボ】7億円当たったらやること5つ | (12/5 10:00 予約) | 12/5 | 時系列型 |
+| 冬のボーナスが全員100万円になったら | (12/5 16:00 予約) | 12/5 | ランキング型 |
 
 ## Drive ID（スマホ回）
 - shorts: 1QCXG28_gLDqCFpdW6Nvj5R5HdKb-6F6t / 1SUBq5B49vT7dzVluEiBoT-rjqNEIXKb5 / 1YketiFvMz42J1-FbCq3P9tVpoa1-Tx7h
@@ -113,6 +115,8 @@ YouTubeチャンネル「もしもアニメ研究所」の動画を作り、Metr
 |---|---|---|---|---|---|---|
 | 12/4 10:00 | 週休4日が当たり前になったら（ショートv2=予告編: ①週休3日を試した会社 結果がヤバい…→結果は本編で ②週休4日で得する人 ベスト3→損する人は本編で ③週休4日で損する人たち 勝負の行方は…→結末は本編で） | 対決型 | -4365213410367946725 | 1bm_YYFEXp30BcjDeynNJRib34P-8sO97 / 1ILMyNFJg0yamdY6dCHwJIle-GjRG_R8T | 1gUYzN1gbRtm58JUzTVSQqxRDew4_hCJ5 / 1Xc7Ne2tSsNte9WJU-EKO7Ly6DMatVwbG / 18ldFkWk20xQ5uYWOfBfrGIa_NsCOb512 | 1osaAdtRpDcG8RSbaKYv_tR0LmSlJf-eA / 1CCeZBIn9OxcGl07vGRUgaiwR1CNQ9fdr / 1uUdV_MmiQYTbRw6oSMou3IaXgT5HX--E (予約済) |
 | 12/4 16:00 | サンタが本当にいたら（ショートv2=予告編: ①サンタが本当にいたら 1秒で何軒まわる？ ②サンタのプレゼント 合計何トン？ ③サンタを本気で追う 組織がある！？ いずれも答えは本編で） | クイズ型 | 1215519055421655062 | 16n0PkTksbQXQZiZFXb1exd7_0CUUBTlS / 1m-GHx0NwvBaeTgnxDjWZGROH_3XnhDnJ | 1cKX881usmubkoH1zfk78NQC0orANY5wF / 1usZR_5iRgMQefRh46Q4N-ak6eMXkyJXh / 1weJFE1dd6e2REKkXWutEab4zQmnv8MFC | 1gaYMoWOzYfffA6hno9xtfT8TGPb7Hh4m / 1Bt0XYr4Yiet_yBuDGeYJ7WwvGfy6nQHr / 1W-dKgOdXpAAKwwrBnDDrfyPOv_kzmwdY (予約済) |
+| 12/5 10:00 | 【年末ジャンボ】7億円当たったらやること5つ（3:35。ショート予告編: ①年末ジャンボ7億円 当たった日にやる事は？→続きは本編で ②7億円が消える！？まさかの落とし穴→答えは本編で ③7億円当たってもすぐもらえない！？→答えは本編で） | 時系列型 | -6095881469932057288 | 1kwXO9-OW_vQLR0BB-fHnNr1TezRQ4s87 / 1_xmSsCJ9mjLl-lK2U8WqZN7TEVE-wSde | 1-KJYLTMTmSk4Bas3KXHiB9w29m1SUppZ / 1iZjaVmCzU58H6dJMrnr4z6VamVo7Zg32 / 1hl28hkHFKcOLq6-e1002bVr41oJkUlug | 1iGQzHoQ6B8W2tRYW7Ck4xmNGX_KPZa2x / 10gtf_tVA6ov5k0J0C0ZiAKjR0iQ370Zb / 1-muxW6f7GIvk5dkIgSpyx-ZkCCmYDzaQ (予約済 10:30/11:30/12:30) |
+| 12/5 16:00 | 冬のボーナスが全員100万円になったら（2:50。ショート予告編: ①ボーナス全員100万円 手取りはいくら？→続きは本編で ②起きるヤバいこと→1位は本編で ③会社が悲鳴！？→続きは本編で） | ランキング型 | -9161893977812156127 | 14XqhcWPACMpnIke0HZVaZJAnLlxzKL7x / 1VtIWlywjjrnU_yxFJ6CYfLaMrLmd1JCO | 18AZxA1HAgZCPGtR1qC56n4utpp8AvrbJ / 1aaSocYwdHlWay9yNBEOKhznfqe4wnAVM / 1YzUkrP6fKi7qlgoDseVoYUGuR6EC7A-C | 1DhhN5AimuIHGoQn3czs38cYSmQ5tUAee / 1gP56mfvsBrt3PJ7cTb4Piaz7E5ZYzusr / 1X0ZDAF6ZmtgrohBc8M2PwpAONOubFTkq (予約済 16:30/17:30/18:30) |
 
 ## バズショートログ（AUTOPILOT が追記）
 | 公開日 | タイトル | 型 | 参考にした傾向 | 再生数 |
