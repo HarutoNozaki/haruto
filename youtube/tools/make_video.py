@@ -68,6 +68,9 @@ def wrap(text, n=24):
         cur += ch
     if cur:
         lines.append(cur)
+    if len(lines) > 1 and len(lines[-1]) <= 3:  # 最後の行に1〜3文字だけ残らないように
+        half = (len(text) + 1) // 2
+        lines = [text[:half], text[half:]] if len(lines) == 2 else lines[:-2] + [lines[-2] + lines[-1]]
     return lines
 
 
