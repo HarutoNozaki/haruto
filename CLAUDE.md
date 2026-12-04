@@ -67,6 +67,7 @@ YouTubeチャンネル「もしもアニメ研究所」の動画を作り、Metr
 ## 制作パイプライン（`pipeline/`）
 - 描画: Node + @napi-rs/canvas（`pipeline/moshimo/flat.mjs`、フォント Zen Maru Gothic）。生フレームを ffmpeg に流す。
 - ナレーション: VOICEVOX engine（speaker 13 青山龍星）。同じコマンド内で `./run --host 127.0.0.1 &` → /version を待つ → 合成 → kill。
+- 12/4 fal（MiniMax音声, `pipeline/tts_fal.py`）を試したが、ユーザー判断で**音声は無料のVOICEVOXのまま**。falキーは環境に保存済み（使うときはユーザーに確認）。
 - 読み間違いは tts.py の FIX 辞書で直す（例: 日本→ニホン、分→ぶん、千八十円→センハチジュウエン）。
 - 新しい話は `pipeline/episodes/zeikin/` をコピーして lines.txt / build_tl.py(SECTION) / scenes.mjs / sfx.py / thumb.mjs を書き換え、`build.sh`。
 - ffmpeg でトリムを1入力に多数かけるとOOM → 区間ごとに切り出して concat（mkshortはそうしている）。
