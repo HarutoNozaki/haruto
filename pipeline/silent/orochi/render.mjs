@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import { createCanvas, text, G, INK, TAU, clamp, lerp, prog, ease, easeOut, easeBack, shape, E, L, curve, arc, sparkle, puff, exclaim, note, sweat } from '../urashima2/toon.mjs';
 import { person, POSE } from '../urashima2/eli.mjs';
-import { valley, rain, lightning, orochi, ohead, paper, iconOrochi, furnace, sword, chopsticks, comb, rice, vat, fence, minka, RIVER } from './art.mjs';
+import { valley, rain, lightning, orochi, ohead, paper, iconOrochi, furnace, sword, chopsticks, comb, rice, vat, fence, minka, RIVERY, shrine, mirror, magatama, grassFire, pin } from './art.mjs';
 G.clean = true;
 const W = 1920, H = 1080, FPS = 30, GR = 880;
 const cv = createCanvas(W, H);
@@ -28,13 +28,12 @@ const SC = [
       if (u > 3.1 && u < 3.9) for (let k = 0; k < 5; k++) puff(760 + (k - 2) * 60 * prog(u, 3.1, 3.9) * 2, GR - 10, 26, 1 - prog(u, 3.1, 3.9));
       person(760, y, 'susa', { f: 1, squash: u > 3.2 && u < 3.4 ? 0.88 : 1, pose: landed ? (u > 5 ? { armF: [0.6, 1.4] } : {}) : { armF: [2.4, 2.8], armB: [-2.4, -2.8], legF: [0.6, -0.4], legB: [-0.3, -0.5] },
         face: landed ? { eyes: 'normal', mouth: u > 5 ? 'smirk' : 'flat', brows: 'determined', look: [Math.sin(u * 1.5), 0] } : { eyes: 'closed', mouth: 'flat', brows: 'determined' }, propFront: h => swordP(h, landed ? 0.2 : -2.6) }); }); }],
-  [0, (u, t) => { // 2 おはしが流れてくる
-    const cx = lerp(1150, 1250, u / 9.3);
-    cam(cx, 760, 1.5, () => { valley(t, { tod: 'day' }); const got = u > 3.6;
-      const ys = lerp(620, 900, prog(u, 0, 3.6)), xs = RIVER(ys) - 20; if (!got) chopsticks(xs, ys, 0.3 + Math.sin(u * 2) * 0.2);
-      person(lerp(820, 900, ease(prog(u, 2.6, 3.4))), GR, 'susa', { f: 1, pose: got ? { armF: [2.2, 2.6] } : {}, face: got ? { eyes: 'wide', mouth: 'o', brows: 'up', look: [1, -0.4] } : { eyes: 'normal', mouth: 'flat', look: [1, 0.3] }, exclaim: u > 2.0 && u < 3.6 ? prog(u, 2.0, 2.3) : 0,
+  [0, (u, t) => { // 2 おはしが流れてくる（奥の川・手前の岸）
+    cam(1060, 620, 1.45, () => { valley(t, { tod: 'day' }); const got = u > 3.6, by = RIVERY(900) + 72;
+      const xs = lerp(1750, 1010, prog(u, 0, 3.6)); if (!got) chopsticks(xs, RIVERY(xs), 0.1 + Math.sin(u * 2) * 0.15);
+      person(900, by, 'susa', { s: 0.9, f: 1, pose: got ? { armF: [2.2, 2.6] } : u > 2.6 ? { armF: [1.4, 1.2] } : {}, face: got ? { eyes: 'wide', mouth: 'o', brows: 'up', look: [1, -0.4] } : { eyes: 'normal', mouth: 'flat', look: [1, 0.6] }, exclaim: u > 2.0 && u < 3.6 ? prog(u, 2.0, 2.3) : 0,
         propFront: got ? h => chopsticks(h.front[0] + 20, h.front[1] - 10, -0.9) : h => swordP(h, 0.2) });
-      if (u > 5.2) { const k = prog(u, 5.2, 5.6); G.ctx.save(); G.ctx.globalAlpha = k; for (let i = 0; i < 3; i++) L([1060 + i * 50, 640 - i * 26], [1090 + i * 50, 625 - i * 26], { w: 1.4, color: '#e2483d' }); G.ctx.restore(); } }); }],
+      if (u > 5.2) { const k = prog(u, 5.2, 5.6); G.ctx.save(); G.ctx.globalAlpha = k; for (let i = 0; i < 3; i++) L([1030 + i * 40, 520 - i * 22], [1058 + i * 40, 507 - i * 22], { w: 1.4, color: '#e2483d' }); G.ctx.restore(); } }); }],
   [0, (u, t) => { // 3 泣いている家族
     cam(lerp(1000, 960, u / 8), 640, 1.22, () => { valley(t, { tod: 'day', house: [1400, 800, 0.9] }); const cry = Math.sin(u * 9) * 0.04;
       person(1180, GR, 'ashi', { f: -1, lean: 0.12, tilt: cry, face: { eyes: 'squeeze', mouth: 'wavy', brows: 'worried', tears: 0.8 } });
@@ -100,14 +99,35 @@ const SC = [
       if (u > 6.8 && !hold) sword(lerp(1000, 900, ease(out)), lerp(760, 560, ease(out)), -0.5, 0.75, Math.min(1, out * 1.5)); });
     if (u > 1.0 && u < 1.6) { speedLines(1 - prog(u, 1.0, 1.6)); const c = G.ctx; c.save(); c.translate(1130, 520); for (let k = 0; k < 10; k++) { c.rotate(TAU / 10); L([30, 0], [30 + 90 * prog(u, 1.0, 1.3), 0], { w: 1.4, color: '#ffe05a' }); } c.restore(); }
     pop('カキン！', 1250, 330, u, 1.0, 2.6, { size: 110, color: '#ffe05a', ow: 18, rot: -0.12 }); pop('草薙の剣', 960, 170, u, 9.6, 99, { size: 96, color: '#ffd23f', ow: 18 }); }],
+  [0, (u, t) => { // 12 草薙の剣の名前・熱田神宮
+    if (u < 12.2) { cam(960, 700, 1.4, () => { valley(t, { tod: 'dawn', river: false }); const k = prog(u, 0.6, 2.4) * (1 - prog(u, 8, 10)), cut = prog(u, 4.2, 7.0);
+        grassFire(t, k, cut); const sw = cut > 0 && cut < 1 ? Math.sin(u * 9) : 0;
+        person(960, GR, 'yamato', { f: sw >= 0 ? 1 : -1, face: cut > 0 && cut < 1 ? { eyes: 'normal', mouth: 'clench', brows: 'angry' } : cut >= 1 ? { eyes: 'happy', mouth: 'smile', brows: 'up' } : { eyes: 'wide', mouth: 'o', brows: 'worried', sweat: true },
+          pose: cut > 0 && cut < 1 ? { armF: [1.6 + sw * 0.6, 1.5 + sw * 0.6] } : {}, propFront: h => sword(h.front[0], h.front[1], cut > 0 && cut < 1 ? 1.57 + sw * 0.8 : 0.3, 0.42) }); });
+      if (u > 4.2 && u < 7) for (let k = 0; k < 4; k++) slash(960, 760, k * 0.8, prog(u, 4.2 + k * 0.6, 4.7 + k * 0.6));
+      pop('ヤマトタケル', 960, 160, u, 0.6, 4.0, { size: 80, color: '#ffffff', ow: 14 }); pop('天叢雲剣 → 草薙の剣', 960, 160, u, 7.4, 12.2, { size: 80, color: '#ffd23f', ow: 14 }); }
+    else { const v = u - 12.2; cam(lerp(900, 980, v / 14), 640, 1.05, () => { valley(t, { tod: 'day', river: false }); shrine(1180, 860, 1.0, t); });
+      pop('熱田神宮（愛知県名古屋市）', 960, 150, v, 0.5, 6.0, { size: 70, color: '#ffffff', ow: 14 });
+      const pk = prog(v, 6.2, 6.8); if (pk > 0) { const c = G.ctx; c.save(); c.globalAlpha = pk; c.fillStyle = 'rgba(30,25,40,0.55)'; c.fillRect(0, 0, W, H); c.restore(); c.save(); c.translate(W / 2, 470); c.scale(easeBack(pk), easeBack(pk));
+        shape([[-620, -300], [620, -300], [620, 300], [-620, 300]], '#efe3c4', { w: 1.2 }); text(c, '三種の神器', 0, -220, { size: 72, color: '#b8322c', ow: 0 });
+        mirror(-380, -20, 1.6); magatama(0, -40, 1.3); sword(380, 90, 0, 0.55, 0.4); for (const [x, l] of [[-380, '鏡'], [0, '勾玉'], [380, '剣']]) text(c, l, x, 170, { size: 50, color: '#2a2220', ow: 0 });
+        if (v > 8.5) { text(c, '?', 470, -40, { size: 130, color: '#5aa7ff', ow: 12, alpha: prog(v, 8.5, 8.9) }); } c.restore(); }
+      pop('実物はだれも見られない！', 960, 830, v, 9.0, 99, { size: 64, color: '#ffffff', ow: 0, box: '#e2483d' }); } }],
   [0, (u, t) => { // 12 結婚・ハッピーエンド
     cam(1050, 640, 1.3, () => { valley(t, { tod: 'dawn', house: [1500, 800, 0.9] });
       G.hairpin = 0; person(900, GR, 'susa', { f: 1, face: { eyes: 'happy', mouth: 'smile', blush: true } }); person(1100, GR, 'kushi', { f: -1, face: { eyes: 'happy', mouth: 'smile', blush: true }, sparkles: true });
-      person(1320, GR, 'ashi', { f: -1, face: { eyes: 'happy', mouth: 'laugh', open: 0.8 }, pose: { armF: [2.6, 2.9 + Math.sin(u * 9) * 0.3] } }); person(1700, GR, 'tena', { f: -1, face: { eyes: 'happy', mouth: 'smile', tears: 0.4 } });
-      for (let k = 0; k < 5; k++) { const ph = (u * 0.4 + k / 5) % 1, x = 1000 + Math.sin(k * 2.3) * 140; G.ctx.save(); G.ctx.globalAlpha = 1 - ph; text(G.ctx, '♥', x, 600 - ph * 200, { size: 46, color: '#ff6a8a', ow: 6 }); G.ctx.restore(); } }); }],
+      person(1320, GR, 'ashi', { f: -1, face: { eyes: 'happy', mouth: 'laugh', open: 0.8 }, pose: { armF: [2.6, 2.9 + Math.sin(u * 9) * 0.3] } }); person(1700, GR, 'tena', { f: -1, face: { eyes: 'happy', mouth: 'smile', tears: 0.4 } }); minka(1950, 800, 0.6);
+      for (let k = 0; k < 6; k++) { const cx2 = ((k * 380 + t * 25) % 2600) - 300; for (const [a2, b2, r] of [[0, 0, 70], [60, -26, 56], [118, 0, 52]]) E(cx2 + a2, 120 + (k % 2) * 60 + b2, r, r * 0.65, 'rgba(255,255,255,0.9)', { stroke: null }); }
+      for (let k = 0; k < 5; k++) { const ph = (u * 0.4 + k / 5) % 1, x = 1000 + Math.sin(k * 2.3) * 140; G.ctx.save(); G.ctx.globalAlpha = 1 - ph; text(G.ctx, '♥', x, 600 - ph * 200, { size: 46, color: '#ff6a8a', ow: 6 }); G.ctx.restore(); } });
+    pop('日本で最初の和歌', 960, 330, u, 15.3, 99, { size: 90, color: '#ffffff', ow: 0, box: '#b8322c' }); }],
   [0, (u, t) => { // 13 では本当にいた？
     cam(960, 540, lerp(1.05, 1, u / 6), () => { paper(t); iconOrochi(960, 640, 1.4, t); for (let k = 0; k < 3; k++) pop('?', 520 + k * 440, 330 - (k % 2) * 60, u, 1.0 + k * 0.3, 99, { size: 150, color: '#5aa7ff', ow: 16 }); });
-    pop('本当にいたの？', 960, 170, u, 0.4, 99, { size: 110, color: '#b8322c', ow: 0, box: null }); }],
+    pop('本当にいたの？', 960, 170, u, 0.4, 99, { size: 110, color: '#b8322c', ow: 0, box: null });
+    const bk = prog(u, 6.0, 6.6); if (bk > 0) { const c = G.ctx; c.save(); c.globalAlpha = bk; c.fillStyle = 'rgba(239,227,196,0.92)'; c.fillRect(0, 260, W, 640); c.restore();
+      [[620, '古事記', '712年'], [1300, '日本書紀', '720年']].forEach(([x, a2, b2], i) => { const k = prog(u, 6.0 + i * 0.5, 6.5 + i * 0.5); if (k <= 0) return; c.save(); c.translate(x, 600); c.scale(easeBack(k), easeBack(k));
+        shape([[-130, -190], [130, -190], [130, 190], [-130, 190]], i ? '#3d5f8f' : '#8a4a3a', { w: 1.2 }); shape([[-130, -190], [-100, -190], [-100, 190], [-130, 190]], 'rgba(0,0,0,0.25)', { stroke: null });
+        shape([[-60, -150], [60, -150], [60, 80], [-60, 80]], '#efe3c4', { w: 0.8 }); text(c, a2, 0, -40, { size: a2.length > 3 ? 44 : 54, color: '#2a2220', ow: 0 }); text(c, b2, 0, 140, { size: 52, color: '#ffffff', ow: 0 }); c.restore(); });
+      pop('約1300年前', 960, 870 - 30, u, 7.4, 99, { size: 64, color: '#b8322c', ow: 0 }); } }],
   [0, (u, t) => { // 14 説① 暴れ川
     paper(t, '説① 正体は「暴れ川」'); iconOrochi(560, 680, lerp(1, 0.9, prog(u, 2, 3)), t); pop('→', 960, 600, u, 2.0, 99, { size: 160, color: '#b8322c', ow: 0 });
     const c = G.ctx, k = prog(u, 2.6, 4.2); if (k > 0) { c.save(); c.globalAlpha = k; c.translate(1400, 620); c.lineCap = 'round'; c.beginPath(); c.moveTo(-260, 180); c.bezierCurveTo(-60, 40, -200, -60, 0, -120); c.bezierCurveTo(160, -170, 120, -220, 240, -260); c.lineWidth = 70; c.strokeStyle = INK; c.stroke(); c.lineWidth = 60; c.strokeStyle = '#5bb0dc'; c.stroke();
@@ -139,6 +159,15 @@ const SC = [
       if (i === 1) { E(420, y, 140, 50, '#b5483a', { w: 1 }); c.save(); c.lineCap = 'round'; c.beginPath(); c.moveTo(1340, y + 20); c.bezierCurveTo(1420, y - 60, 1540, y + 60, 1640, y - 20); c.lineWidth = 46; c.strokeStyle = INK; c.stroke(); c.lineWidth = 38; c.strokeStyle = '#b5584a'; c.stroke(); c.restore(); }
       if (i === 2) { sword(420, y + 90, -1.57, 0.55, 0.3); sword(1490, y + 90, -1.57, 0.55, 0); }
       text(c, l, 420, y + 100, { size: 44, color: '#2a2220', ow: 0 }); text(c, r, 1490, y + 100, { size: 44, color: '#2a2220', ow: 0 }); text(c, '＝', 960, y, { size: 110, color: '#b8322c', ow: 0 }); c.restore(); }); }],
+  [0, (u, t) => { // 20 ゆかりの地
+    paper(t, '出雲のゆかりの地'); const c = G.ctx;
+    shape([[300, 820], [420, 380], [800, 300], [1250, 330], [1620, 420], [1680, 760], [1400, 900], [800, 920]], '#cfe0b0', { w: 1, smooth: true });
+    c.save(); c.lineCap = 'round'; c.beginPath(); c.moveTo(1560, 860); c.bezierCurveTo(1300, 700, 1200, 620, 980, 560); c.bezierCurveTo(800, 500, 640, 420, 520, 360); c.lineWidth = 30; c.strokeStyle = INK; c.stroke(); c.lineWidth = 22; c.strokeStyle = '#5bb0dc'; c.stroke(); c.restore();
+    text(c, '斐伊川', 700, 330, { size: 44, color: '#2a4c78', ow: 0 }); text(c, '島根県 雲南市あたり', 1420, 230, { size: 46, color: '#2a2220', ow: 0 });
+    const k1 = prog(u, 2.6, 3.2), k2 = prog(u, 6.8, 7.4);
+    if (k1 > 0) { c.save(); c.globalAlpha = k1; E(1260, 730, 90, 40, '#2a6fa0', { w: 1 }); for (let i = 0; i < 3; i++) arc(1260, 730, 20 + i * 22 + (t * 20 % 22), Math.PI * 1.1, Math.PI * 1.9, { w: 0.5, color: '#bfe4ff' }); c.restore(); } pin(1180, 600, '天が淵', k1);
+    if (k2 > 0) { c.save(); c.globalAlpha = k2; for (let i = 0; i < 8; i++) { const x = 640 + (i % 4) * 46, y = 740 + Math.floor(i / 4) * 40; shape([[x, y - 70], [x + 22, y], [x - 22, y]], '#2f6e45', { w: 0.6 }); } c.restore(); } pin(830, 560, '八本杉', k2);
+    pop('オロチのすみか？', 1290, 820, u, 3.4, 99, { size: 40, color: '#2a4c78', ow: 0 }); pop('8つの頭を埋めた？', 720, 860, u, 7.6, 99, { size: 40, color: '#2f6e2f', ow: 0 }); }],
   [0, (u, t) => { // 19 まとめ
     cam(960, 600, lerp(1.0, 1.08, u / 10), () => { valley(t, { tod: 'dawn', house: [1500, 800, 0.8] }); const c = G.ctx; c.save(); c.globalAlpha = 0.28 * prog(u, 1, 3); orochi(900, 520, 0.9, {}); c.restore();
       person(700, GR, 'susa', { f: 1, face: { eyes: 'happy', mouth: 'smile' } }); person(880, GR, 'kushi', { f: -1, face: { eyes: 'happy', mouth: 'smile', blush: true } }); });
@@ -150,17 +179,20 @@ const SC = [
     const e = prog(u, (G.dur ?? 8) - 1.0, G.dur ?? 8); if (e > 0) { G.ctx.fillStyle = `rgba(0,0,0,${e})`; G.ctx.fillRect(0, 0, W, H); } }],
 ];
 const NARR = JSON.parse(fs.readFileSync(new URL('./audio/narr.json', import.meta.url)));
-const MIN = [12.5, 10.3, 9.3, 8, 13.2, 11.9, 11.5, 9.7, 6.4, 12, 8.4, 17.1, 7.6, 6.2, 8.3, 16.3, 15.4, 10.6, 15.6, 10.4, 8.5];
+const MIN = [12.5, 10.3, 9.3, 8, 13.2, 11.9, 11.5, 9.7, 6.4, 12, 8.4, 17.1, 26, 12, 13, 8.3, 16.3, 15.4, 10.6, 15.6, 12.5, 10.4, 8.5];
 const ND = SC.map((s, i) => Math.max(MIN[i], ...NARR.filter(n => n.scene === i).map(n => n.off + n.dur + 0.6)));
 const ST = []; { let s = 0; for (const d of ND) { ST.push(s); s += d; } ST.push(s); }
 fs.writeFileSync(new URL('./audio/timing.json', import.meta.url), JSON.stringify({ ND, ST }));
+function chunks(s, M = 27) { const sent = s.match(/[^。！？]+[。！？」]*|[^。！？]+$/g) || [s]; const out = []; let cur = '';
+  const pushPieces = (x) => { if (x.length <= M) return [x]; const parts = x.match(/[^、…]+[、…]*/g) || [x]; const r = []; let c2 = ''; for (const p2 of parts) { if ((c2 + p2).length > M && c2) { r.push(c2); c2 = ''; } c2 += p2; } if (c2) r.push(c2); return r; };
+  for (const x of sent.flatMap(pushPieces)) { if ((cur + x).length > M && cur) { out.push(cur); cur = ''; } cur += x; } if (cur) out.push(cur); return out; }
 function caption(t) { const n = NARR.find(n => { const s = ST[n.scene] + n.off; return t >= s - 0.05 && t <= s + n.dur + 0.25; }); if (!n) return; const c = cv.getContext('2d');
-  let s = n.text, rows = [s]; const split = (s) => { const m = s.length / 2; const cand = [...s].map((ch, k) => '、。…？！'.includes(ch) && k > 3 && k < s.length - 3 ? k + 1 : -1).filter(k => k > 0); const k = cand.length ? cand.reduce((a, b) => Math.abs(b - m) < Math.abs(a - m) ? b : a) : Math.ceil(m); return [s.slice(0, k), s.slice(k)]; };
-  if (s.length > 24) rows = split(s); if (rows.some(r => r.length > 30)) rows = rows.flatMap(r => r.length > 24 ? split(r) : [r]);
-  rows.forEach((r, k) => text(c, r, W / 2, H - 60 - (rows.length - 1 - k) * 64, { size: 52, color: '#ffffff', outline: '#2a2220', ow: 10 })); }
+  const ch = chunks(n.text), tot = ch.reduce((a2, x) => a2 + x.length, 0); let acc = 0, s = ch[0]; const p = (t - ST[n.scene] - n.off) / n.dur * tot; for (const x of ch) { if (p >= acc) s = x; acc += x.length; }
+  let rows = [s]; if (s.length > 30) { const m = s.length / 2; const cand = [...s].map((ch2, k) => '、。…？！'.includes(ch2) && k > 3 && k < s.length - 3 ? k + 1 : -1).filter(k => k > 0); const k = cand.length ? cand.reduce((a2, b2) => Math.abs(b2 - m) < Math.abs(a2 - m) ? b2 : a2) : Math.ceil(m); if (Math.abs(k - m) < m * 0.6) rows = [s.slice(0, k), s.slice(k)]; else rows = [s.slice(0, Math.ceil(m)), s.slice(Math.ceil(m))]; }
+  rows.forEach((r, k) => text(c, r, W / 2, H - 62 - (rows.length - 1 - k) * 66, { size: 54, color: '#ffffff', outline: '#2a2220', ow: 10 })); }
 function frame(t) { let i = 0; while (i + 1 < SC.length && t >= ST[i + 1]) i++;
   G.ctx = cv.getContext('2d'); G.t = t; G.dur = ND[i]; G.hairpin = 0; G.ctx.save(); SC[i][1](t - ST[i], t); G.ctx.restore(); const c = G.ctx;
-  for (const b of [ST[8], ST[13], ST[19]]) { const d = Math.abs(t - b); if (d < 0.3) { c.fillStyle = `rgba(0,0,0,${1 - d / 0.3})`; c.fillRect(0, 0, W, H); } }
+  for (const b of [ST[8], ST[12], ST[13], ST[14], ST[21]]) { const d = Math.abs(t - b); if (d < 0.3) { c.fillStyle = `rgba(0,0,0,${1 - d / 0.3})`; c.fillRect(0, 0, W, H); } }
   caption(t); if (t < 0.4) { c.fillStyle = `rgba(0,0,0,${1 - t / 0.4})`; c.fillRect(0, 0, W, H); } }
 const a = process.argv;
 if (a[2] === 'still') for (const s of a.slice(3)) { frame(+s); fs.writeFileSync(new URL(`./out/s-${s}.png`, import.meta.url), cv.toBuffer('image/png')); }

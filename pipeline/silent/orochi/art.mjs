@@ -3,7 +3,8 @@ import { G, INK, TAU, clamp, lerp, shape, E, L, curve, arc, sparkle, text } from
 const W = 1920, H = 1080;
 const shade = (pts, col = 'rgba(0,0,0,0.14)') => shape(pts, col, { stroke: null });
 const hash = k => { const x = Math.sin(k * 127.1) * 43758.5453; return x - Math.floor(x); };
-export const RIVER = y => 1250 - (H - y) * 0.55 + Math.sin(y / 70) * 40; // 川の中心x（y=560..1080）
+export const RIVERY = x => 704 + x * 0.022 + Math.sin(x / 170) * 9; // 川の中心y（奥を横に流れる）
+const RHW = x => 22 + (x + 600) * 0.008;
 function cedar(x, y, s, col = '#2f6e45') { shape([[x, y - 120 * s], [x + 34 * s, y - 40 * s], [x + 20 * s, y - 40 * s], [x + 44 * s, y], [x - 44 * s, y], [x - 20 * s, y - 40 * s], [x - 34 * s, y - 40 * s]], col, { w: 0.8 }); shade([[x, y - 120 * s], [x + 34 * s, y - 40 * s], [x + 20 * s, y - 40 * s], [x + 44 * s, y], [x + 4 * s, y]], 'rgba(0,0,0,0.15)'); L([x, y], [x, y + 14 * s], { w: 0.8, color: '#6b4a2e' }); }
 function mountains(y0, col, amp, seed, t) { const c = G.ctx; c.fillStyle = col; c.beginPath(); c.moveTo(-600, H + 600); for (let x = -600; x <= W + 600; x += 30) c.lineTo(x, y0 - amp * (0.5 + 0.5 * Math.sin(x / 260 + seed) * Math.sin(x / 140 + seed * 2))); c.lineTo(W + 600, H + 600); c.closePath(); c.fill(); }
 export function minka(x, y, s = 1) { const P = (a, b) => [x + a * s, y + b * s];
@@ -29,12 +30,13 @@ export function valley(t, o = {}) { const c = G.ctx, tod = o.tod || 'day';
   mountains(470, mc('#9fc4c0', '#2a3a5a'), 170, 1, t); mountains(560, mc('#7fb08f', '#223250'), 150, 3, t); mountains(640, mc('#5e9a6c', '#1c2a44'), 120, 5, t);
   for (let k = 0; k < 22; k++) cedar(-100 + k * 100 + (k % 2) * 30, 640 + (k % 3) * 16, 0.55 + (k % 3) * 0.08, mc('#2f6e45', '#162238'));
   g = c.createLinearGradient(0, 640, 0, H); g.addColorStop(0, mc('#a5cf7a', '#2c3e3a')); g.addColorStop(1, mc('#8fc06a', '#24342f')); c.fillStyle = g; c.fillRect(-600, 640, W + 1200, H + 600);
-  if (o.river !== false) { c.beginPath(); for (let y = 600; y <= H + 300; y += 20) c.lineTo(RIVER(y) - (40 + (y - 600) * 0.45), y); for (let y = H + 300; y >= 600; y -= 20) c.lineTo(RIVER(y) + (40 + (y - 600) * 0.45), y); c.closePath();
-    c.fillStyle = o.redRiver ? '#b5584a' : mc('#5bb0dc', '#2a4c78'); c.fill(); c.lineWidth = 5; c.strokeStyle = INK; c.stroke();
-    for (let k = 0; k < 18; k++) { const y = 620 + ((k * 37 + t * 60) % 480), x = RIVER(y) + Math.sin(k * 2.3) * (30 + (y - 600) * 0.3); c.save(); c.globalAlpha = 0.7; curve([[x - 18, y], [x, y - 5], [x + 18, y]], { w: 0.6, color: '#ffffff' }); c.restore(); } }
+  if (o.river !== false) { c.beginPath(); for (let x = -600; x <= W + 600; x += 20) c.lineTo(x, RIVERY(x) - RHW(x)); for (let x = W + 600; x >= -600; x -= 20) c.lineTo(x, RIVERY(x) + RHW(x)); c.closePath();
+    c.fillStyle = o.redRiver ? '#b5584a' : mc('#5bb0dc', '#2a4c78'); c.fill(); c.lineWidth = 4; c.strokeStyle = INK; c.stroke();
+    c.save(); c.globalAlpha = 0.25; c.beginPath(); for (let x = -600; x <= W + 600; x += 20) c.lineTo(x, RIVERY(x) + RHW(x) + 6); c.lineWidth = 8; c.strokeStyle = '#6b8a4a'; c.stroke(); c.restore();
+    for (let k = 0; k < 22; k++) { const x = ((k * 113 - t * 50) % (W + 400) + W + 400) % (W + 400) - 200, y = RIVERY(x) + Math.sin(k * 2.3) * RHW(x) * 0.5; c.save(); c.globalAlpha = 0.75; curve([[x - 16, y], [x, y - 4], [x + 16, y]], { w: 0.5, color: '#ffffff' }); c.restore(); } }
   if (o.house) minka(o.house[0], o.house[1], o.house[2] ?? 1);
   for (const [x, y, s] of [[80, 960, 1.2], [460, 1040, 1], [1880, 980, 1.1], [700, 900, 0.8]]) for (const a of [-0.5, -0.2, 0.15, 0.45]) curve([[x, y], [x + Math.sin(a) * 16 * s, y - 18 * s], [x + Math.sin(a) * 26 * s, y - 34 * s]], { w: 0.7, color: mc('#4f8a3a', '#1c2c28') });
-  for (const [x, y, s] of [[1040, 900, 0.7], [1760, 760, 0.9]]) { shape([[x - 70 * s, y], [x - 50 * s, y - 50 * s], [x + 20 * s, y - 64 * s], [x + 70 * s, y - 20 * s], [x + 74 * s, y]], mc('#a7a39a', '#3a4250'), { w: 0.9 }); }
+  for (const [x, y, s] of [[1040, 920, 0.7], [1760, 800, 0.9]]) { shape([[x - 70 * s, y], [x - 50 * s, y - 50 * s], [x + 20 * s, y - 64 * s], [x + 70 * s, y - 20 * s], [x + 74 * s, y]], mc('#a7a39a', '#3a4250'), { w: 0.9 }); }
   if (dk) { c.save(); c.globalAlpha = 0.25; c.fillStyle = '#0a1030'; c.fillRect(-600, 400, W + 1200, H + 600); c.restore(); }
 }
 export function rain(t, a = 1) { const c = G.ctx; c.save(); c.globalAlpha = 0.35 * a; for (let k = 0; k < 120; k++) { const x = (hash(k) * (W + 400) + t * 200) % (W + 400) - 200, y = (hash(k + 7) * H + t * 1400) % (H + 100) - 50; L([x, y], [x - 12, y + 40], { w: 0.4, color: '#cfe2ff' }); } c.restore(); }
@@ -94,3 +96,22 @@ export function chopsticks(x, y, a) { const c = G.ctx; c.save(); c.translate(x, 
 export function comb(x, y, s, a = 0) { const c = G.ctx; c.save(); c.translate(x, y); c.rotate(a); c.scale(s, s); arc(0, 0, 40, Math.PI, TAU, { fill: '#d9443a', w: 1 }); shape([[-40, 0], [40, 0], [40, 10], [-40, 10]], '#d9443a', { w: 0.8 }); for (let k = -6; k <= 6; k++) L([k * 6, 10], [k * 6, 34], { w: 0.6, color: '#d9443a' }); E(0, -18, 7, 6, '#f6c945', { stroke: null }); c.restore(); }
 export function rice(x, y, w, h, t, gold = 1) { const c = G.ctx; shape([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], '#9fbf6a', { w: 1 });
   for (let r = 0; r < h / 40; r++) for (let k = 0; k < w / 40; k++) { const px = x + 20 + k * 40, py = y + 30 + r * 40, sw = Math.sin(t * 2 + k * 0.5) * 4; curve([[px, py], [px + sw, py - 18], [px + sw * 1.5, py - 30]], { w: 0.6, color: '#3f7a2f' }); if (gold) E(px + sw * 1.5 + 4, py - 30, 5, 8, '#e8c04a', { w: 0.4, rot: 0.4 }); } }
+
+export function shrine(x, y, s, t) { const P = (a, b) => [x + a * s, y + b * s];
+  for (const k of [-1, 1]) for (let j = 0; j < 3; j++) cedarX(x + k * (330 + j * 90) * s, y - j * 10 * s, (1.3 - j * 0.15) * s);
+  shape([P(-220, 0), P(220, 0), P(220, -150), P(-220, -150)], '#e9dcc0', { w: 1 }); shade([P(60, 0), P(220, 0), P(220, -150), P(60, -150)]);
+  for (let k = -2; k <= 2; k++) shape([P(k * 90 - 8, 0), P(k * 90 + 8, 0), P(k * 90 + 8, -150), P(k * 90 - 8, -150)], '#8a6a4a', { w: 0.6 });
+  shape([P(-290, -140), P(0, -270), P(290, -140), P(250, -130), P(-250, -130)], '#5a5a62', { w: 1 }); for (let k = -3; k <= 3; k++) L(P(k * 40, -262), P(k * 40 + (k > 0 ? 18 : k < 0 ? -18 : 0), -300), { w: 1.4, color: '#c99a1e' }); L(P(-130, -280), P(130, -280), { w: 1.6, color: '#5a5a62' });
+  const tx = x - 520 * s; for (const k of [-1, 1]) shape([[tx + k * 110 * s - 12 * s, y + 40 * s], [tx + k * 110 * s + 12 * s, y + 40 * s], [tx + k * 100 * s + 10 * s, y - 230 * s], [tx + k * 100 * s - 10 * s, y - 230 * s]], '#e2483d', { w: 0.9 });
+  shape([[tx - 170 * s, y - 250 * s], [tx + 170 * s, y - 250 * s], [tx + 150 * s, y - 225 * s], [tx - 150 * s, y - 225 * s]], '#2a2220', { w: 0.6 }); shape([[tx - 140 * s, y - 200 * s], [tx + 140 * s, y - 200 * s], [tx + 140 * s, y - 185 * s], [tx - 140 * s, y - 185 * s]], '#e2483d', { w: 0.6 }); }
+function cedarX(x, y, s) { cedar(x, y, s, '#2f6e45'); }
+export function mirror(x, y, s) { E(x, y, 50 * s, 50 * s, '#c99a1e', { w: 1 }); E(x, y, 38 * s, 38 * s, '#e8eef4', { w: 0.6 }); E(x - 12 * s, y - 12 * s, 10 * s, 6 * s, '#ffffff', { stroke: null, rot: -0.7 }); }
+export function magatama(x, y, s) { const c = G.ctx; c.save(); c.translate(x, y); c.scale(s, s); c.beginPath(); c.arc(0, -10, 34, Math.PI * 0.5, Math.PI * 2.1); c.quadraticCurveTo(10, 40, -30, 60); c.quadraticCurveTo(0, 30, 0, 24); c.closePath(); c.fillStyle = '#3fae7a'; c.fill(); c.lineWidth = 5 / (G.sc * G.camz); c.strokeStyle = INK; c.stroke(); E(4, -14, 9, 9, '#efe3c4', { w: 0.6 }); c.restore(); }
+export function grassFire(t, k, cut) { const c = G.ctx; for (let i = 0; i < 40; i++) { const x = -100 + i * 52, h = 70 + (i % 3) * 20, bent = cut > 0 && Math.abs(x - 960) < cut * 900; c.save(); c.translate(x, 900); c.rotate(bent ? (x < 960 ? -1.2 : 1.2) * Math.min(1, cut * 2) : Math.sin(t * 2 + i) * 0.1);
+    for (const a of [-0.2, 0, 0.2]) curve([[0, 0], [Math.sin(a) * h * 0.5, -h * 0.5], [Math.sin(a) * h, -h]], { w: 0.8, color: '#6f9a3a' }); c.restore(); }
+  if (k > 0) { c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = 0.35 * k; const g = c.createLinearGradient(0, 600, 0, 920); g.addColorStop(0, 'rgba(255,120,40,0)'); g.addColorStop(1, 'rgba(255,120,40,1)'); c.fillStyle = g; c.fillRect(-600, 600, W + 1200, 320); c.restore();
+    const flame = (x, hh, col, w) => { c.beginPath(); c.moveTo(x - w, 905); c.bezierCurveTo(x - w, 905 - hh * 0.5, x - w * 0.2, 905 - hh * 0.6, x + Math.sin(t * 7 + x) * w * 0.4, 905 - hh); c.bezierCurveTo(x + w * 0.2, 905 - hh * 0.6, x + w, 905 - hh * 0.5, x + w, 905); c.closePath(); c.fillStyle = col; c.fill(); };
+    for (let i = 0; i < 30; i++) { if (cut > 0 && Math.abs(-100 + i * 72 - 960) < cut * 900) continue; const x = -100 + i * 72, hh = (110 + (i % 4) * 35 + Math.sin(t * 9 + i) * 18) * k; c.save(); c.globalAlpha = 0.95;
+      flame(x, hh, '#ff5a2a', 34); flame(x, hh * 0.7, '#ffa52a', 22); flame(x, hh * 0.4, '#ffe45a', 12); c.restore(); } }
+}
+export function pin(x, y, label, k) { if (k <= 0) return; const c = G.ctx; c.save(); c.globalAlpha = Math.min(1, k * 2); c.translate(x, y - (1 - Math.min(1, k * 2)) * 40); shape([[0, 0], [-26, -50], [0, -78], [26, -50]], '#e2483d', { w: 1, smooth: true }); E(0, -52, 10, 10, '#fff', { stroke: null }); c.restore(); text(c, label, x, y + 46, { size: 46, color: '#2a2220', ow: 0, alpha: Math.min(1, k * 2) }); }

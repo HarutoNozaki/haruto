@@ -14,6 +14,7 @@ export const SPEC = {
   ashi: { r: 60, sh: -170, leg: 62, bw: 48, top: '#8a7a5a', hair: 'old', arm: 84, beard: true },
   tena: { r: 58, sh: -162, leg: 60, bw: 46, top: '#8a7aa0', hair: 'granny', arm: 80, robe: '#8a7aa0', obi: '#5a3d26' },
   kushi: { r: 58, sh: -176, leg: 68, bw: 44, top: '#f3ead2', hair: 'kushi', arm: 84, robe: '#f3ead2', obi: '#d9443a', sash: '#f08aa8' },
+  yamato: { r: 62, sh: -192, leg: 74, bw: 50, top: '#3d6f9f', hair: 'mizura', arm: 92 },
   taro2: { r: 64, sh: -190, leg: 72, bw: 50, top: '#3d5f8f', hair: 'taro', arm: 92 },
 };
 export const POSE = {

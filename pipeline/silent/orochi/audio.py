@@ -44,7 +44,7 @@ sfx += lp(noise(D), 0.3) * 0.18 * gate(0, S[1])
 for tt0 in (0.1, 3.1, 6.1, 9.1): add(sfx, tt0, thunder(), 0.8)
 for tt0 in (0.4, 5.0, 8.5): add(sfx, tt0, growl(2.5, 60), 1.0)
 # 川（昼の場面）
-riv = lp(noise(D), 0.06) * 1.2; sfx += riv * 0.25 * (gate(S[1], S[8]) + gate(S[12], S[13]) + gate(S[19], S[20]))
+riv = lp(noise(D), 0.06) * 1.2; sfx += riv * 0.25 * (gate(S[1], S[8]) + gate(S[13], S[14]) + gate(S[21], S[22]))
 add(sfx, S[1] + 1.0, whoosh(1.2), 1.0); add(sfx, S[1] + 3.2, thud(), 0.8); add(sfx, S[2] + 2.0, sting(523)); add(sfx, S[2] + 3.6, pon(900))
 add(sfx, S[3] + 3.4, sting(440)); add(sfx, S[4] + 7.6, tone(330, 2.0, 1.5, 0.12))
 for k in range(7): add(sfx, S[4] + 7.6 + k * 0.35, tone(220, 0.3, 10, 0.12))
@@ -59,13 +59,18 @@ add(sfx, S[9] + 8.6, snore(3.4), 0.9)
 for k in range(7): add(sfx, S[10] + 1.4 + k * 0.45, whoosh(0.3), 1.6)
 add(sfx, S[10] + 5.0, splash(1.2) if False else lp(noise(1.0), 0.1) * np.exp(-np.arange(int(SR)) / SR * 4) * 1.5); add(sfx, S[10] + 5.4, sparkle(1.0, 1500))
 add(sfx, S[11] + 1.0, clang(), 1.3); add(sfx, S[11] + 6.8, sparkle(2.0, 1200, 16), 1.2); add(sfx, S[11] + 9.6, sting(587, 1.5))
-add(sfx, S[12] + 0.4, sparkle(1.5, 1800, 12), 0.7)
-for k in range(3): add(sfx, S[13] + 1.0 + k * 0.3, pon(600 + k * 150))
-add(sfx, S[14] + 2.0, pon(700)); add(sfx, S[14] + 2.6, whoosh(0.6))
-add(sfx, S[15] + 0.4, whoosh(2.0), 0.6); add(sfx, S[15] + 5.0, lp(noise(3.5), 0.08) * 1.5 * np.sin(np.linspace(0, np.pi, int(3.5 * SR))), 1.0); add(sfx, S[15] + 10.6, pon(500))
-add(sfx, S[16] + 4.2, pon(880)); sfx += fire(D) * 0.35 * gate(S[17], S[18] + 4)
-for k, a in enumerate((0.4, 4.4, 8.5)): add(sfx, S[18] + a, pon(700 + k * 100))
-add(sfx, S[19] + 4.0, sparkle(1.0, 1400)); add(sfx, S[20] + 0.3, pon(800)); add(sfx, S[20] + 3.0, pon(1000))
+add(sfx, S[13] + 0.4, sparkle(1.5, 1800, 12), 0.7)
+for k in range(3): add(sfx, S[14] + 1.0 + k * 0.3, pon(600 + k * 150))
+add(sfx, S[15] + 2.0, pon(700)); add(sfx, S[15] + 2.6, whoosh(0.6))
+add(sfx, S[16] + 0.4, whoosh(2.0), 0.6); add(sfx, S[16] + 5.0, lp(noise(3.5), 0.08) * 1.5 * np.sin(np.linspace(0, np.pi, int(3.5 * SR))), 1.0); add(sfx, S[16] + 10.6, pon(500))
+add(sfx, S[17] + 4.2, pon(880)); sfx += fire(D) * 0.35 * gate(S[18], S[19] + 4)
+for k, a in enumerate((0.4, 4.4, 8.5)): add(sfx, S[19] + a, pon(700 + k * 100))
+add(sfx, S[21] + 4.0, sparkle(1.0, 1400)); add(sfx, S[22] + 0.3, pon(800)); add(sfx, S[22] + 3.0, pon(1000))
+sfx += fire(D) * 0.3 * gate(S[12] + 0.5, S[12] + 7.5)
+for k in range(4): add(sfx, S[12] + 4.2 + k * 0.6, whoosh(0.35), 1.4)
+add(sfx, S[12] + 7.4, sparkle(1.2, 1300, 10)); add(sfx, S[12] + 12.6, tone(880, 2.5, 1.2, 0.18) + tone(1320, 2.5, 1.5, 0.08)); add(sfx, S[12] + 18.4, sting(494, 1.5)); add(sfx, S[12] + 20.6, pon(600))
+add(sfx, S[13] + 15.3, sparkle(1.0, 1600)); add(sfx, S[14] + 6.0, pon(700)); add(sfx, S[14] + 6.5, pon(800))
+add(sfx, S[20] + 2.6, pon(700)); add(sfx, S[20] + 6.8, pon(800))
 # ---------- BGM ----------
 def koto(f, d=1.5, a=0.2):
     n = int(d * SR); p = max(2, int(SR / f)); buf = rng.uniform(-1, 1, p); out = np.zeros(n)
@@ -93,20 +98,20 @@ part(S[4] + 7.0, S[6], IN, 70, [4, None, 3, None, 2, None, 1, None, 2, None, 0, 
 part(S[6], S[8] - 0.3, YO, 118, [2, 3, 4, None, 4, 5, 6, None, 5, 4, 3, None, 4, 3, 2, None], [0, 2, 3, 0], 0.9)
 part(S[8], S[10] - 0.2, IN, 84, [0, None, None, 1, None, None, 0, None, 3, None, 2, None], [0, 0, 1, 0], 0.9, 1)
 part(S[10], S[11] - 0.2, IN, 156, [3, 4, 3, 1, 3, 4, 5, 4], [0, 1], 1.0)
-part(S[11] + 6.6, S[13] - 0.3, YO, 116, [4, 5, 6, 5, 4, None, 7, 6, 5, 4, 3, None, 4, 5, 3, None], [0, 3, 2, 0], 1.0)
-part(S[13], S[21] - 0.5, YO, 96, [4, None, 3, 2, None, 3, 4, None, 5, None, 4, 3, None, 2, 0, None], [0, 3, 2, 0], 0.55)
+part(S[11] + 6.6, S[14] - 0.3, YO, 116, [4, 5, 6, 5, 4, None, 7, 6, 5, 4, 3, None, 4, 5, 3, None], [0, 3, 2, 0], 1.0)
+part(S[14], S[23] - 0.5, YO, 96, [4, None, 3, 2, None, 3, 4, None, 5, None, 4, 3, None, 2, 0, None], [0, 3, 2, 0], 0.55)
 # ---------- 声・ナレーション ----------
 def readwav(p):
     w = wave.open(p); sr = w.getframerate(); a = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768
     if w.getnchannels() == 2: a = a[::2]
     return np.interp(np.arange(int(len(a) * SR / sr)) * sr / SR, np.arange(len(a)), a)
 for v in json.load(open('audio/voices.json')):
-    under = any(a - 0.1 <= v['t'] <= b for a, b in NW); add(vox, v['t'], readwav(v['f']), v['vol'] * (0.45 if under else 1.0))
+    v['t'] = ST[v['sc']] + v['off']; under = any(a - 0.1 <= v['t'] <= b for a, b in NW); add(vox, v['t'], readwav(v['f']), v['vol'] * (0.45 if under else 1.0))
 nar = np.zeros(N); duck = np.ones(N)
 for n, (a, b) in zip(NARR, NW):
-    add(nar, a, readwav(n['f']), 1.0); i0, i1 = int(a * SR), min(N, int(b * SR)); duck[i0:i1] = 0.45
+    add(nar, a, readwav(n['f']), 1.0); i0, i1 = int(a * SR), min(N, int(b * SR)); duck[i0:i1] = 0.35
 duck = np.convolve(duck, np.ones(int(0.3 * SR)) / int(0.3 * SR), 'same')
-mix = sfx * 0.7 * (0.5 + 0.5 * duck) + bgm * 0.5 * duck + vox * 1.0 + nar * 1.25
+mix = sfx * 0.55 * (0.45 + 0.55 * duck) + bgm * 0.42 * duck + vox * 0.9 + nar * 2.2
 fo = int(1.0 * SR); mix[-fo:] *= np.linspace(1, 0, fo)
 mix /= max(1e-6, np.abs(mix).max()) / 0.9
 o = wave.open('audio/mix_raw.wav', 'wb'); o.setnchannels(1); o.setsampwidth(2); o.setframerate(SR); o.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes()); o.close(); print('ok')
