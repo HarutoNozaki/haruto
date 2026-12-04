@@ -16,7 +16,7 @@ function bg(t) {
   ctx.globalAlpha = 1;
   // 上下の帯（「暖房代 節約ワザ」シリーズ感）
   ctx.fillStyle = BROWN; ctx.fillRect(0, 0, W, 150);
-  text(ctx, '暖房代 節約ワザ', W / 2, 92, { size: 56, color: GOLD, outline: null });
+  text(ctx, '知らないとソン！暖房ワザ', W / 2, 92, { size: 56, color: GOLD, outline: null });
 }
 function title(s, y = 300, size = 88, col = '#fff') { text(ctx, s, W / 2, y, { size, color: col, outline: BROWN, ow: 16 }); }
 function stamp(s, x, y, u, t0, { size = 110, col = RED, rot = -0.05 } = {}) {
@@ -67,19 +67,21 @@ function heatArrows(x, y, u, n = 3) { for (let i = 0; i < n; i++) { const p = (u
   ctx.beginPath(); ctx.moveTo(xx - 120, yy); ctx.quadraticCurveTo(xx - 60, yy - 40, xx, yy); ctx.lineWidth = 26; ctx.strokeStyle = RED; ctx.lineCap = 'round'; ctx.stroke();
   ctx.beginPath(); ctx.moveTo(xx + 50, yy); ctx.lineTo(xx - 10, yy - 40); ctx.lineTo(xx - 10, yy + 40); ctx.closePath(); ctx.fillStyle = RED; ctx.fill(); } ctx.globalAlpha = 1; }
 
+function clock(x, y, r, u) { circ(ctx, x, y, r, '#ffffff', { w: 10 }); for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; line(ctx, [x + Math.sin(a) * r * 0.82, y - Math.cos(a) * r * 0.82], [x + Math.sin(a) * r * 0.92, y - Math.cos(a) * r * 0.92], { w: 8 }); }
+  const a = -u * 2.2; line(ctx, [x, y], [x + Math.sin(a) * r * 0.7, y - Math.cos(a) * r * 0.7], { w: 14 }); line(ctx, [x, y], [x + Math.sin(a / 12) * r * 0.45, y - Math.cos(a / 12) * r * 0.45], { w: 18 }); circ(ctx, x, y, 16, INK, { stroke: null }); }
 const S = [
-  (u) => { title('エアコンの暖房代', 290, 90); stamp('年で数千円かわる！？', W / 2, 420, u, 0.1, { size: 92, col: RED, rot: 0 });
-    aircon(W / 2, 680, 1.15, u); const k = easeBack(prog(u, 1.0, 1.4)); if (k > 0) { ctx.save(); ctx.translate(W / 2, 1060); ctx.scale(k, k); text(ctx, '¥', 0, 0, { size: 230, color: GOLD, outline: BROWN, ow: 16 }); ctx.restore(); } },
-  (u) => { title('ワザ①', 290, 110, GOLD); stamp('設定温度を1℃下げる', W / 2, 430, u, 0.2, { size: 84, col: BROWN, rot: 0 });
-    remote(W / 2, 850, u < 1.1 ? 21 : 20, 1.25); const k = prog(u, 0.9, 1.1); if (k > 0) text(ctx, '−1℃', 840, 640, { size: 110, color: BLUE, outline: '#fff', ow: 14, rot: 0.1, alpha: k }); },
-  (u) => { title('21℃ → 20℃で', 290, 96); coins(W / 2, 1000, 8, u, 0.6); stamp('年 約1,650円', W / 2, 640, u, 1.4, { size: 140, col: RED, rot: -0.04 }); stamp('節約！', W / 2, 1180, u, 2.0, { size: 100, col: GREEN, rot: 0 }); },
-  (u) => { title('ワザ②', 290, 110, GOLD); stamp('フィルターを月1〜2回そうじ', W / 2, 430, u, 0.2, { size: 70, col: BROWN, rot: 0 });
-    const d = 1 - prog(u, 1.0, 2.6); filter(W / 2, 830, d, 1.4); brush(lerp(300, 780, (Math.sin(u * 6) + 1) / 2), 760, 0.5); },
-  (u) => { title('これだけで', 290, 96); filter(W / 2, 760, 0, 1.0); stamp('年 約990円', W / 2, 1050, u, 0.4, { size: 140, col: RED, rot: -0.04 }); stamp('おトク！', W / 2, 1190, u, 1.0, { size: 100, col: GREEN, rot: 0 }); },
-  (u) => { title('ワザ③', 290, 110, GOLD); stamp('厚手カーテンを床まで', W / 2, 430, u, 0.2, { size: 80, col: BROWN, rot: 0 }); windowScene(W / 2, 910, easeOut(prog(u, 0.8, 2.0)), u); },
-  (u) => { title('冬に家の熱が逃げるのは', 290, 72); windowScene(W / 2 - 120, 910, 0, u); heatArrows(W / 2 + 110, 910, u); stamp('約6割が窓から', W / 2, 1230, u, 0.6, { size: 100, col: RED, rot: -0.03 }); },
-  (u) => { title('3つ合わせると', 290, 96); coins(W / 2, 1020, 12, u, 0.1);
-    stamp('2,600円以上！', W / 2, 640, u, 0.7, { size: 140, col: RED, rot: -0.04 }); stamp('保存して今夜から！', W / 2, 1200, u, 2.2, { size: 80, col: BROWN, rot: 0 }); },
+  (u) => { title('暖房のこれ知らないと', 290, 84); stamp('10年で約4万円ソン！？', W / 2, 440, u, 0.1, { size: 96, col: RED, rot: -0.03 });
+    aircon(W / 2, 680, 1.1, u); coins(W / 2, 1220, 10, u, 0.8); },
+  (u) => { title('ワザ①', 290, 120, GOLD); stamp('設定温度を1℃下げる', W / 2, 440, u, 0.15, { size: 84, col: BROWN, rot: 0 });
+    remote(W / 2, 860, u < 0.9 ? 21 : 20, 1.25); const k = prog(u, 0.8, 1.0); if (k > 0) text(ctx, '−1℃', 840, 650, { size: 110, color: BLUE, outline: '#fff', ow: 14, rot: 0.1, alpha: k }); },
+  (u) => { title('21℃ → 20℃で', 290, 96); coins(W / 2, 1000, 8, u, 0.3); stamp('年 約1,650円', W / 2, 640, u, 1.2, { size: 140, col: RED, rot: -0.04 }); },
+  (u) => { title('ワザ②', 290, 120, GOLD); stamp('使う時間を1日1時間へらす', W / 2, 440, u, 0.15, { size: 74, col: BROWN, rot: 0 }); clock(W / 2, 860, 280, u); text(ctx, '−1h', 860, 1110, { size: 110, color: BLUE, outline: '#fff', ow: 14, rot: 0.1, alpha: prog(u, 1.0, 1.2) }); },
+  (u) => { title('これで', 290, 96); coins(W / 2, 1000, 7, u, 0.2); stamp('年 約1,260円', W / 2, 640, u, 0.6, { size: 140, col: RED, rot: -0.04 }); },
+  (u) => { title('ワザ③', 290, 120, GOLD); stamp('フィルターを月1〜2回そうじ', W / 2, 440, u, 0.15, { size: 72, col: BROWN, rot: 0 });
+    const d = 1 - prog(u, 0.8, 2.2); filter(W / 2, 840, d, 1.4); brush(lerp(300, 780, (Math.sin(u * 6) + 1) / 2), 770, 0.5); },
+  (u) => { title('これだけで', 290, 96); filter(W / 2, 760, 0, 1.0); stamp('年 約990円', W / 2, 1060, u, 0.4, { size: 140, col: RED, rot: -0.04 }); },
+  (u) => { title('3つ合わせると', 290, 96); coins(W / 2, 1110, 14, u, 0.1);
+    stamp('10年で約3万9千円！', W / 2, 600, u, 0.6, { size: 110, col: RED, rot: -0.04 }); stamp('保存して今夜から！', W / 2, 1210, u, 2.2, { size: 80, col: BROWN, rot: 0 }); },
 ];
 function caption(t) {
   const i = lineAt(t); const L = TL.lines[i]; const c = L.caps.filter(c => t >= c.s - 0.05).at(-1); if (!c || t > L.end + 0.2) return;
