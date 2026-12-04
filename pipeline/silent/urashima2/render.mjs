@@ -5,7 +5,7 @@ const W = 1920, H = 1080, FPS = 30, DUR = 30;
 const cv = createCanvas(W, H), cv2 = createCanvas(W, H);
 const GROUND = 880;
 // ---------- background ----------
-const SKY = { dawn: ['#ffc59a', '#ffe8c4'], day: ['#8fd8f5', '#d8f3ff'], morning: ['#a6e0f7', '#fff3d6'] };
+const SKY = { dawn: ['#ffc59a', '#ffe8c4'], day: ['#a8e6f5', '#bdeef8'], morning: ['#a6e0f7', '#fff3d6'] };
 function bird(x, y, s, t) { const c = G.ctx; c.save(); c.translate(x, y); c.scale(s, s); const w = Math.sin(t * 8) * 0.6;
   E(0, 0, 26, 10, '#e0a77a', { w: 0.9 }); E(24, -6, 10, 9, '#e0a77a', { w: 0.9 }); shape([[32, -6], [44, -3], [32, -1]], '#f0c23a', { w: 0.7 });
   shape([[-6, -4], [-30, -30 - w * 30], [6, -6]], '#d6966a', { w: 0.9 }); shape([[-22, -2], [-42, -8], [-24, 4]], '#d6966a', { w: 0.8 }); c.restore(); }
@@ -20,10 +20,10 @@ function beach(t, o = {}) {
   const c = G.ctx, sk = SKY[o.tod || 'day']; let g = c.createLinearGradient(0, 0, 0, 560); g.addColorStop(0, sk[0]); g.addColorStop(1, sk[1]); c.fillStyle = g; c.fillRect(-400, -400, W + 800, 960);
   if (o.sun) E(o.sun[0], o.sun[1], 70, 70, o.tod === 'dawn' ? '#ffdf7a' : '#fff4a8', { stroke: null });
   for (const [cx, cy, sp, s] of [[260, 130, 8, 1], [1050, 90, 5, 0.8], [1640, 180, 7, 1.1]]) cloud(((cx + t * sp) % (W + 500)) - 200, cy, s);
-  g = c.createLinearGradient(0, 520, 0, 740); g.addColorStop(0, '#2f8fd8'); g.addColorStop(1, '#63c8ea'); c.fillStyle = g; c.fillRect(-400, 520, W + 800, 240);
+  g = c.createLinearGradient(0, 520, 0, 740); g.addColorStop(0, '#5aaee0'); g.addColorStop(1, '#7fcbe8'); c.fillStyle = g; c.fillRect(-400, 520, W + 800, 240);
   L([-400, 522], [W + 400, 522], { w: 0.8, color: '#2a6fb0' });
   for (let r = 0; r < 4; r++) for (let k = 0; k < 10; k++) { const xx = ((k * 250 + r * 125 + t * (18 + r * 9)) % (W + 400)) - 200, yy = 555 + r * 42; arc(xx, yy, 20 + r * 3, 1.1 * Math.PI, 1.9 * Math.PI, { w: 0.8, color: 'rgba(255,255,255,0.85)' }); }
-  c.fillStyle = '#f6dfa6'; c.beginPath(); c.moveTo(-400, H + 400); for (let x = -400; x <= W + 400; x += 40) c.lineTo(x, 745 + Math.sin(x / 95 + t * 1.5) * 10); c.lineTo(W + 400, H + 400); c.closePath(); c.fill();
+  c.fillStyle = '#f1dca8'; c.beginPath(); c.moveTo(-400, H + 400); for (let x = -400; x <= W + 400; x += 40) c.lineTo(x, 745 + Math.sin(x / 95 + t * 1.5) * 10); c.lineTo(W + 400, H + 400); c.closePath(); c.fill();
   c.beginPath(); for (let x = -400; x <= W + 400; x += 40) { const yy = 742 + Math.sin(x / 95 + t * 1.5) * 10; x > -400 ? c.lineTo(x, yy) : c.moveTo(x, yy); } c.lineWidth = 14; c.strokeStyle = 'rgba(255,255,255,0.95)'; c.stroke(); c.lineWidth = 3; c.strokeStyle = '#7bbfd8'; c.stroke();
   for (const [x, y] of [[420, 980], [1400, 1020], [980, 1050], [1760, 930], [160, 900], [700, 820]]) E(x, y, 15, 8, '#e6c78e', { w: 0.6, stroke: '#c9a66a' });
   for (const [x, y, s] of [[90, 960, 1.2], [340, 1040, 1], [1180, 1000, 0.9], [1850, 1030, 1.2], [610, 930, 0.8], [1560, 950, 0.9]]) tuft(x, y, s);
@@ -52,7 +52,7 @@ const SC = [
       person(560, GROUND, 'taro', { basket: 1, face: { mouth: 'flat', look: [1, 0] }, propBack: h => rod(h) }); });
     else if (u < 4.0) { const z = lerp(2.6, 2.9, prog(u, 2.1, 4)); cam(1080, 740, z, () => { beach(t, { sun: [1720, 120] }); turtle(1250, GROUND + 10, { s: 0.9, f: -1, head: 0.75, shake: true, face: { eyes: 'tearful', brows: 'worried', mouth: 'wavy', tears: Math.min(1, (u - 2.1) * 1.5) } });
       const pk = Math.sin(u * 9); L([lerp(900, 960, (pk + 1) / 2), 640], [1170, 760], { w: 1.6, color: '#8a5a3c' }); L([1420, 600 + pk * 20], [1320, 780], { w: 1.6, color: '#8a5a3c' }); }); }
-    else { const pop = prog(u, 4.15, 4.45), z = lerp(2.4, 2.7, easeOut(prog(u, 4.15, 4.6))); cam(600, 640, z, () => { beach(t, { sun: [1720, 120] }); const mad = u > 5.0;
+    else { const pop = prog(u, 4.15, 4.45), z = lerp(2.4, 2.7, easeOut(prog(u, 4.15, 4.6))); cam(600, 545, z * 1.25, () => { beach(t, { sun: [1720, 120] }); const mad = u > 5.0;
       person(560, GROUND, 'taro', { basket: 1, exclaim: u > 4.15 ? pop : 0, face: mad ? { eyes: 'normal', mouth: 'clench', brows: 'determined', look: [1, 0.1] } : { eyes: 'wide', mouth: 'open', brows: 'up', sweat: true, look: [1, 0.2] }, tilt: mad ? 0.05 : -0.05, propBack: h => rod(h) }); });
       speedLines(1 - prog(u, 4.15, 4.8)); }
   }],
