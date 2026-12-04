@@ -1,0 +1,27 @@
+{
+  "style": "storybook illustration, warm painterly digital art, cinematic lighting, rich detail, no text, no letters, no watermark",
+  "scenes": {
+    "flood": "a huge wooden ark floating on a vast stormy ocean under dark dramatic clouds, rays of light breaking through",
+    "title": "an ancient mysterious map of mesopotamia on old parchment with a small wooden ark drawing, candle light, magnifying glass",
+    "world": "an ancient middle eastern city at dusk full of chaos and quarrels, crowds of tiny people, ominous sky",
+    "building": "an old bearded man seen from behind, with his family building an enormous wooden ship on dry land, scaffolding, hills",
+    "animals": "pairs of animals walking up a wooden ramp into a giant ark, elephants, giraffes, lions, birds, gentle light",
+    "rain": "torrential rain pouring on a dark sea, a giant wooden ark alone in the storm, lightning",
+    "ararat": "a large wooden ark resting on a rocky mountain top as flood waters recede, sunrise, misty valleys",
+    "dove": "a white dove carrying a green olive leaf flying toward a wooden ark window, soft morning light",
+    "rainbow": "a bright rainbow over green hills after a flood, a wooden ark on a distant mountain, people seen from behind looking up",
+    "museum": "a victorian scholar in 1870s london examining a cracked clay tablet with cuneiform under a lamp in a museum storeroom",
+    "utnapishtim": "an ancient mesopotamian man in robes listening to a glowing divine whisper through a reed wall at night",
+    "gilgamesh": "ancient clay tablets with cuneiform writing displayed on a stone table, dramatic side light, archaeological artifact",
+    "timeline": "ancient ziggurat of mesopotamia beside the euphrates river, palm trees, golden hour, epic wide view",
+    "worldmap": "an antique world map with glowing blue water spreading across continents, parchment texture, compass rose",
+    "greek": "ancient greek man and woman in a wooden chest-like boat on a flooded sea, mount parnassus in the distance, classical style",
+    "india": "a man in a small boat on a flooded ocean guided by a giant glowing golden fish, indian classical painting style",
+    "ur": "1920s archaeologists excavating a deep pit at an ancient mesopotamian site, visible thick layers of soil and clay, desert",
+    "blacksea": "sea water rushing through a narrow strait into a large lake valley, ancient landscape, dramatic aerial view",
+    "iceage": "end of the ice age, melting glaciers and rising sea flooding a coastal plain where early humans walk away, wide view",
+    "ararat_search": "snow covered mount ararat in turkey with explorers in modern gear climbing, clear blue sky",
+    "summary": "a wooden ark silhouette on calm golden sea at sunset, peaceful, hopeful atmosphere",
+    "next": "the legendary trojan horse, a giant wooden horse in front of ancient city walls at night, torches"
+  }
+}
