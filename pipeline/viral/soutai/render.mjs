@@ -39,18 +39,17 @@ function phone(x, y, s, off, ok) { ctx.save(); ctx.translate(x, y); ctx.scale(s,
   rrect(ctx, 40, 0, 110, 90, 10, '#c3d7f0', { w: 3 }); text(ctx, '家', 95, 48, { size: 40, color: INK, outline: null });
   const px = 95 - off * 230, py = 30 - off * 230; ctx.beginPath(); ctx.arc(px, py - 60, 34, Math.PI, 0); ctx.lineTo(px, py); ctx.closePath(); ctx.fillStyle = ok ? '#2bb673' : RED; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke(); circ(ctx, px, py - 62, 12, '#fff', { stroke: null });
   ctx.restore(); }
+function mountain(x, y) { poly(ctx, [[x - 260, y], [x, y - 380], [x + 260, y]], '#6b8f71', { w: 6 }); poly(ctx, [[x - 70, y - 272], [x, y - 380], [x + 70, y - 272], [x + 30, y - 250], [x, y - 270], [x - 30, y - 250]], '#ffffff', { w: 5 }); }
 const S = [
-  (u, t) => { title('30秒でわかる', 290, 80); stamp('相対性理論って何？', W / 2, 420, u, 0.05, { size: 100, col: GOLD, rot: 0 }); clock(W / 2, 830, 230, 3, t); },
-  (u, t) => { title('時間の進み方は', 300, 84); clock(300, 800, 170, 3, t); clock(780, 800, 170, 0.8, t); stamp('みんな同じじゃない！', W / 2, 1140, u, 1.0, { size: 90, col: MINT, rot: 0 }); },
-  (u, t) => { title('速く動くほど', 300, 92); rocket(lerp(-200, 1250, (u % 1.4) / 1.4), 640, 1.1); clock(300, 900, 130, 0.5, t, { label: 'ロケット' }); clock(780, 900, 130, 3, t, { label: '地上' });
-    stamp('時間がゆっくり', W / 2, 1220, u, 0.8, { size: 100, col: GOLD, rot: 0 }); },
-  (u, t) => { title('重力が弱い空の上では', 300, 84); earth(W / 2, 1320, 230); sat(W / 2 + Math.sin(u) * 220, 470, 0.9); clock(250, 680, 110, 4, t, { label: '空の上' }); clock(830, 680, 110, 3, t, { label: '地上' });
-    stamp('時間が速い', W / 2, 960, u, 1.4, { size: 110, col: MINT, rot: -0.04 }); },
-  (u, t) => { title('GPS衛星の時計は', 300, 88); sat(W / 2, 620, 1.3); stamp('1日 +38μ秒', W / 2, 880, u, 2.5, { size: 120, col: GOLD, rot: 0 });
-    text(ctx, '(100万分の38秒)', W / 2, 1010, { size: 54, color: '#fff', ow: 10, alpha: prog(u, 3.2, 3.5) }); },
-  (u, t) => { title('直さないと…', 300, 92); const k = easeOut(prog(u, 1.0, 3.0)); phone(W / 2, 760, 0.95, k, false);
-    stamp('1日で10kmズレる！', W / 2, 1220, u, 2.6, { size: 96, col: RED, rot: -0.05 }); },
-  (u, t) => { title('相対性理論は', 300, 92); phone(W / 2, 760, 0.95, 0, true); stamp('スマホの中で活躍中！', W / 2, 1220, u, 1.0, { size: 90, col: MINT, rot: 0 }); },
+  (u, t) => { title('スマホの地図が使えるのは', 290, 76); phone(W / 2, 800, 0.8, 0, true); stamp('相対性理論のおかげ！？', W / 2, 1180, u, 1.6, { size: 88, col: GOLD, rot: 0 }); },
+  (u, t) => { title('相対性理論を超かんたんに言うと', 290, 66); clock(300, 760, 170, 4, t); clock(780, 760, 170, 2, t); stamp('場所で時間の進み方がちがう', W / 2, 1100, u, 3.0, { size: 70, col: MINT, rot: 0 }); },
+  (u, t) => { title('高い所ほど', 300, 92); line(ctx, [0, 1260], [W, 1260], { w: 6, color: '#9fb3c8' }); mountain(330, 1260); clock(330, 690, 100, 4, t, { label: '山の上' }); clock(820, 1080, 100, 3, t, { label: '地上' });
+    stamp('時計が少し速い！', W / 2, 450, u, 1.2, { size: 90, col: GOLD, rot: 0 }); },
+  (u, t) => { title('宇宙を飛ぶGPS衛星の時計も', 300, 72); earth(W / 2, 1320, 230); sat(W / 2 + Math.sin(u) * 220, 480, 0.9); clock(250, 700, 110, 5, t, { label: '宇宙' }); clock(830, 700, 110, 3, t, { label: '地上' });
+    stamp('速く進む！', W / 2, 960, u, 2.6, { size: 110, col: MINT, rot: -0.04 }); },
+  (u, t) => { title('スマホの地図は', 300, 92); phone(W / 2, 760, 0.95, 0, true); stamp('毎日ズレを直してる', W / 2, 1220, u, 0.8, { size: 90, col: MINT, rot: 0 }); },
+  (u, t) => { title('もし直さなかったら…', 300, 88); const k = easeOut(prog(u, 0.6, 2.6)); phone(W / 2, 760, 0.95, k, false);
+    stamp('1日で10kmズレる！', W / 2, 1220, u, 1.8, { size: 96, col: RED, rot: -0.05 }); },
   (u, t) => { title('知ってた？', 330, 120, GOLD); clock(W / 2, 760, 190, 3, t); stamp('コメントで教えて！', W / 2, 1150, u, 0.3, { size: 96, col: GOLD, rot: 0 }); },
 ];
 const POP = [];
