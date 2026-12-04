@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><body style="margin:0"><canvas id="c" width="1920" height="1080"></canvas>
+<script src="../../tools/canvas/chars.js"></script>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+x.fillStyle='#bfeaf7';x.fillRect(0,0,1920,1080);x.fillStyle='#9edc78';x.fillRect(0,560,1920,520);
+drawNoah(x,{x:200,y:520,s:1,expr:'normal'});
+drawNoah(x,{x:520,y:520,s:1,expr:'surprised',head:-0.1});
+drawNoah(x,{x:840,y:520,s:1,expr:'happy',head:0.12});
+drawNoah(x,{x:1160,y:520,s:1,expr:'worried',head:-0.3,tool:'hammer',arm:-0.4});
+drawNoah(x,{x:1520,y:520,s:1,expr:'normal',tool:'hammer',arm:0.3});
+drawElephant(x,{x:450,y:1020,s:1,walking:true,phase:0.8});
+drawElephant(x,{x:1050,y:1020,s:1,trunk:1,expr:'happy'});
+drawElephant(x,{x:1600,y:1020,s:0.8,walking:true,phase:2.2});
+</script></body></html>
