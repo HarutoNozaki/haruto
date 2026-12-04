@@ -164,3 +164,4 @@
 - 声: 無料の英語TTSを使う予定（Piper等。導入にはユーザーの許可が必要＝12/4時点で未導入）。導入できるまでは**声なし（大きな英語テロップ＋効果音）**で作る。
 - キャプション: 英語。#shorts と内容のハッシュタグ3〜5個、出典、最後にコメント誘導の質問。日本のチャンネル・お得アカウントの宣伝はしない。
 - 見直し: 2〜4週間後に再生数を比べ、伸びたジャンルを増やす。1本が10万回を超えたら、そのネタで3〜5分の本編を作るか提案する。
+- 英語TTS（12/4 導入・ユーザー許可）: `pip install piper-tts`、声は /home/user/piper/ の **商用OKのみ**: en_US-joe-medium(CC0)・john(public domain)・bryce(public domain)・kristin(public domain)。ryan/lessac/hfc は非商用ライセンスなので使わない。使い方: `echo "text" | python3 -m piper -m /home/user/piper/en_US-joe-medium.onnx -f out.wav`（--length-scale 0.9 で少し速く）。新しいセッションで /home/user/piper が無ければ Hugging Face から再ダウンロード（`https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/<name>/medium/en_US-<name>-medium.onnx` と .onnx.json）。
