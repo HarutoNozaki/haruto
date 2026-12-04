@@ -10,6 +10,10 @@ export const SPEC = {
   vil1: { r: 58, sh: -176, leg: 68, bw: 48, top: '#8a6f9e', hair: 'bald', arm: 84 },
   vil2: { r: 56, sh: -170, leg: 64, bw: 46, top: '#c46b4f', hair: 'bun', arm: 82, robe: '#c46b4f', obi: '#5a3d26' },
   vil3: { r: 46, sh: -112, leg: 42, bw: 34, top: '#4f9aa0', hair: 'bowl', arm: 58 },
+  susa: { r: 64, sh: -194, leg: 74, bw: 52, top: '#b0483a', hair: 'mizura', arm: 94 },
+  ashi: { r: 60, sh: -170, leg: 62, bw: 48, top: '#8a7a5a', hair: 'old', arm: 84, beard: true },
+  tena: { r: 58, sh: -162, leg: 60, bw: 46, top: '#8a7aa0', hair: 'granny', arm: 80, robe: '#8a7aa0', obi: '#5a3d26' },
+  kushi: { r: 58, sh: -176, leg: 68, bw: 44, top: '#f3ead2', hair: 'kushi', arm: 84, robe: '#f3ead2', obi: '#d9443a', sash: '#f08aa8' },
   taro2: { r: 64, sh: -190, leg: 72, bw: 50, top: '#3d5f8f', hair: 'taro', arm: 92 },
 };
 export const POSE = {
@@ -20,6 +24,18 @@ export const POSE = {
   kneel: { legF: [1.1, -1.57], legB: [0.5, -1.57], drop: 46 },
 };
 const HAIR = {
+  mizura: (r, t) => { const c = G.ctx; c.save(); c.beginPath(); c.arc(0, 0, r, 0, TAU); c.clip();
+    shape([[-1.1 * r, 0.3 * r], [-1.1 * r, -1.2 * r], [1.1 * r, -1.2 * r], [1.1 * r, -0.45 * r], [0.75 * r, -0.55 * r], [0.35 * r, -0.62 * r], [0.05 * r, -0.66 * r], [-0.3 * r, -0.5 * r], [-0.55 * r, -0.2 * r], [-0.6 * r, 0.3 * r]], '#1f1a1a', { stroke: null }); c.restore();
+    arc(0, 0, r, Math.PI * 0.6, Math.PI * 1.92, { w: 1.0 }); L([0.05 * r, -0.98 * r], [0.05 * r, -0.66 * r], { w: 0.5, color: '#555' });
+    const lx = -0.78 * r, ly = 0.42 * r; E(lx, ly, 0.2 * r, 0.32 * r, '#1f1a1a', { w: 1 }); E(lx, ly, 0.08 * r, 0.16 * r, '#ffffff', { w: 0.6 }); shape([[lx - 0.2 * r, ly - 0.32 * r], [lx + 0.2 * r, ly - 0.32 * r], [lx + 0.2 * r, ly - 0.24 * r], [lx - 0.2 * r, ly - 0.24 * r]], '#f6c945', { w: 0.6 });
+    if (G.hairpin) { const k = G.hairpin; c.save(); c.translate(-0.35 * r, -0.95 * r); c.rotate(-0.4); c.scale(k, k); shape([[-0.3 * r, 0], [0.3 * r, 0], [0.3 * r, -0.16 * r], [-0.3 * r, -0.16 * r]], '#d9443a', { w: 0.8 }); for (let i = -4; i <= 4; i++) L([i * 0.06 * r, 0], [i * 0.06 * r, 0.14 * r], { w: 0.5, color: '#d9443a' }); E(0, -0.08 * r, 0.06 * r, 0.05 * r, '#f6c945', { stroke: null }); c.restore(); } },
+  granny: (r) => { E(-0.55 * r, -0.92 * r, 0.3 * r, 0.24 * r, '#e8e8e8', { w: 1 }); shape([[-1.02 * r, 0.25 * r], [-1.05 * r, -0.4 * r], [-0.7 * r, -0.95 * r], [0, -1.06 * r], [0.72 * r, -0.9 * r], [1.03 * r, -0.35 * r], [0.6 * r, -0.45 * r], [0.1 * r, -0.52 * r], [-0.4 * r, -0.25 * r], [-0.55 * r, 0.25 * r]], '#e8e8e8', { smooth: true, w: 1 });
+    curve([[0.15 * r, 0.05 * r], [0.25 * r, 0.12 * r]], { w: 0.4 }); curve([[0.7 * r, 0.05 * r], [0.78 * r, 0.12 * r]], { w: 0.4 }); },
+  kushi: (r, t) => { const sw = Math.sin(t * 1.5) * 0.04 * r;
+    shape([[-0.3 * r, -1.0 * r], [-1.05 * r, -0.55 * r], [-1.12 * r, 0.3 * r], [-1.0 * r + sw, 1.3 * r], [-0.62 * r + sw, 1.35 * r], [-0.62 * r, 0.5 * r], [-0.5 * r, -0.1 * r]], '#1f1a22', { smooth: true, w: 1 });
+    shape([[-1.02 * r, 0.2 * r], [-1.05 * r, -0.45 * r], [-0.7 * r, -0.95 * r], [0, -1.08 * r], [0.72 * r, -0.92 * r], [1.03 * r, -0.4 * r], [1.0 * r, 0.3 * r], [0.88 * r, 0.3 * r], [0.82 * r, -0.32 * r], [0.45 * r, -0.44 * r], [0.05 * r, -0.42 * r], [-0.3 * r, -0.22 * r], [-0.45 * r, 0.25 * r]], '#1f1a22', { smooth: true, w: 1 });
+    for (let k = 0; k < 5; k++) { const a = k * TAU / 5; E(-0.55 * r + Math.cos(a) * 0.1 * r, -0.78 * r + Math.sin(a) * 0.1 * r, 0.09 * r, 0.09 * r, '#e2483d', { w: 0.5 }); } E(-0.55 * r, -0.78 * r, 0.06 * r, 0.06 * r, '#f6c945', { stroke: null });
+    shape([[-0.85 * r, 0.75 * r], [-0.6 * r, 0.75 * r], [-0.6 * r, 0.86 * r], [-0.85 * r, 0.86 * r]], '#d9443a', { w: 0.5 }); },
   hime: (r, t) => { const c = G.ctx; const sw = Math.sin(t * 1.5) * 0.05 * r;
     shape([[-0.2 * r, -1.0 * r], [-1.05 * r, -0.55 * r], [-1.15 * r, 0.4 * r], [-1.1 * r + sw, 1.55 * r], [-0.55 * r + sw, 1.6 * r], [-0.6 * r, 0.6 * r], [-0.5 * r, -0.1 * r]], '#1f1a22', { smooth: true, w: 1 });
     shape([[-1.02 * r, 0.2 * r], [-1.05 * r, -0.45 * r], [-0.7 * r, -0.95 * r], [0, -1.08 * r], [0.72 * r, -0.92 * r], [1.03 * r, -0.4 * r], [1.0 * r, 0.35 * r], [0.88 * r, 0.35 * r], [0.8 * r, -0.3 * r], [0.45 * r, -0.42 * r], [0.05 * r, -0.4 * r], [-0.3 * r, -0.2 * r], [-0.45 * r, 0.25 * r]], '#1f1a22', { smooth: true, w: 1 });
