@@ -2,3 +2,5 @@ youtube/output/*/work/
 youtube/output/*/build.log
 youtube/output/*/video.mp4
 youtube/output/*/*.mp4
+youtube/output/*/anim/
+youtube/output/*/sfx/
