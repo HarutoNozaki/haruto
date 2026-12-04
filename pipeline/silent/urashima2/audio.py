@@ -1,8 +1,15 @@
 # 効果音・BGM（プログラム合成）＋反応の声 → audio/mix_raw.wav
 import json, wave, numpy as np
-SR = 48000; D = 30.0; N = int(D * SR); rng = np.random.default_rng(3)
+TM = json.load(open('audio/timing.json')); OS = [0, 4, 8.5, 14.5, 21, 25.5]
+def rm(t0):
+    i = max(k for k in range(6) if t0 >= OS[k] - 1e-6); u = t0 - OS[i]; m = TM['MODE'][i]
+    u = u * TM['ND'][i] / TM['OLD'][i] if m == 'stretch' else u + (TM['ND'][i] - TM['OLD'][i]) if m == 'delay' else u
+    return TM['ST'][i] + u
+NARR = json.load(open('audio/narr.json')); NW = [(TM['ST'][n['scene']] + n['off'], TM['ST'][n['scene']] + n['off'] + n['dur']) for n in NARR]
+SR = 48000; D = TM['ST'][-1]; N = int(D * SR); rng = np.random.default_rng(3)
 sfx = np.zeros(N); bgm = np.zeros(N); vox = np.zeros(N); t = np.arange(N) / SR
-def add(buf, t0, x, g=1.0):
+def add(buf, t0, x, g=1.0, raw=False):
+    if not raw: t0 = rm(t0)
     i = int(t0 * SR); n = min(len(x), N - i)
     if n > 0: buf[i:i + n] += g * x[:n]
 def env(n, a=0.005, r=0.1):
@@ -59,6 +66,7 @@ def koto(f, d=1.5, a=0.2):
 D4 = 293.66; st = lambda n: D4 * 2 ** (n / 12)
 YO = [0, 2, 5, 7, 9, 12, 14, 17, 19]; IN = [0, 1, 5, 7, 8, 12, 13, 17, 19]
 def part(t0, t1, scale, bpm, mel, low, vol=1.0, oct=2):
+    t0, t1 = rm(t0), rm(min(t1, 29.999)) if t1 < 30 else D
     x = np.zeros(int((t1 - t0 + 3) * SR)); beat = 60 / bpm; k = 0; tt = 0
     while tt < t1 - t0:
         n = mel[k % len(mel)]
@@ -66,7 +74,7 @@ def part(t0, t1, scale, bpm, mel, low, vol=1.0, oct=2):
         if k % 4 == 0: y = koto(st(scale[low[(k // 4) % len(low)]]) / 2, 2.0, 0.24); i = int(tt * SR); x[i:i + len(y)] += y[:len(x) - i]
         tt += beat; k += 1
     e = np.ones(len(x)); fi = int(0.4 * SR); end = int((t1 - t0) * SR); e[:fi] = np.linspace(0, 1, fi); e[end:] = 0; e[end - fi:end] *= np.linspace(1, 0, fi)
-    add(bgm, t0, x * e * vol)
+    add(bgm, t0, x * e * vol, raw=True)
 part(0.0, 12.6, YO, 100, [4, 3, 2, None, 3, 4, 5, None, 6, 5, 4, None, 3, 2, 0, None], [0, 3, 0, 2])
 part(12.6, 16.3, IN, 132, [1, 0, 1, 0, 3, 2, 1, 0], [0, 1], 0.9, 1)
 part(16.3, 25.6, YO, 112, [4, 5, 6, 5, 4, None, 7, 6, 5, 4, 3, None, 4, 5, 3, None], [0, 2, 3, 0])
@@ -77,8 +85,13 @@ def readwav(p):
     w = wave.open(p); sr = w.getframerate(); a = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768
     if w.getnchannels() == 2: a = a[::2]
     return np.interp(np.arange(int(len(a) * SR / sr)) * sr / SR, np.arange(len(a)), a)
-for v in json.load(open('audio/voices.json')): add(vox, v['t'], readwav(v['f']), v['vol'])
-mix = sfx * 0.75 + bgm * 0.5 + vox * 1.1
+for v in json.load(open('audio/voices.json')):
+    nt = rm(v['t']); under = any(a - 0.1 <= nt <= b for a, b in NW); add(vox, nt, readwav(v['f']), v['vol'] * (0.45 if under else 1.0), raw=True)
+nar = np.zeros(N); duck = np.ones(N)
+for n, (a, b) in zip(NARR, NW):
+    add(nar, a, readwav(n['f']), 1.0, raw=True); i0, i1 = int(a * SR), min(N, int(b * SR)); duck[i0:i1] = 0.45
+duck = np.convolve(duck, np.ones(int(0.3 * SR)) / int(0.3 * SR), 'same')
+mix = sfx * 0.7 * (0.5 + 0.5 * duck) + bgm * 0.5 * duck + vox * 1.0 + nar * 1.25
 fo = int(0.5 * SR); mix[-fo:] *= np.linspace(1, 0, fo)
 mix /= max(1e-6, np.abs(mix).max()) / 0.9
 o = wave.open('audio/mix_raw.wav', 'wb'); o.setnchannels(1); o.setsampwidth(2); o.setframerate(SR); o.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes()); o.close(); print('ok')

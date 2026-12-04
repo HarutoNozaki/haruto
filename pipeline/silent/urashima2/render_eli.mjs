@@ -2,8 +2,9 @@
 import fs from 'node:fs';
 import { createCanvas, text, G, INK, TAU, clamp, lerp, prog, ease, easeOut, easeBack, shape, E, L, curve, arc, tube, sparkle, puff, exclaim, fish } from './toon.mjs';
 import { person, turtle, POSE } from './eli.mjs';
+import { beach as beach2 } from './bg.mjs';
 G.clean = true;
-const W = 1920, H = 1080, FPS = 30, DUR = 30;
+const W = 1920, H = 1080, FPS = 30;
 const cv = createCanvas(W, H), cv2 = createCanvas(W, H);
 const GROUND = 880;
 // ---------- background ----------
@@ -18,7 +19,7 @@ function hut(x, y) { shape([[x - 120, y], [x + 120, y], [x + 115, y - 135], [x -
   shape([[x - 32, y], [x + 32, y], [x + 32, y - 95], [x - 32, y - 95]], '#6b4a2e', { w: 1 }); shape([[x - 175, y - 120], [x, y - 270], [x + 175, y - 120]], '#e0be72', { w: 1 });
   for (let k = -4; k <= 4; k++) L([x + k * 36, y - 128], [x + k * 17, y - 230], { w: 0.6, color: '#b89448' }); }
 function tuft(x, y, s = 1) { for (const a of [-0.5, -0.15, 0.2, 0.5]) curve([[x, y], [x + Math.sin(a) * 14 * s, y - 14 * s], [x + Math.sin(a) * 24 * s, y - 26 * s]], { w: 0.8, color: '#5c9a46' }); }
-function beach(t, o = {}) {
+function beach(t, o = {}) { return beach2(t, o);
   const c = G.ctx, sk = SKY[o.tod || 'day']; let g = c.createLinearGradient(0, 0, 0, 560); g.addColorStop(0, sk[0]); g.addColorStop(1, sk[1]); c.fillStyle = g; c.fillRect(-400, -400, W + 800, 960);
   if (o.sun) E(o.sun[0], o.sun[1], 70, 70, o.tod === 'dawn' ? '#ffdf7a' : '#fff4a8', { stroke: null });
   for (const [cx, cy, sp, s] of [[260, 130, 8, 1], [1050, 90, 5, 0.8], [1640, 180, 7, 1.1]]) cloud(((cx + t * sp) % (W + 500)) - 200, cy, s);
@@ -103,13 +104,23 @@ const SC = [
     const e = prog(u, 4.0, 4.5); if (e > 0) { G.ctx.fillStyle = `rgba(0,0,0,${e})`; G.ctx.fillRect(0, 0, W, H); }
   }],
 ];
-const ST = []; { let s = 0; for (const [d] of SC) { ST.push(s); s += d; } ST.push(s); }
+const NARR = JSON.parse(fs.readFileSync(new URL('./audio/narr.json', import.meta.url)));
+const OLD = SC.map(s => s[0]), MODE = ['stretch', 'hold', 'delay', 'hold', 'hold', 'delay'], EXTRA = [0, 0, 2.0, 0, 0, 0];
+const ND = OLD.map((d, i) => Math.max(d + EXTRA[i], ...NARR.filter(n => n.scene === i).map(n => n.off + n.dur + 0.5)));
+const ST = []; { let s = 0; for (const d of ND) { ST.push(s); s += d; } ST.push(s); }
+const mapU = (i, u) => MODE[i] === 'stretch' ? u * OLD[i] / ND[i] : MODE[i] === 'delay' ? Math.max(0, u - (ND[i] - OLD[i])) : u;
+fs.writeFileSync(new URL('./audio/timing.json', import.meta.url), JSON.stringify({ OLD, ND, MODE, ST }));
 const X = 0.4;
-function draw(i, u, t, canvas) { G.ctx = canvas.getContext('2d'); G.t = t; G.ctx.save(); SC[i][1](u, t); G.ctx.restore(); }
+function draw(i, u, t, canvas) { G.ctx = canvas.getContext('2d'); G.t = t; G.ctx.save(); SC[i][1](mapU(i, u), t); G.ctx.restore(); }
+function caption(t) { const n = NARR.find(n => { const s = ST[n.scene] + n.off; return t >= s - 0.05 && t <= s + n.dur + 0.25; }); if (!n) return; const c = cv.getContext('2d');
+  let s = n.text, rows = [s]; if (s.length > 22) { const m = s.length / 2; const cand = [...s].map((ch, k) => '、。…'.includes(ch) && k > 3 && k < s.length - 3 ? k + 1 : -1).filter(k => k > 0); const k = cand.length ? cand.reduce((a, b) => Math.abs(b - m) < Math.abs(a - m) ? b : a) : Math.ceil(m); rows = [s.slice(0, k), s.slice(k)]; }
+  rows.forEach((r, k) => text(c, r, W / 2, H - 70 - (rows.length - 1 - k) * 68, { size: 54, color: '#ffffff', outline: '#2a2220', ow: 10 })); }
 function frame(t) { let i = 0; while (i + 1 < SC.length && t >= ST[i + 1]) i++;
   draw(i, t - ST[i], t, cv); const c = cv.getContext('2d');
   { const d = Math.abs(t - ST[5]); if (d < 0.35) { c.fillStyle = `rgba(0,0,0,${1 - d / 0.35})`; c.fillRect(0, 0, W, H); } }
+  caption(t);
   if (t < 0.4) { c.fillStyle = `rgba(0,0,0,${1 - t / 0.4})`; c.fillRect(0, 0, W, H); } }
 const a = process.argv;
 if (a[2] === 'still') for (const s of a.slice(3)) { frame(+s); fs.writeFileSync(new URL(`./out/e-${s}.png`, import.meta.url), cv.toBuffer('image/png')); }
-else if (a[2] === 'frames') { for (let k = 0; k < Math.round(DUR * FPS); k++) { frame(k / FPS); const b = Buffer.from(cv.data()); let off = 0; while (off < b.length) { try { off += fs.writeSync(1, b, off, b.length - off); } catch (e) { if (e.code !== 'EAGAIN') throw e; } } } }
+else if (a[2] === 'dur') console.log(ST.at(-1));
+else if (a[2] === 'frames') { for (let k = 0; k < Math.round(ST.at(-1) * FPS); k++) { frame(k / FPS); const b = Buffer.from(cv.data()); let off = 0; while (off < b.length) { try { off += fs.writeSync(1, b, off, b.length - off); } catch (e) { if (e.code !== 'EAGAIN') throw e; } } } }
