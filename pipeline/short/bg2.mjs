@@ -1,17 +1,33 @@
-// Short background with title kept out of the YouTube Shorts UI (top ~300px, bottom ~620px).
+// ショートの背景（12/5 v3）: 上=チャンネル名＋その話のタイトル（3本とも同じ）、中=本編（横を切らない 1020x505, y=VY）、
+// 下=このショートのひとこと（sub）＋「毎日10時・16時更新」。Shorts UI（上~250px・下~600px・右のボタン）をよけて大事な文字を置く。
+// usage: node bg2.mjs out.png t1 t2 badge theme [sub] [sched] [name]
 import fs from 'node:fs';
-import * as L from '../episodes/kyuryo/lib2.mjs';
+import { createCanvas, GlobalFonts } from '@napi-rs/canvas';
 import * as FX from './flashy.mjs';
-const { createCanvas, INK, rrect, text } = L;
-const [out, t1, t2, badge = 'もしも', theme = 'moshimo'] = process.argv.slice(2);
-const TH = { moshimo: ['#ffe36b', '#ffd23a', '#e0493b'], nazo: ['#2c2350', '#3a2f66', '#c9392f'] }[theme];
-const c = createCanvas(1080, 1920), ctx = c.getContext('2d');
-ctx.fillStyle = TH[0]; ctx.fillRect(0, 0, 1080, 1920); ctx.fillStyle = TH[1];
-for (let i = 0; i < 28; i += 2) { const a = i / 28 * 6.283, b = (i + 1) / 28 * 6.283; ctx.beginPath(); ctx.moveTo(540, 800); ctx.lineTo(540 + Math.cos(a) * 3000, 800 + Math.sin(a) * 3000); ctx.lineTo(540 + Math.cos(b) * 3000, 800 + Math.sin(b) * 3000); ctx.fill(); }
-const fit = (s, max) => Math.min(max, Math.floor(1000 / (s.length * 1.02)));
-const big = (s, y, size, col) => { ctx.save(); ctx.translate(540, y); ctx.rotate(-0.02); ctx.font = `700 ${size}px ZenMaru`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
-  ctx.lineWidth = size * 0.3; ctx.strokeStyle = INK; ctx.strokeText(s, 0, 0); ctx.lineWidth = size * 0.14; ctx.strokeStyle = '#fff'; ctx.strokeText(s, 0, 0); ctx.fillStyle = col; ctx.fillText(s, 0, 0); ctx.restore(); };
-ctx.save(); ctx.translate(540, 335); ctx.rotate(-0.04); const bw = 60 + badge.length * 56; rrect(ctx, -bw / 2, -40, bw, 80, 20, TH[2], { w: 7 }); text(ctx, badge, 0, 3, { size: 54, color: '#fff', outline: null }); ctx.restore();
-FX.big(ctx, t1, 540, 435, FX.fit(ctx, t1, 104, 1010, 'Mincho'), FX.WHITE, { rot: -0.03 }); FX.big(ctx, t2, 540, 555, FX.fit(ctx, t2, 104, 1010, 'Dela'), FX.GOLD, { rot: -0.03 });
-rrect(ctx, 24, 624, 1032, 590, 18, INK, { stroke: null });
+GlobalFonts.registerFromPath(new URL('../fonts/ZenMaruGothic-Bold.ttf', import.meta.url).pathname, 'ZenMaru');
+const [out, t1, t2, badge = 'なぞ', theme = 'nazo', sub = '', sched = '毎日10時・16時に新作！', name = '伝説・昔話のなぞ'] = process.argv.slice(2);
+export const VY = 640;
+const W = 1080, H = 1920, c = createCanvas(W, H), ctx = c.getContext('2d');
+const BG = { nazo: ['#4a1a78', '#12052e'], moshimo: ['#ff8a1e', '#8a1c00'] }[theme] || ['#4a1a78', '#12052e'];
+const g = ctx.createRadialGradient(W / 2, 900, 80, W / 2, 900, 1400); g.addColorStop(0, BG[0]); g.addColorStop(1, BG[1]); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+FX.speedLines(ctx, W / 2, 890, W, H, { n: 100, col: 'rgba(255,255,255,0.13)', r0: 0.45 });
+// 上: チャンネル名の帯
+ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(0, 150, W, 92);
+ctx.font = '50px ZenMaru'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#ffe680'; ctx.fillText(`― ${name} ―`, W / 2, 198);
+// タイトル（その話で統一）
+ctx.save(); ctx.translate(140, 300); ctx.rotate(-0.08); ctx.font = '44px Dela'; const bw = ctx.measureText(badge).width + 50; ctx.fillStyle = '#000'; ctx.fillRect(-bw / 2 + 6, -34, bw, 72); ctx.fillStyle = '#e0001b'; ctx.fillRect(-bw / 2, -40, bw, 72); ctx.fillStyle = '#fff'; ctx.fillText(badge, 0, -2); ctx.restore();
+FX.big(ctx, t1, W / 2, 375, FX.fit(ctx, t1, 120, 900, 'Mincho'), FX.WHITE, { rot: -0.025 });
+FX.big(ctx, t2, W / 2, 530, FX.fit(ctx, t2, 150, 1000, 'Dela'), FX.GOLD, { rot: -0.025 });
+// 本編の枠（白フチ）
+ctx.fillStyle = '#000'; ctx.fillRect(22, VY - 8 + 10, 1046, 525); ctx.fillStyle = '#fff'; ctx.fillRect(18, VY - 12, 1044, 529);
+ctx.fillStyle = '#111'; ctx.fillRect(30, VY, 1020, 504);
+// 字幕の下地
+ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(0, 1185, W, 190);
+// 下: このショートのひとこと
+if (sub) FX.tag(ctx, sub, W / 2, 1460, FX.fit(ctx, sub, 64, 860, 'Dela'), { rot: -0.03 });
+// 毎日更新
+ctx.save(); ctx.translate(W / 2, 1600); ctx.rotate(-0.02);
+const rw = 900; ctx.fillStyle = '#000'; ctx.fillRect(-rw / 2 + 8, -52, rw, 104); const rg = ctx.createLinearGradient(0, -48, 0, 48); rg.addColorStop(0, '#ffe680'); rg.addColorStop(1, '#ffb300'); ctx.fillStyle = rg; ctx.fillRect(-rw / 2, -60, rw, 104);
+ctx.font = `${FX.fit(ctx, sched, 60, 840, 'Dela')}px Dela`; ctx.fillStyle = '#3a1000'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(sched, 0, -6); ctx.restore();
+ctx.font = '44px ZenMaru'; ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.fillText('▶ 続きは本編で｜チャンネル登録してね', W / 2, 1720);
 fs.writeFileSync(out, c.toBuffer('image/png'));
