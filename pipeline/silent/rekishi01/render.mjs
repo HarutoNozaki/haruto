@@ -75,11 +75,10 @@ const SC = [
       if (k < 1) return; if (sp) person(x, 760, sp, { s: 0.95, seed: i, lean: sp === 'enjin' ? 0.2 : 0, face: { eyes: 'happy', mouth: 'smile' } }); else { handAxe(x, 560, 0.9, 0.3); text(c, '（日本）', x, 720, { size: 46, color: '#2a2220', ow: 0 }); }
       text(c, l, x, 380, { size: l.length > 3 ? 50 : 64, color: '#2a2220', ow: 0 }); if (i < 3) text(c, '▶', x + 225, 580, { size: 50, color: '#f6d24a', ow: 0 }); }); }],
   [(u, t) => { // 2 約700万年前 アフリカ
-    const L1 = off(2, 1); const z = lerp(1.0, 1.8, ease(prog(u, 0.5, 2.5))); cam(lerp(960, 1000, ease(prog(u, 0.5, 2.5))), lerp(540, 630, ease(prog(u, 0.5, 2.5))), z, () => { worldMap(t, { hiAfrica: true });
+    const z = lerp(1.0, 1.8, ease(prog(u, 0.5, 2.5))); cam(lerp(960, 1000, ease(prog(u, 0.5, 2.5))), lerp(540, 630, ease(prog(u, 0.5, 2.5))), z, () => { worldMap(t, { hiAfrica: true });
       const k = prog(u, 2.6, 3.0); if (k > 0) person(1000, 720, 'enjin', { s: 0.55 * easeBack(k), lean: 0.25, pose: POSE.walk(u * 4, 0.5), face: { eyes: 'normal', mouth: 'smile' } }); });
     pop('約700万年前', 480, 220, u, 1.6, 99, { size: 90, color: '#ffffff', ow: 0, box: '#b8322c' }); term(G.ctx, '猿人', 'えんじん', 1450, 300, prog(u, 4.2, 4.6));
-    term(G.ctx, 'アウストラロピテクス', '代表的な猿人', 1350, 820, prog(u, L1 + 0.5, L1 + 0.9), 64, '#b8322c');
-    const L2 = off(2, 2); if (u > L2) pop('想像もつかない！', 480, 800, u, L2 + 0.2, 99, { size: 64, color: '#3f9a3a', ow: 12, outline: '#ffffff' }); }],
+    const L2 = off(2, 1); if (u > L2) pop('想像もつかない！', 480, 800, u, L2 + 0.2, 99, { size: 64, color: '#3f9a3a', ow: 12, outline: '#ffffff' }); }],
   [(u, t) => { // 3 2本足で立つ→手が自由
     const L1 = off(3, 1), L2 = off(3, 2); cam(960, 540, 1.0, () => { savanna(t); const up = ease(prog(u, 1.0, 3.0)), x = lerp(500, 900, prog(u, 3, 12));
       person(x, 960, 'enjin', { s: 1.9, f: 1, lean: lerp(0.9, 0.18, up), pose: up < 1 ? { armF: [0.4, 0.2], armB: [-0.3, -0.1] } : (u > L1 + 2 ? { ...POSE.walk(u * 3, 0.5), armF: [1.4, 1.9] } : POSE.walk(u * 3, 0.5)), face: { eyes: up >= 1 ? 'happy' : 'normal', mouth: 'smile' },
@@ -111,11 +110,10 @@ const SC = [
     pop('約20万年前', 400, 200, u, 0.8, 99, { size: 80, color: '#ffffff', ow: 0, box: '#b8322c' }); term(G.ctx, '新人', 'しんじん（ホモ・サピエンス）', 1350, 200, prog(u, 3.6, 4.0), 84);
     if (u > L1) pop('世界じゅうへ！', 760, 900, u, L1 + 1.0, 99, { size: 80, color: '#ffd23f', ow: 16, outline: '#2a1a10' }); if (u > L2) pop('みんなのご先祖さま', 1400, 900, u, L2 + 0.4, 99, { size: 60, color: '#3f9a3a', ow: 12, outline: '#ffffff' }); }],
   [(u, t) => { // 8 洞くつの壁画
-    const c = G.ctx; const L1 = off(8, 1); cam(960, 540, 1.0, () => { cave(t, prog(u, L1, L1 + 4.5)); person(1560, 1000, 'shinjin', { s: 1.3, f: -1, pose: { armF: [2.4, 2.7 + Math.sin(u * 6) * 0.2] }, face: { eyes: 'happy', mouth: 'smile', look: [1, -1] },
+    const c = G.ctx; const L1 = off(8, 1); cam(960, 540, 1.0, () => { cave(t, prog(u, 1.0, 5.0)); person(1560, 1000, 'shinjin', { s: 1.3, f: -1, pose: { armF: [2.4, 2.7 + Math.sin(u * 6) * 0.2] }, face: { eyes: 'happy', mouth: 'smile', look: [1, -1] },
       propFront: h => { const [x, y] = h.front; L([x, y], [x + 20, y - 60], { w: 1.2, color: '#5a3a1e' }); E(x + 22, y - 66, 10, 10, '#b0401c', { w: 0.6 }); } }); });
     pop('洞くつの壁画', 960, 140, u, 0.6, 99, { size: 86, color: '#ffffff', ow: 0, box: '#5a3820' });
-    term(c, 'クロマニョン人', 'ヨーロッパの新人', 760, 560, prog(u, 1.4, 1.8) * (1 - prog(u, L1, L1 + 0.3)), 80);
-    pop('ラスコー（フランス）', 560, 860, u, L1 + 4.2, 99, { size: 50, color: '#ffffff', ow: 0, box: '#3d5f8f' }); pop('アルタミラ（スペイン）', 1120, 860, u, L1 + 5.4, 99, { size: 50, color: '#ffffff', ow: 0, box: '#b8322c' }); }],
+    pop('ラスコー（フランス）', 760, 860, u, L1 + 0.2, 99, { size: 60, color: '#ffffff', ow: 0, box: '#3d5f8f' }); }],
   [(u, t) => { // 9 氷河時代 海面が低い→陸つづき
     const L1 = off(9, 1), L2 = off(9, 2); const c = G.ctx;
     if (u < L1 - 0.2) { cam(960, 540, 1.0, () => { worldMap(t); E(1630, 380, 70, 90, null, { w: 1.4, color: '#e2483d' }); }); pop('日本に人が来たのは？', 960, 160, u, 0.4, 99, { size: 90, color: '#ffffff', ow: 0, box: '#2f5a46' }); return; }
@@ -126,7 +124,7 @@ const SC = [
     const L1 = off(10, 1); const c = G.ctx;
     if (u < L1) { cam(960, 540, 1.0, () => { iceLand(t); const x = lerp(-300, 900, prog(u, 0, L1));
       naumann(x + 500, 960, 1.0, t); deer(x + 120, 960, 0.9, t + 1); if (u > 4.5) naumann(x + 1050, 960, 0.85, t + 2, 1, '#6a4a2e'); [0, 1].forEach(i => person(x - 300 - i * 200, 980, 'shinjin' + (i ? '2' : ''), { s: 1.0, f: 1, seed: i, pose: POSE.run(u * 10 + i), face: { eyes: 'mean', brows: 'determined', mouth: 'open' }, propFront: h => spear(h) })); });
-      pop('ナウマンゾウ', 1400, 300, u, 1.2, 99, { size: 64, color: '#ffffff', ow: 0, box: '#5a5a6a' }); pop('オオツノジカ', 900, 420, u, 2.4, 99, { size: 56, color: '#ffffff', ow: 0, box: '#8a5a32' }); pop('マンモス', 1750, 420, u, 4.8, 99, { size: 56, color: '#ffffff', ow: 0, box: '#6a4a2e' }); return; }
+      pop('ナウマンゾウ', 1400, 300, u, 1.2, 99, { size: 64, color: '#ffffff', ow: 0, box: '#5a5a6a' }); pop('マンモス', 1750, 420, u, 4.8, 99, { size: 56, color: '#ffffff', ow: 0, box: '#6a4a2e' }); return; }
     board(t, '長野県・野尻湖'); const k = prog(u, L1 + 0.4, L1 + 1.0); card(700, 600, 640, 520, k, '#fffaf0'); if (k >= 1) { curve([[480, 700], [620, 560], [820, 500], [920, 520]], { w: 7, color: INK }); curve([[480, 700], [620, 560], [820, 500], [920, 520]], { w: 5.6, color: '#f4efe2' }); text(c, 'ゾウのきばの化石', 700, 790, { size: 44, color: '#2a2220', ow: 0 }); }
     const k2 = prog(u, L1 + 2.0, L1 + 2.6); card(1300, 600, 420, 520, k2, '#fffaf0'); if (k2 >= 1) { handAxe(1300, 560, 1.2, 0.3); text(c, '石器・骨の道具', 1300, 790, { size: 50, color: '#2a2220', ow: 0 }); }
     if (u > L1 + 3.2) pop('いっしょに見つかった！', 960, 900, u, L1 + 3.2, 99, { size: 64, color: '#f6d24a', ow: 0 }); }],
@@ -139,7 +137,7 @@ const SC = [
     term(c, '旧石器時代', 'きゅうせっきじだい', 960, 160, prog(u, 4.8, 5.2), 96); }],
   [(u, t) => { // 12 なぞ：日本に旧石器時代はなかった？
     const L1 = off(12, 1); board(t); const c = G.ctx; const q = easeBack(prog(u, 0.3, 0.8)); c.save(); c.translate(960, 480); c.scale(q, q); text(c, '？', 0, 0, { size: 420, color: '#f6d24a', ow: 0 }); c.restore();
-    pop('赤土ができたころ、日本に人はいなかった', 960, 760, u, 1.4, 99, { size: 64, color: '#ffffff', ow: 0 }); pop('…と考えられていた', 960, 860, u, 3.2, 99, { size: 56, color: '#dfe8e0', ow: 0 });
+    pop('日本に旧石器時代の人はいなかった', 960, 760, u, 1.4, 99, { size: 64, color: '#ffffff', ow: 0 }); pop('…と考えられていた', 960, 860, u, 3.2, 99, { size: 56, color: '#dfe8e0', ow: 0 });
     if (u > L1) pop('えっ！？', 1500, 300, u, L1 + 0.1, 99, { size: 110, color: '#3f9a3a', ow: 14, outline: '#ffffff' }); }],
   [(u, t) => { // 13 岩宿遺跡
     const L1 = off(13, 1), L2 = off(13, 2); const c = G.ctx;
@@ -147,7 +145,7 @@ const SC = [
       soil(-100, 420, 2200, 700, u > 2.2 && u < L1 ? prog(u, 2.2, 2.8) : 0, t); for (let k = 0; k < 20; k++) shape([[k * 110 - 40, 424], [k * 110 - 10, 380 - (k % 3) * 14], [k * 110 + 20, 424]], '#4f8a5e', { w: 0.6 });
       if (u < L1) person(lerp(300, 1050, ease(prog(u, 0, 2.2))), 400, 'aizawa', { s: 1.0, f: 1, pose: u < 2.2 ? POSE.walk(u * 5, 0.6) : { armF: [2.0, 2.2] }, face: u > 2.4 ? { eyes: 'wide', mouth: 'o', brows: 'up' } : { eyes: 'normal', mouth: 'smile' }, exclaim: prog(u, 2.4, 2.7) });
       else { person(500, 400, 'sci', { s: 0.95, f: 1, face: { eyes: 'happy', mouth: 'smile', glasses: true }, pose: { armF: [2.2, 2.6] } }); person(760, 400, 'aizawa', { s: 0.95, f: 1, seed: 1, face: { eyes: 'happy', mouth: 'smile' } }); person(1450, 400, 'man', { s: 0.95, f: -1, seed: 2, face: { eyes: 'happy', mouth: 'smile' }, pose: { armF: [1.6, 1.4] } }); handAxe(1100, 620, 0.9, 0.3, 0.5 + 0.5 * Math.sin(t * 5)); } });
-    if (u < L1) { pop('戦後まもなく 群馬県・岩宿', 960, 120, u, 0.6, 99, { size: 72, color: '#ffffff', ow: 0, box: '#b8322c' }); pop('相沢忠洋', 1400, 260, u, 3.6, 99, { size: 64, color: '#ffffff', ow: 0, box: '#5a6a4a' }); term(c, '関東ローム層', 'かんとうロームそう（赤土）', 560, 880, prog(u, 6.0, 6.4), 70); }
+    if (u < L1) { pop('戦後まもなく 群馬県・岩宿', 960, 120, u, 0.6, 99, { size: 72, color: '#ffffff', ow: 0, box: '#b8322c' }); pop('相沢忠洋', 1400, 260, u, 3.6, 99, { size: 64, color: '#ffffff', ow: 0, box: '#5a6a4a' }); pop('石器を発見！', 560, 880, u, 6.0, 99, { size: 70, color: '#ffffff', ow: 0, box: '#b8322c' }); }
     else { pop('1949年 発掘調査', 960, 120, u, L1 + 0.3, 99, { size: 72, color: '#ffffff', ow: 0, box: '#3d5f8f' }); term(c, '岩宿遺跡', 'いわじゅくいせき（群馬県）', 1400, 860, prog(u, L1 + 6.0, L1 + 6.4), 90);
       if (u > L2) pop('教科書が変わった！', 700, 860, u, L2 + 0.4, 99, { size: 64, color: '#ffd23f', ow: 14, outline: '#2a1a10' }); } }],
   [(u, t) => { // 14 約1万年前 日本列島ができる
