@@ -21,6 +21,7 @@
    - type short, privacy public, category EDUCATION, madeForKids false, isAiGeneratedContent false
 
 ## B. 明日の本編（2話: 10:00・16:00）を作る
+- **12/6 ユーザーOK: BGM音量はナレーションの約15%（しゃべっている間、RMSで -16dB前後）、声が止まったところは25〜30%に。** ピラミッド回は約1%（-40dB）でほぼ聞こえなかった。audio.py の `bgm * 0.3 * duck`・`duck[...] = 0.25` を調整し、ミックス後に bgm/nar の RMS 比を測って確認してから書き出す。
 **ヤマタノオロチは 12/5 10:00 に公開（pipeline/silent/orochi）。毎晩2話（翌日10:00・16:00、型を変える）。12/5夜から。**
 ※12/5〜 昔話・伝説「なぞ」チャンネル（12/5 ユーザー決定「もしもをやめてこっちに変更」）
 ### B1. テーマとタイトル
