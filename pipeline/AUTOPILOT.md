@@ -234,3 +234,11 @@
 - キャプション: 英語。#shorts と内容のハッシュタグ3〜5個、出典、最後にコメント誘導の質問。日本のチャンネル・お得アカウントの宣伝はしない。
 - 見直し: 2〜4週間後に再生数を比べ、伸びたジャンルを増やす。1本が10万回を超えたら、そのネタで3〜5分の本編を作るか提案する。
 - 英語TTS（12/4 導入・ユーザー許可。**メインはJoe（男性）、ジャンル③スケール比較などで変化をつけたい日はKristin（女性）**。ユーザー「一番人気が出そうなのでいい」）: `pip install piper-tts`、声は /home/user/piper/ の **商用OKのみ**: en_US-joe-medium(CC0)・john(public domain)・bryce(public domain)・kristin(public domain)。ryan/lessac/hfc は非商用ライセンスなので使わない。使い方: `echo "text" | python3 -m piper -m /home/user/piper/en_US-joe-medium.onnx -f out.wav`（--length-scale 0.9 で少し速く）。新しいセッションで /home/user/piper が無ければ Hugging Face から再ダウンロード（`https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/<name>/medium/en_US-<name>-medium.onnx` と .onnx.json）。
+
+
+## E. 歴史チャンネル「アニメでわかる歴史の教科書」（12/6〜 毎晩、B のあとに）
+1. CLAUDE.md の歴史チャンネルのルールと投稿ログを読む。翌日の中学 第N話（12:00）と高校 第N話（17:00）を1本ずつ作る。
+2. 前の話のフォルダ（中学 `pipeline/silent/rekishiNN/`・高校 `pipeline/silent/rekishi_kNN/`）をコピーし、narr.py（台本）・render.mjs（シーン）・voices.py・audio.py（効果音・BGM）・thumb.mjs・description.txt を書き換える。冒頭（黒板チョーク）とさいご（チャンネル紹介・12時/17時・次回予告）の形は毎回同じ。
+3. 作る前に教科書の太字用語リストを作り、全部出たか確認。中学版は中学の教科書の用語だけ。年代・人名は公的資料で確認し、説明欄の▼参考に書く。重要な年号は語呂合わせ。
+4. 静止画でレイアウト確認（文字の重なり・字幕との重なり）→ 書き出し → `compress_main.sh` → Drive「YouTube投稿」へ本編・サムネ → anyoneWithLink → brand 8611011 に YouTube video で予約（目次・まとめノート・登録リンク・固定コメント）。
+5. CLAUDE.md の歴史チャンネル投稿ログに追記し、夜の表に2行足す。
