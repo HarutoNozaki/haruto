@@ -72,7 +72,7 @@ add(sfx, S[8] + off(8, 1) + 0.6, pon(700)); add(sfx, S[8] + off(8, 1) + 4.0, pon
 sfx += fire(D) * 0.2 * gate(S[9], S[9] + off(9, 2))
 add(sfx, S[9] + 0.8, pon(700)); add(sfx, S[9] + 2.0, pon(800)); add(sfx, S[9] + off(9, 1) + 1.2, pon(600)); add(sfx, S[9] + off(9, 2) + 0.4, sparkle(1.0, 1400))
 for k in range(5): add(sfx, S[10] + 0.3 + k * 0.5, pon(700 + k * 80))
-add(sfx, S[11] + 0.3, pon(880)); add(sfx, S[11] + 1.2, pon(1000)); add(sfx, S[11] + 2.6, pon(1100)); add(sfx, S[11] + 3.4, sparkle(0.8, 1600)); add(sfx, S[11] + off(11, 1) + 0.2, sparkle(1.0, 1500))
+add(sfx, S[11] + 0.3, pon(880)); add(sfx, S[11] + 1.2, pon(1000)); add(sfx, S[11] + 2.6, pon(1100)); add(sfx, S[11] + 3.4, sparkle(0.8, 1600)); add(sfx, S[11] + off(11, 1) + 1.4, sparkle(1.0, 1500)); add(sfx, S[11] + off(11, 1) + 4.4, pon(700)); add(sfx, S[11] + off(11, 1) + 5.3, pon(800)); add(sfx, S[11] + off(11, 1) + 6.2, pon(900)); add(sfx, S[11] + off(11, 2) + 0.2, sparkle(1.0, 1500))
 # ---------- BGM ----------
 def koto(f, d=1.5, a=0.2):
     n = int(d * SR); p = max(2, int(SR / f)); buf = rng.uniform(-1, 1, p); out = np.zeros(n)

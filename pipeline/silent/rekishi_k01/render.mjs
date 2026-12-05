@@ -158,7 +158,10 @@ const SC = [
   [(u, t) => { // 10 まとめ
     board(t, 'まとめ'); const c = G.ctx; timeline(u - 0.3, [[0.06, '更新世', '氷河時代', '#6aa0d8'], [0.29, '大陸から', '大型動物と人', '#f0b85a'], [0.52, '化石人骨', '浜北人・港川人', '#f08a5a'], [0.75, '打製石器', 'ナイフ形石器など', '#8ad06a'], [0.96, '岩宿遺跡', '1949年', '#c08af0']], Math.min(4, Math.floor(prog(u, 0.6, 14.0) * 5))); }],
   [(u, t) => { // 11 登録・いいね＋更新時間＋次回
-    const L1 = off(11, 1); board(t); const c = G.ctx;
+    const L0 = off(11, 1), L1 = off(11, 2); board(t); const c = G.ctx;
+    if (u > L0 && u < L1) { const k = prog(u, L0, L0 + 0.3) * (1 - prog(u, L1 - 0.3, L1)); c.save(); c.globalAlpha = k; c.fillStyle = 'rgba(20,40,30,0.92)'; c.fillRect(160, 560, W - 320, 400); c.restore();
+      pop('中学・高校の歴史の教科書にそって', 960, 630, u, L0 + 0.2, L1, { size: 62, color: '#ffffff', ow: 0 }); pop('毎日アニメで解説中！', 960, 730, u, L0 + 1.4, L1, { size: 72, color: '#ffe14d', ow: 0 });
+      [['歴史が好きな人に', 520, '#2f8a4a'], ['学び直しに', 960, '#1f3a8a'], ['テスト勉強にも！', 1400, '#c2185b']].forEach(([s, x, col], i) => pop(s, x, 870, u, L0 + 4.4 + i * 0.9, L1, { size: 50, color: '#ffffff', ow: 0, box: col })); }
     pop('見てくれてありがとう！', 960, 200, u, 0.2, 99, { size: 90, color: '#f6d24a', ow: 0 });
     { const k = prog(u, 1.2, 1.6); if (k > 0) { c.save(); c.translate(700, 420); c.scale(easeBack(k), easeBack(k)); shape([[-230, -70], [230, -70], [230, 70], [-230, 70]], '#e2302a', { w: 1.2 }); text(c, 'チャンネル登録', 0, 0, { size: 58, color: '#ffffff', ow: 0 }); c.restore(); } }
     { const k = prog(u, 2.6, 3.0); if (k > 0) { c.save(); c.translate(1260, 420); c.scale(easeBack(k), easeBack(k)); shape([[-170, -70], [170, -70], [170, 70], [-170, 70]], '#ffffff', { w: 1.2 }); text(c, 'いいね！', 0, 0, { size: 58, color: '#2a2220', ow: 0 }); c.restore(); }
