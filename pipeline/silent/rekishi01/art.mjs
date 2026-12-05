@@ -83,10 +83,10 @@ export function seaSection(t, level, o = {}) { const c = G.ctx; c.fillStyle = '#
   shape(land, null, { w: 1.2, smooth: true });
   text(c, '大陸', 260, 300, { size: 64, color: '#2a2220', ow: 0 }); text(c, '日本', 1600, 330, { size: 64, color: '#2a2220', ow: 0 }); }
 // ナウマンゾウ
-export function naumann(x, y, s, t, f = 1) { const c = G.ctx; c.save(); c.translate(x, y); c.scale(s * f, s); const st = Math.sin(t * 6) * 10, FUR = '#8a7a6a';
+export function naumann(x, y, s, t, f = 1, FUR = '#8a7a6a') { const c = G.ctx; c.save(); c.translate(x, y); c.scale(s * f, s); const st = Math.sin(t * 6) * 10;
   for (const [lx, ph] of [[-120, 1], [-70, -1], [60, -1], [110, 1]]) shape([[lx - 26, -110], [lx + 26, -110], [lx + 24 + st * ph * 0.4, 0], [lx - 24 + st * ph * 0.4, 0]], FUR, { w: 1 });
   shape([[-190, -110], [-200, -220], [-120, -300], [40, -320], [160, -280], [200, -190], [180, -100], [-180, -90]], FUR, { w: 1.2, smooth: true });
-  E(210, -260, 90, 85, FUR, { w: 1.2 }); E(160, -250, 50, 70, '#7a6a5a', { w: 0.9 }); curve([[290, -250], [320, -160], [300, -60], [330, -30]], { w: 6, color: INK }); curve([[290, -250], [320, -160], [300, -60], [330, -30]], { w: 4.6, color: FUR });
+  E(210, -260, 90, 85, FUR, { w: 1.2 }); E(160, -250, 50, 70, 'rgba(0,0,0,0.12)', { w: 0.9 }); curve([[290, -250], [320, -160], [300, -60], [330, -30]], { w: 6, color: INK }); curve([[290, -250], [320, -160], [300, -60], [330, -30]], { w: 4.6, color: FUR });
   curve([[260, -190], [340, -170], [380, -230]], { w: 3.2, color: INK }); curve([[260, -190], [340, -170], [380, -230]], { w: 2.2, color: '#f4efe2' }); E(240, -285, 7, 9, INK, { stroke: null });
   c.save(); c.globalAlpha = 0.35; for (let k = 0; k < 14; k++) curve([[-160 + k * 24, -270 + (k % 3) * 20], [-150 + k * 24, -230 + (k % 3) * 20]], { w: 0.5 }); c.restore(); c.restore(); }
 // オオツノジカ
@@ -108,3 +108,20 @@ export function timeline(u, items, act = -1) { const c = G.ctx; const x0 = 200, 
     text(c, top, x, y - 90, { size: 48, color: i === act ? '#f6d24a' : '#ffffff', ow: 0 }); text(c, bot, x, y + 90, { size: 40, color: '#dfe8e0', ow: 0 }); c.restore(); }); }
 export function stamp2(c, s, x, y, k, col = '#e2483d', size = 70) { if (k <= 0) return; c.save(); c.translate(x, y); c.rotate(-0.15); const sc = lerp(2.0, 1, Math.min(1, k)); c.scale(sc, sc); c.globalAlpha = Math.min(1, k * 1.5);
   const w = size * [...s].length + 60; c.lineWidth = 9; c.strokeStyle = col; c.strokeRect(-w / 2, -size * 0.75, w, size * 1.5); text(c, s, 0, 0, { size, color: col, ow: 0 }); c.restore(); }
+// 磨製石器（みがいた石斧）
+export function polishedAxe(x, y, s, rot = 0, glint = 0) { const c = G.ctx; c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s);
+  shape([[-40, -120], [40, -120], [55, 60], [0, 110], [-55, 60]], '#6a8a7a', { w: 1.2, smooth: true }); c.save(); c.globalAlpha = 0.35; E(-15, -30, 14, 70, '#ffffff', { stroke: null }); c.restore();
+  if (glint > 0) { c.save(); c.globalAlpha = glint; sparkle(-20, -60, 30, '#ffffff'); c.restore(); } c.restore(); }
+// 土器
+export function pot(x, y, s) { const c = G.ctx; c.save(); c.translate(x, y); c.scale(s, s); shape([[-90, -200], [90, -200], [70, -120], [80, -40], [50, 0], [-50, 0], [-80, -40], [-70, -120]], '#b8743a', { w: 1.2, smooth: true });
+  c.save(); c.globalAlpha = 0.5; for (let k = 0; k < 5; k++) curve([[-75, -170 + k * 30], [0, -160 + k * 30], [75, -170 + k * 30]], { w: 0.6, color: '#6a3a1a' }); c.restore(); c.restore(); }
+// 麦と羊
+export function wheat(x, y, s, t) { const c = G.ctx; const sw = Math.sin(t * 2 + x) * 4; L([x, y], [x + sw, y - 120 * s], { w: 0.8, color: '#a07a2a' }); for (let k = 0; k < 5; k++) for (const sd of [-1, 1]) E(x + sw + sd * 9 * s, y - (70 + k * 12) * s, 6 * s, 10 * s, '#e0b84a', { w: 0.5, rot: sd * 0.4 }); }
+export function sheep(x, y, s, t) { const c = G.ctx; c.save(); c.translate(x, y); c.scale(s, s); for (const lx of [-40, -15, 25, 45]) L([lx, -40], [lx, 0], { w: 2.2 });
+  for (let k = 0; k < 7; k++) E(-50 + k * 17, -70 + Math.sin(k) * 10, 30, 28, '#f8f6ee', { w: 0.8 }); E(70, -80, 26, 22, '#3a3a3a', { w: 0.8 }); E(78, -84, 3, 4, '#fff', { stroke: null }); c.restore(); }
+// 年代バッジ（画面左上）
+export function eraBadge(c, s) { if (!s) return; const w = s.length * 44 + 56; c.save(); c.globalAlpha = 0.92; shape([[24, 24], [24 + w, 24], [24 + w, 96], [24, 96]], '#1f3a2e', { w: 0.8 }); c.restore(); text(c, s, 24 + w / 2, 60, { size: 44, color: '#f6d24a', ow: 0 }); }
+// 用語（漢字＋読み）
+export function term(c, kanji, yomi, x, y, k, size = 92, col = '#e2483d') { if (k <= 0) return; c.save(); c.translate(x, y); const sc = 0.6 + 0.4 * Math.min(1, k * 1.4); c.scale(sc, sc); c.globalAlpha = Math.min(1, k * 2);
+  const w = Math.max(kanji.length * size, yomi.length * size * 0.38) + 70; shape([[-w / 2, -size * 1.15], [w / 2, -size * 1.15], [w / 2, size * 0.75], [-w / 2, size * 0.75]], '#fffaf0', { w: 1.2 });
+  text(c, yomi, 0, -size * 0.74, { size: Math.max(26, size * 0.4), color: '#5a5a5a', ow: 0 }); text(c, kanji, 0, size * 0.05, { size, color: col, ow: 0 }); c.restore(); }
