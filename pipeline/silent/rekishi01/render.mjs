@@ -29,10 +29,10 @@ const SC = [
     if (u < 2.7) { // A: タイトル
       const sh = (u > 0.45 && u < 0.75) || (u > 0.15 && u < 0.3) ? 14 : 0; c.save(); c.translate(Math.sin(u * 90) * sh, Math.cos(u * 77) * sh);
       board(t); c.save(); c.translate(W / 2, H / 2); c.rotate(u * 0.25); c.translate(-W / 2, -H / 2); FX.speedLines(c, W / 2, H / 2 - 60, W, H, { n: 70, col: 'rgba(255,255,255,0.13)', r0: 0.3 }); c.restore();
-      const k2 = slam(0.45); if (k2 > 0) { c.save(); c.globalAlpha = 0.9; FX.burst(c, W / 2, 470, lerp(200, 520, easeOut(k2)), '#f6d24a', '#fff3a0', { n: 18, rot: u * 0.6 }); c.restore(); }
-      const k1 = slam(0.15); if (k1 > 0) { c.save(); c.translate(W / 2, 300); const s = lerp(3, 1, easeOut(k1)); c.scale(s, s); c.globalAlpha = Math.min(1, k1 * 2); FX.big(c, 'アニメでわかる', 0, 0, 120, FX.WHITE, { rot: -0.02 }); c.restore(); }
-      if (k2 > 0) { c.save(); c.translate(W / 2, 480); const s = lerp(3.2, 1, easeOut(k2)) * (1 + 0.03 * Math.sin(u * 8)); c.scale(s, s); c.globalAlpha = Math.min(1, k2 * 2); FX.big(c, '歴史の教科書', 0, 0, 250, FX.GOLD, { rot: -0.02 }); c.restore(); }
-      band('中学歴史', 640, 760, '#2f8a4a', 1.1, -600, 70); band('旧石器時代 Part1', 1240, 760, '#d4001c', 1.35, W + 700, 70);
+      const k2 = slam(0.45); if (k2 > 0) { c.save(); c.globalAlpha = 0.9; FX.burst(c, W / 2, 470, lerp(200, 520, easeOut(k2)), '#e2302a', '#ff6a3a', { n: 18, rot: u * 0.6 }); c.restore(); }
+      const k1 = slam(0.15); if (k1 > 0) { c.save(); c.translate(W / 2, 300); const s = lerp(3, 1, easeOut(k1)); c.scale(s, s); c.globalAlpha = Math.min(1, k1 * 2); FX.big(c, 'アニメでわかる', 0, 0, 120, '#ffe14d', { rot: -0.02, font: 'Dela' }); c.restore(); }
+      if (k2 > 0) { c.save(); c.translate(W / 2, 480); const s = lerp(3.2, 1, easeOut(k2)) * (1 + 0.03 * Math.sin(u * 8)); c.scale(s, s); c.globalAlpha = Math.min(1, k2 * 2); FX.big(c, '歴史の教科書', 0, 0, 250, FX.WHITE, { rot: -0.02, font: 'Dela' }); c.restore(); }
+      band('中学教科書版！', 600, 770, '#2f8a4a', 1.1, -700, 70); band('旧石器時代 Part1', 1290, 770, '#1f3a8a', 1.35, W + 700, 70);
       c.restore(); const fl = prog(u, 2.45, 2.7); if (fl > 0) { c.fillStyle = `rgba(255,255,255,${fl})`; c.fillRect(0, 0, W, H); } return; }
     // B: 進化の行進 → 問い
     const v = u - 2.7, z = lerp(1.25, 1.0, easeOut(prog(v, 0, 1.2))); const sh = v > 1.2 && v < 1.5 ? 12 : 0;
@@ -42,8 +42,8 @@ const SC = [
         if (i < 4 && k >= 1) { const ax = x + 170; shape([[ax - 30, 700], [ax + 10, 700], [ax + 10, 684], [ax + 34, 710], [ax + 10, 736], [ax + 10, 720], [ax - 30, 720]], '#ffffff', { w: 0.8 }); } }); }, sh);
     if (v < 0.4) { c.save(); c.fillStyle = `rgba(255,255,255,${1 - v / 0.4})`; c.fillRect(0, 0, W, H); c.restore(); }
     const kq = prog(v, 1.2, 1.42); if (kq > 0) { c.save(); c.globalAlpha = 0.85; FX.speedLines(c, W / 2, 330, W, H, { n: 80, col: 'rgba(255,255,255,0.35)', r0: 0.32 }); c.restore();
-      c.save(); c.translate(W / 2, 330); const s = lerp(2.6, 1, easeOut(kq)) * (1 + 0.025 * Math.sin(u * 7)); c.scale(s, s); c.globalAlpha = Math.min(1, kq * 2); FX.big(c, '人類はどこから来た？', 0, 0, 150, FX.GOLD, { rot: -0.03 }); c.restore(); }
-    band('中学歴史', 260, 90, '#2f8a4a', 0.3, -400, 44); band('旧石器時代 Part1', 660, 90, '#d4001c', 0.45, -600, 44);
+      c.save(); c.translate(W / 2, 330); const s = lerp(2.6, 1, easeOut(kq)) * (1 + 0.025 * Math.sin(u * 7)); c.scale(s, s); c.globalAlpha = Math.min(1, kq * 2); FX.big(c, '人類はどこから来た？', 0, 0, 150, FX.WHITE, { rot: -0.03, font: 'Dela' }); c.restore(); }
+    band('中学教科書版！', 290, 90, '#2f8a4a', 0.3, -400, 44); band('旧石器時代 Part1', 740, 90, '#1f3a8a', 0.45, -600, 44);
     if (u > L1) stamp('アフリカ！', 1500, 620, u, L1 + 4.2, { size: 90 }); }],
   [(u, t) => { // 1 今回の流れ
     board(t, '第1話の流れ'); const c = G.ctx;
