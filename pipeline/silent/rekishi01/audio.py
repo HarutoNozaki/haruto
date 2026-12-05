@@ -46,10 +46,15 @@ for n in NARR: NOFF.setdefault(n['scene'], []).append(n['off'])
 off = lambda sc, k: NOFF[sc][k] if k < len(NOFF[sc]) else 0
 wind = lambda d: lp(noise(d), 0.02) * 3
 sfx += wind(D) * 0.15 * (gate(S[9], S[12]))
-add(sfx, S[0] + 0.1, whoosh(0.3), 1.6); add(sfx, S[0] + 0.15, thud(), 1.0); add(sfx, S[0] + 0.4, whoosh(0.3), 1.6); add(sfx, S[0] + 0.45, thud(), 1.4); add(sfx, S[0] + 0.45, clang(), 0.4); add(sfx, S[0] + 0.5, sparkle(1.0, 1500))
-add(sfx, S[0] + 1.1, whoosh(0.3), 1.2); add(sfx, S[0] + 1.35, whoosh(0.3), 1.2); add(sfx, S[0] + 2.45, whoosh(0.3), 1.4)
-for k in range(5): add(sfx, S[0] + 2.75 + k * 0.14, pon(600 + k * 120))
-add(sfx, S[0] + 3.9, thud(), 1.2); add(sfx, S[0] + 3.9, sting(440, 1.0)); add(sfx, S[0] + off(0, 1) + 4.2, thud(), 0.8)
+def chalk(d):  # チョークのカリカリ
+    n = int(d * SR); x = noise(d); x = x - lp(x, 0.3); tt = np.arange(n) / SR
+    return 0.5 * x * (0.35 + 0.65 * (np.sin(2 * np.pi * 9 * tt) > 0.2)) * env(n, 0.01, 0.03)
+for k in range(7): add(sfx, S[0] + 0.2 + k * 0.107, chalk(0.09), 0.9)
+for k in range(6): add(sfx, S[0] + 1.0 + k * 0.2, chalk(0.18), 1.0)
+add(sfx, S[0] + 2.2, chalk(0.25), 1.0); add(sfx, S[0] + 2.32, chalk(0.13), 0.8)
+add(sfx, S[0] + 2.5, knock(), 1.6); add(sfx, S[0] + 2.75, knock(), 1.6); add(sfx, S[0] + 2.8, sparkle(0.6, 1500, 5)); add(sfx, S[0] + 3.15, whoosh(0.3), 1.4)
+for k in range(5): add(sfx, S[0] + 3.45 + k * 0.14, pon(600 + k * 120))
+add(sfx, S[0] + 4.6, thud(), 1.2); add(sfx, S[0] + 4.6, sting(440, 1.0)); add(sfx, S[0] + off(0, 1) + 4.2, thud(), 0.8)
 for k in range(4): add(sfx, S[1] + 0.3 + k * 0.9, pon(700 + k * 100))
 add(sfx, S[2] + 0.5, whoosh(1.2), 1.2); add(sfx, S[2] + 1.6, pon(600)); add(sfx, S[2] + 2.6, sparkle(1.0, 1400)); add(sfx, S[2] + 4.2, pon(800))
 add(sfx, S[3] + 1.0, whoosh(1.6), 1.0); add(sfx, S[3] + 2.6, sting(523)); add(sfx, S[3] + off(3, 1) + 1.4, pon(900)); add(sfx, S[3] + off(3, 2) + 0.4, thud(), 0.7)

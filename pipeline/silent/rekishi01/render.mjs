@@ -21,21 +21,43 @@ const card = (x, y, w, h, k, col = '#fffaf0') => { const c = G.ctx; c.save(); c.
 // ---------- scenes ----------
 const spear = (h, len = 200) => { const [x, y] = h.front; L([x - 20, y + 60], [x + 20, y - len], { w: 1.2, color: '#6b4424' }); shape([[x + 20, y - len], [x + 34, y - len - 50], [x + 8, y - len - 46]], '#9a958a', { w: 0.8 }); };
 const MARCH = [['monkey'], ['enjin', 0.28], ['genjin', 0.12], ['shinjin', 0.03], ['man', 0]];
+
+// ---------- チョーク ----------
+const CHALK = new Map();
+function chalkImg(s, size, col) { const key = s + size + col; if (CHALK.has(key)) return CHALK.get(key);
+  const pad = size * 0.3, cv2 = createCanvas(1, 1); let x = cv2.getContext('2d'); x.font = `${size}px Dela`; const ws = [...s].map(ch => x.measureText(ch).width), tw = ws.reduce((a, b) => a + b, 0);
+  const oc = createCanvas(Math.ceil(tw + pad * 2), Math.ceil(size * 1.6)); x = oc.getContext('2d'); x.font = `${size}px Dela`; x.textBaseline = 'middle'; x.fillStyle = col;
+  let cx = pad; for (let k = 0; k < 3; k++) { x.globalAlpha = k ? 0.35 : 1; x.fillText(s, pad + (k ? (k - 1.5) * 2 : 0), oc.height / 2 + (k ? (1.5 - k) * 2 : 0)); }
+  x.globalAlpha = 1; x.globalCompositeOperation = 'destination-out'; let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  for (let k = 0; k < oc.width * oc.height / 55; k++) { x.globalAlpha = 0.3 + rnd() * 0.7; x.fillRect(rnd() * oc.width, rnd() * oc.height, 1 + rnd() * 2.5, 1 + rnd() * 1.5); }
+  for (let k = 0; k < oc.height / 5; k++) { x.globalAlpha = 0.25; const yy = rnd() * oc.height; x.fillRect(0, yy, oc.width, 1); }
+  const v = { oc, ws, pad, tw }; CHALK.set(key, v); return v; }
+function chalkWrite(c, s, cx, cy, size, col, k) { if (k <= 0) return null; const { oc, ws, pad, tw } = chalkImg(s, size, col), n = ws.length, x0 = cx - tw / 2 - pad, y0 = cy - oc.height / 2;
+  const f = k * n, ci = Math.min(n - 1, Math.floor(f)), pk = k >= 1 ? 1 : f - ci; let xl = pad; for (let q = 0; q < ci; q++) xl += ws[q]; const xr = xl + ws[ci] * pk;
+  c.save(); c.translate(0, 0); c.rotate(-0.015); c.beginPath(); c.rect(x0, y0, xl, oc.height); c.rect(x0 + xl, y0, xr - xl, oc.height); c.clip(); c.globalAlpha = 0.96; c.drawImage(oc, x0, y0); c.restore();
+  return k >= 1 ? null : [x0 + xr, cy - size * 0.35 + size * 0.7 * (0.5 + 0.5 * Math.sin(pk * Math.PI * 4))]; }
+function chalkHand(c, x, y, u) { c.save(); c.translate(x, y); c.rotate(-0.5 + Math.sin(u * 30) * 0.04);
+  shape([[30, 60], [110, 60], [190, 700], [80, 700]], '#2f4a7a', { w: 1.2 }); E(60, 70, 62, 52, '#f2c9a0', { w: 1.1 });
+  shape([[-8, -6], [8, -6], [22, 40], [6, 44]], '#ffffff', { w: 0.8 }); E(28, 48, 30, 18, '#f2c9a0', { w: 0.9 }); c.restore(); }
+function chalkDust(c, u, a, b, tip) { if (u < a) return; c.save(); for (let k = 0; k < 40; k++) { const t0 = a + (k / 40) * (b - a); if (u < t0) break; const age = u - t0; if (age > 0.9) continue;
+  const n = ((k * 9301 + 49297) % 233280) / 233280, x = 420 + n * 1080 + Math.sin(k) * 30 * age, y = 330 + (k % 3) * 120 + age * 220; c.globalAlpha = (1 - age / 0.9) * 0.6; c.fillStyle = '#ffffff'; c.fillRect(x, y, 4, 4); } c.restore(); }
 const SC = [
-  [(u, t) => { // 0 つかみ：タイトル叩きつけ → 進化の行進 → 問い
-    const c = G.ctx, L1 = off(0, 1);
-    const slam = (a, d = 0.22) => { const k = prog(u, a, a + d); return k <= 0 ? 0 : k; };
+  [(u, t) => { // 0 つかみ：黒板にチョークで書いていく → 進化の行進 → 問い
+    const c = G.ctx, L1 = off(0, 1), TA = 3.4;
     const band = (s, x, y, col, a, from, size = 58) => { const k = easeOut(prog(u, a, a + 0.3)); if (k <= 0) return; const w = size * [...s].length + 80, xx = lerp(from, x, k); c.save(); c.translate(xx, y); c.rotate(-0.03); shape([[-w / 2 - 20, -size * 0.85], [w / 2, -size * 0.85], [w / 2 + 20, size * 0.85], [-w / 2, size * 0.85]], col, { w: 1.2 }); text(c, s, 0, 0, { size, color: '#ffffff', ow: 0 }); c.restore(); };
-    if (u < 2.7) { // A: タイトル
-      const sh = (u > 0.45 && u < 0.75) || (u > 0.15 && u < 0.3) ? 14 : 0; c.save(); c.translate(Math.sin(u * 90) * sh, Math.cos(u * 77) * sh);
-      board(t); c.save(); c.translate(W / 2, H / 2); c.rotate(u * 0.25); c.translate(-W / 2, -H / 2); FX.speedLines(c, W / 2, H / 2 - 60, W, H, { n: 70, col: 'rgba(255,255,255,0.13)', r0: 0.3 }); c.restore();
-      const k2 = slam(0.45); if (k2 > 0) { c.save(); c.globalAlpha = 0.9; FX.burst(c, W / 2, 470, lerp(200, 520, easeOut(k2)), '#e2302a', '#ff6a3a', { n: 18, rot: u * 0.6 }); c.restore(); }
-      const k1 = slam(0.15); if (k1 > 0) { c.save(); c.translate(W / 2, 300); const s = lerp(3, 1, easeOut(k1)); c.scale(s, s); c.globalAlpha = Math.min(1, k1 * 2); FX.big(c, 'アニメでわかる', 0, 0, 120, '#ffe14d', { rot: -0.02, font: 'Dela' }); c.restore(); }
-      if (k2 > 0) { c.save(); c.translate(W / 2, 480); const s = lerp(3.2, 1, easeOut(k2)) * (1 + 0.03 * Math.sin(u * 8)); c.scale(s, s); c.globalAlpha = Math.min(1, k2 * 2); FX.big(c, '歴史の教科書', 0, 0, 250, FX.WHITE, { rot: -0.02, font: 'Dela' }); c.restore(); }
-      band('中学教科書版！', 600, 770, '#2f8a4a', 1.1, -700, 70); band('旧石器時代 Part1', 1290, 770, '#1f3a8a', 1.35, W + 700, 70);
-      c.restore(); const fl = prog(u, 2.45, 2.7); if (fl > 0) { c.fillStyle = `rgba(255,255,255,${fl})`; c.fillRect(0, 0, W, H); } return; }
+    const card = (s, x, y, col, a, size = 66) => { const k = prog(u, a, a + 0.18); if (k <= 0) return; const w = size * [...s].length * 0.98 + 90, sc = lerp(1.5, 1, easeOut(k)); c.save(); c.translate(x, y); c.rotate(-0.025); c.scale(sc, sc); c.globalAlpha = Math.min(1, k * 3);
+      c.fillStyle = 'rgba(0,0,0,0.3)'; c.fillRect(-w / 2 + 10, -size * 0.85 + 12, w, size * 1.7); shape([[-w / 2, -size * 0.85], [w / 2, -size * 0.85], [w / 2, size * 0.85], [-w / 2, size * 0.85]], col, { w: 1.2 });
+      E(-w / 2 + 34, -size * 0.85 + 4, 16, 16, '#e2302a', { w: 0.8 }); E(w / 2 - 34, -size * 0.85 + 4, 16, 16, '#e2302a', { w: 0.8 }); text(c, s, 0, 0, { size, color: '#ffffff', ow: 0 }); c.restore(); };
+    if (u < TA) { // A: 黒板にチョークで書く
+      board(t); let tip = null;
+      const r1 = chalkWrite(c, 'アニメでわかる', W / 2, 300, 112, '#ffe14d', prog(u, 0.2, 0.95)); if (r1) tip = r1;
+      const r2 = chalkWrite(c, '歴史の教科書', W / 2, 500, 236, '#ffffff', prog(u, 1.0, 2.2)); if (r2) tip = r2;
+      const ku = prog(u, 2.2, 2.45); if (ku > 0) { c.save(); c.globalAlpha = 0.85; c.lineCap = 'round'; c.strokeStyle = '#ffe14d'; c.lineWidth = 12; for (const [dy, dx] of [[0, 0], [26, 40]]) { c.beginPath(); c.moveTo(W / 2 - 720 + dx, 650 + dy); c.lineTo(lerp(W / 2 - 720 + dx, W / 2 + 720 - dx, ku), 650 + dy - 8 * ku); c.stroke(); } c.restore(); if (ku < 1) tip = [lerp(W / 2 - 720, W / 2 + 720, ku), 650]; }
+      card('中学教科書版！', 610, 840, '#2f8a4a', 2.5); card('旧石器時代 Part1', 1300, 840, '#1f3a8a', 2.75);
+      chalkDust(c, u, 0.2, 2.45, tip); if (tip) chalkHand(c, tip[0], tip[1], u);
+      const fl = prog(u, TA - 0.25, TA); if (fl > 0) { c.fillStyle = `rgba(255,255,255,${fl})`; c.fillRect(0, 0, W, H); } return; }
     // B: 進化の行進 → 問い
-    const v = u - 2.7, z = lerp(1.25, 1.0, easeOut(prog(v, 0, 1.2))); const sh = v > 1.2 && v < 1.5 ? 12 : 0;
+    const v = u - TA, z = lerp(1.25, 1.0, easeOut(prog(v, 0, 1.2))); const sh = v > 1.2 && v < 1.5 ? 12 : 0;
     cam(960, 560, z, () => { savanna(t);
       MARCH.forEach(([sp, lean], i) => { const x = 260 + i * 340 + Math.sin(u * 0.5) * 10, k = prog(v, 0.05 + i * 0.14, 0.25 + i * 0.14); if (k <= 0) return; const s = easeBack(k);
         if (sp === 'monkey') monkey(x, 960, 0.9 * s, t); else person(x, 960, sp, { s: 1.15 * s, f: 1, seed: i, lean, pose: POSE.walk(u * 4 + i, 0.6), face: { eyes: i === 4 && v > 1.3 ? 'wide' : 'normal', mouth: i === 4 && v > 1.3 ? 'o' : 'smile', brows: i < 3 ? 'determined' : undefined } });
