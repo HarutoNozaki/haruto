@@ -1,1 +1,12 @@
 /*.mp4
+# 生成物（動画・音声・中間ファイル）はコミットしない
+pipeline/silent/pyramid/out/
+pipeline/silent/pyramid/audio/
+pipeline/silent/ninja/out/
+pipeline/silent/ninja/audio/
+pipeline/affiliate/reel_osoji/audio/
+pipeline/affiliate/reel_osoji/out/
+pipeline/affiliate/reel_kairo/audio/
+pipeline/affiliate/reel_kairo/out/
+!pipeline/affiliate/reel_osoji/audio/lines.txt
+!pipeline/affiliate/reel_kairo/audio/lines.txt
