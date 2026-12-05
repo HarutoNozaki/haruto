@@ -11,3 +11,5 @@ pipeline/affiliate/reel_kairo/out/
 !pipeline/affiliate/reel_osoji/audio/lines.txt
 !pipeline/affiliate/reel_kairo/audio/lines.txt
 __pycache__/
+pipeline/silent/rekishi01/out/
+pipeline/silent/rekishi01/audio/

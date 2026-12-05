@@ -31,6 +31,11 @@ export const SPEC = {
   merchant: { r: 58, sh: -172, leg: 66, bw: 48, top: '#9a6a3a', hair: 'chon', arm: 84, robe: '#9a6a3a', obi: '#3a2a1a' },
   monk: { r: 58, sh: -172, leg: 66, bw: 48, top: '#6b5a7a', hair: 'bald', arm: 84, robe: '#6b5a7a', obi: '#d9a441' },
   lord: { r: 62, sh: -186, leg: 70, bw: 52, top: '#5a4a8a', hair: 'chon', arm: 90, robe: '#5a4a8a', obi: '#f6c945' },
+  enjin: { r: 56, sh: -160, leg: 60, bw: 48, top: '#7a5232', hair: 'spiky', arm: 96 },
+  genjin: { r: 58, sh: -172, leg: 68, bw: 48, top: '#9a6a3a', hair: 'spiky', arm: 90 },
+  shinjin: { r: 58, sh: -176, leg: 70, bw: 46, top: '#b8895a', hair: 'bun', arm: 86 },
+  shinjin2: { r: 58, sh: -178, leg: 72, bw: 48, top: '#a07850', hair: 'bowl', arm: 88 },
+  aizawa: { r: 58, sh: -176, leg: 70, bw: 46, top: '#5a6a4a', hair: 'bowl', arm: 86 },
   hanzo: { r: 60, sh: -182, leg: 70, bw: 50, top: '#3a3f4a', hair: 'chon', arm: 88 },
 };
 export const POSE = {
