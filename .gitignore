@@ -10,3 +10,4 @@ pipeline/affiliate/reel_kairo/audio/
 pipeline/affiliate/reel_kairo/out/
 !pipeline/affiliate/reel_osoji/audio/lines.txt
 !pipeline/affiliate/reel_kairo/audio/lines.txt
+__pycache__/
