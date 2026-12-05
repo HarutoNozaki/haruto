@@ -9,8 +9,8 @@ const g = ctx.createRadialGradient(W / 2, 1000, 50, W / 2, 1000, 1300); g.addCol
 speedLines(ctx, W / 2, 1000, W, H, { n: 110, col: 'rgba(255,255,255,0.28)' });
 // 本編の1コマ（白フチ・少し傾け）
 if (framePath && fs.existsSync(framePath)) {
-  const im = await loadImage(framePath), fw = 1000, fh = Math.round(fw * im.height / im.width);
-  ctx.save(); ctx.translate(W / 2, 1080); ctx.rotate(0.03); ctx.fillStyle = '#000'; ctx.fillRect(-fw / 2 - 4, -fh / 2 + 8, fw + 24, fh + 24); ctx.fillStyle = '#fff'; ctx.fillRect(-fw / 2 - 14, -fh / 2 - 14, fw + 28, fh + 28); ctx.drawImage(im, -fw / 2, -fh / 2, fw, fh); ctx.restore();
+  const im = await loadImage(framePath), fw = 1080, fh = Math.round(fw * im.height / im.width);
+  ctx.save(); ctx.translate(W / 2, 1060); ctx.rotate(0); ctx.fillStyle = '#000'; ctx.fillRect(-fw / 2 - 4, -fh / 2 + 8, fw + 24, fh + 24); ctx.fillStyle = '#fff'; ctx.fillRect(-fw / 2 - 14, -fh / 2 - 14, fw + 28, fh + 28); ctx.drawImage(im, -fw / 2, -fh / 2, fw, fh); ctx.restore();
 }
 burst(ctx, 930, 1360, 110, '#e0001b', '#ff5a5a', { rot: 0.2 }); big(ctx, '？', 930, 1365, 140, WHITE, { rot: 0.1, font: 'Dela' });
 if (sub) tag(ctx, sub, W / 2, 1520, fit(ctx, sub, 72, 880, 'Dela'), { rot: -0.03 });

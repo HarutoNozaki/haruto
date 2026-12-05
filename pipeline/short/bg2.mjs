@@ -19,10 +19,10 @@ ctx.save(); ctx.translate(140, 300); ctx.rotate(-0.08); ctx.font = '44px Dela'; 
 FX.big(ctx, t1, W / 2, 375, FX.fit(ctx, t1, 120, 900, 'Mincho'), FX.WHITE, { rot: -0.025 });
 FX.big(ctx, t2, W / 2, 530, FX.fit(ctx, t2, 150, 1000, 'Dela'), FX.GOLD, { rot: -0.025 });
 // 本編の枠（白フチ）
-ctx.fillStyle = '#000'; ctx.fillRect(22, VY - 8 + 10, 1046, 525); ctx.fillStyle = '#fff'; ctx.fillRect(18, VY - 12, 1044, 529);
-ctx.fillStyle = '#111'; ctx.fillRect(30, VY, 1020, 504);
+ctx.fillStyle = '#fff'; ctx.fillRect(0, VY - 12, W, 558); ctx.fillStyle = '#000'; ctx.fillRect(0, VY + 546, W, 10);
+ctx.fillStyle = '#111'; ctx.fillRect(0, VY, W, 534);
 // 字幕の下地
-ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(0, 1185, W, 190);
+ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(0, 1196, W, 180);
 // 下: このショートのひとこと
 if (sub) FX.tag(ctx, sub, W / 2, 1460, FX.fit(ctx, sub, 64, 860, 'Dela'), { rot: -0.03 });
 // 毎日更新

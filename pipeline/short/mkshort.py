@@ -31,14 +31,14 @@ if HK:
 lst = []
 for i, (a, b) in enumerate(segs):
     d = b - a; p = f'{W}/seg{i}.mkv'; lst.append(p)
-    run('-ss', str(a), '-i', C['src'], '-t', str(d), '-vf', 'crop=1920:950:0:0,scale=1020:504', '-af', f'afade=t=in:d=0.05,afade=t=out:st={d-0.12}:d=0.12', '-r', '30', '-c:v', 'libx264', '-preset', 'fast', '-crf', '17', '-c:a', 'pcm_s16le', '-ar', '48000', '-ac', '2', p)
+    run('-ss', str(a), '-i', C['src'], '-t', str(d), '-vf', 'crop=1920:950:0:0,scale=1080:534', '-af', f'afade=t=in:d=0.05,afade=t=out:st={d-0.12}:d=0.12', '-r', '30', '-c:v', 'libx264', '-preset', 'fast', '-crf', '17', '-c:a', 'pcm_s16le', '-ar', '48000', '-ac', '2', p)
 open(f'{W}/list.txt', 'w').write(''.join(f"file '{os.path.abspath(p)}'\n" for p in lst))
 run('-f', 'concat', '-safe', '0', '-i', f'{W}/list.txt', '-c', 'copy', f'{W}/cat.mkv')
 sc = C.get('scale', 1080)
 OD = C.get('outro_dur', 4.3) if C.get('outro', True) else 0   # 最後に「続きは本編で＋チャンネル登録」カード（ショート用。TikTokパートは outro:false）
 vb = min(2500, int((6.3e6 * 8 / (off + OD) - 130e3) / 1000))
 HD = C.get('hook_dur', 1.1)
-fc = f"[0:v][1:v]overlay=30:640:shortest=1,subtitles={W}/caps.ass:fontsdir={here}/../fonts[b];" + (f"[2:v]format=rgba[h];[b][h]overlay=x='if(lt(t,0.35),(random(0)-0.5)*44,0)':y='if(lt(t,0.35),(random(0)-0.5)*44,0)':enable='lt(t,{HD})':shortest=1[c];[c]" if HK else "[b]") + f"scale={sc}:-2:flags=lanczos,format=yuv420p[v]"
+fc = f"[0:v][1:v]overlay=0:640:shortest=1,subtitles={W}/caps.ass:fontsdir={here}/../fonts[b];" + (f"[2:v]format=rgba[h];[b][h]overlay=x='if(lt(t,0.35),(random(0)-0.5)*44,0)':y='if(lt(t,0.35),(random(0)-0.5)*44,0)':enable='lt(t,{HD})':shortest=1[c];[c]" if HK else "[b]") + f"scale={sc}:-2:flags=lanczos,format=yuv420p[v]"
 X = ['-r', '30', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-b:v', f'{vb}k', '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-ac', '2']
 body = f'{W}/body.mp4' if OD else C['out']
 for p in (1, 2):
