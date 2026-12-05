@@ -23,6 +23,15 @@ export const SPEC = {
   man: { r: 58, sh: -170, leg: 66, bw: 46, top: '#5a7a9a', hair: 'bowl', arm: 82 },
   suit: { r: 58, sh: -176, leg: 72, bw: 44, top: '#3a3f4a', hair: 'bowl', arm: 86 },
   taro2: { r: 64, sh: -190, leg: 72, bw: 50, top: '#3d5f8f', hair: 'taro', arm: 92 },
+  worker: { r: 58, sh: -174, leg: 68, bw: 48, top: '#f1ead8', hair: 'egy', arm: 86 },
+  worker2: { r: 56, sh: -170, leg: 66, bw: 46, top: '#e9dcc0', hair: 'egy2', arm: 84 },
+  pharaoh: { r: 62, sh: -186, leg: 72, bw: 50, top: '#f4e2a0', hair: 'nemes', arm: 90 },
+  ninja: { r: 58, sh: -174, leg: 70, bw: 46, top: '#262a33', hair: 'hood', arm: 86 },
+  farmer: { r: 58, sh: -172, leg: 68, bw: 48, top: '#7a8a5a', hair: 'kasa', arm: 84 },
+  merchant: { r: 58, sh: -172, leg: 66, bw: 48, top: '#9a6a3a', hair: 'chon', arm: 84, robe: '#9a6a3a', obi: '#3a2a1a' },
+  monk: { r: 58, sh: -172, leg: 66, bw: 48, top: '#6b5a7a', hair: 'bald', arm: 84, robe: '#6b5a7a', obi: '#d9a441' },
+  lord: { r: 62, sh: -186, leg: 70, bw: 52, top: '#5a4a8a', hair: 'chon', arm: 90, robe: '#5a4a8a', obi: '#f6c945' },
+  hanzo: { r: 60, sh: -182, leg: 70, bw: 50, top: '#3a3f4a', hair: 'chon', arm: 88 },
 };
 export const POSE = {
   stand: { armF: [0.2, 0.1], armB: [-0.2, -0.1], legF: [0.08, 0.04], legB: [-0.08, -0.04] },
@@ -32,6 +41,16 @@ export const POSE = {
   kneel: { legF: [1.1, -1.57], legB: [0.5, -1.57], drop: 46 },
 };
 const HAIR = {
+  egy: (r) => { shape([[-1.02 * r, 0.3 * r], [-1.05 * r, -0.4 * r], [-0.7 * r, -0.95 * r], [0, -1.08 * r], [0.75 * r, -0.9 * r], [1.03 * r, -0.36 * r], [0.6 * r, -0.42 * r], [-0.3 * r, -0.3 * r], [-0.55 * r, 0.3 * r]], '#1f1a1a', { smooth: true, w: 1 }); shape([[-1.0 * r, -0.42 * r], [1.03 * r, -0.4 * r], [1.0 * r, -0.28 * r], [-1.02 * r, -0.3 * r]], '#e9e2cf', { w: 0.7 }); },
+  egy2: (r) => { shape([[-1.0 * r, 0.6 * r], [-1.08 * r, -0.4 * r], [-0.7 * r, -0.98 * r], [0, -1.1 * r], [0.75 * r, -0.92 * r], [1.03 * r, -0.3 * r], [0.7 * r, -0.4 * r], [0.2 * r, -0.36 * r], [-0.35 * r, -0.2 * r], [-0.55 * r, 0.6 * r]], '#1f1a1a', { smooth: true, w: 1 }); },
+  nemes: (r, t) => { const c = G.ctx; shape([[-1.05 * r, 1.0 * r], [-1.2 * r, -0.3 * r], [-0.8 * r, -1.05 * r], [0.1 * r, -1.15 * r], [0.9 * r, -0.85 * r], [1.08 * r, -0.4 * r], [0.95 * r, -0.36 * r], [0.05 * r, -0.4 * r], [-0.45 * r, -0.1 * r], [-0.6 * r, 1.0 * r]], '#f6c945', { w: 1 });
+    c.save(); c.globalAlpha = 0.9; for (let k = 0; k < 5; k++) curve([[-1.1 * r + k * 0.05 * r, -0.2 * r + k * 0.25 * r], [-0.3 * r, -0.9 * r + k * 0.26 * r], [0.8 * r, -0.8 * r + k * 0.1 * r]], { w: 2.2, color: '#2a4fa0' }); c.restore();
+    shape([[0.5 * r, -1.02 * r], [0.62 * r, -1.3 * r], [0.74 * r, -1.0 * r]], '#f6c945', { w: 0.8 }); },
+  hood: (r) => { const c = G.ctx; c.save(); c.beginPath(); c.arc(0, 0, r * 1.02, 0, TAU); c.clip(); c.beginPath(); c.rect(-1.2 * r, -1.2 * r, 2.4 * r, 2.4 * r); c.moveTo(0.02 * r, -0.24 * r); c.lineTo(0.02 * r, 0.14 * r); c.lineTo(1.2 * r, 0.14 * r); c.lineTo(1.2 * r, -0.24 * r); c.closePath(); c.fillStyle = '#262a33'; c.fill('evenodd'); c.restore();
+    c.save(); c.beginPath(); c.arc(0, 0, r, 0, TAU); c.lineWidth = 4.6 / (G.sc * G.camz); c.strokeStyle = INK; c.stroke(); c.restore(); shape([[-0.9 * r, -0.7 * r], [-1.5 * r, -0.95 * r], [-1.45 * r, -0.7 * r], [-0.95 * r, -0.55 * r]], '#262a33', { w: 0.8 }); },
+  kasa: (r) => { shape([[-1.02 * r, 0.3 * r], [-1.05 * r, -0.4 * r], [-0.7 * r, -0.85 * r], [0.75 * r, -0.85 * r], [1.03 * r, -0.3 * r], [0.95 * r, -0.22 * r], [-0.3 * r, -0.26 * r], [-0.5 * r, 0.3 * r]], '#3a2a1a', { smooth: true, w: 1 });
+    shape([[-1.7 * r, -0.45 * r], [0, -1.55 * r], [1.7 * r, -0.45 * r], [1.5 * r, -0.35 * r], [-1.5 * r, -0.35 * r]], '#d9b86a', { w: 1 }); for (let k = -3; k <= 3; k++) L([0, -1.5 * r], [k * 0.45 * r, -0.4 * r], { w: 0.35, color: '#9a7a3a' }); },
+  chon: (r) => { shape([[-1.0 * r, 0.3 * r], [-1.05 * r, -0.4 * r], [-0.8 * r, -0.78 * r], [-0.5 * r, -0.62 * r], [-0.55 * r, 0.3 * r]], '#1f1a1a', { smooth: true, w: 1 }); shape([[-0.25 * r, -0.98 * r], [0.45 * r, -1.08 * r], [0.48 * r, -0.96 * r], [-0.2 * r, -0.88 * r]], '#1f1a1a', { w: 0.9 }); },
   mizura: (r, t) => { const c = G.ctx; c.save(); c.beginPath(); c.arc(0, 0, r, 0, TAU); c.clip();
     shape([[-1.1 * r, 0.3 * r], [-1.1 * r, -1.2 * r], [1.1 * r, -1.2 * r], [1.1 * r, -0.45 * r], [0.75 * r, -0.55 * r], [0.35 * r, -0.62 * r], [0.05 * r, -0.66 * r], [-0.3 * r, -0.5 * r], [-0.55 * r, -0.2 * r], [-0.6 * r, 0.3 * r]], '#1f1a1a', { stroke: null }); c.restore();
     arc(0, 0, r, Math.PI * 0.6, Math.PI * 1.92, { w: 1.0 }); L([0.05 * r, -0.98 * r], [0.05 * r, -0.66 * r], { w: 0.5, color: '#555' });
