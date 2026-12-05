@@ -5,10 +5,10 @@ import fs from 'node:fs';
 import { createCanvas, GlobalFonts } from '@napi-rs/canvas';
 import * as FX from './flashy.mjs';
 GlobalFonts.registerFromPath(new URL('../fonts/ZenMaruGothic-Bold.ttf', import.meta.url).pathname, 'ZenMaru');
-const [out, t1, t2, badge = 'なぞ', theme = 'nazo', sub = '', sched = '毎日10時・16時に新作！', name = '伝説・昔話のなぞ'] = process.argv.slice(2);
+const [out, t1, t2, badge = 'なぞ', theme = 'nazo', sub = '', sched = '毎日10時・16時に新作！', name = '伝説・昔話のなぞ', pal = ''] = process.argv.slice(2);
 export const VY = 640;
 const W = 1080, H = 1920, c = createCanvas(W, H), ctx = c.getContext('2d');
-const BG = { nazo: ['#4a1a78', '#12052e'], moshimo: ['#ff8a1e', '#8a1c00'] }[theme] || ['#4a1a78', '#12052e'];
+const BG = pal ? pal.split(',') : ({ nazo: ['#4a1a78', '#12052e'], moshimo: ['#ff8a1e', '#8a1c00'] }[theme] || ['#4a1a78', '#12052e']);  // 話ごとに色を変える（config の pal）
 const g = ctx.createRadialGradient(W / 2, 900, 80, W / 2, 900, 1400); g.addColorStop(0, BG[0]); g.addColorStop(1, BG[1]); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 FX.speedLines(ctx, W / 2, 890, W, H, { n: 100, col: 'rgba(255,255,255,0.13)', r0: 0.45 });
 // 上: チャンネル名の帯

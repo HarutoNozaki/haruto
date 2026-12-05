@@ -35,7 +35,7 @@
 - 本物の資料（博物館・自治体・論文・古典の原文）で事実を3つ以上確認し、説明欄に「▼参考」として書く。説が分かれるものは「〜という説があります」と言う（論破されない）。
 
 ### B2. 台本・絵（見本: `pipeline/silent/kyojin/`（巨人）、`pipeline/silent/orochi/`（ヤマタノオロチ））
-- `pipeline/silent/kyojin/` をコピーして `pipeline/silent/<slug>/`。`narr.py`（LINES = (scene, gap, 文, 話者)。ナレーターは **ずんだもん speaker 3, speed 1.08**、FIX辞書で読み修正）、`render.mjs`（SC=場面ごとの描画、MIN=最短秒）、`art.mjs`（その話の小物・背景）、`voices.py`（キャラの一言）、`audio.py`（効果音・BGMのきっかけ）、`thumb.mjs` を書き換える。
+- `pipeline/silent/kyojin/` をコピーして `pipeline/silent/<slug>/`。`narr.py`（LINES = (scene, gap, 文, 話者)。ナレーターは **ずんだもん speaker 3, speed 1.08**、FIX辞書で読み修正。**12/5〜 解説役との掛け合い（ユーザーOK・量産判定対策）**: ずんだもんが聞き役・ツッコミ（「えっ、本当なのだ？」など）、解説役が説明（全体の4〜6割）。解説役は話ごとに替える＝四国めたん 2 / 春日部つむぎ 8 / 玄野武宏 11 / 青山龍星 13 / 冥鳴ひまり 14 から前の話と違う人（LINES の4番目に speaker を入れる）。1行目の問いはずんだもん）、`render.mjs`（SC=場面ごとの描画、MIN=最短秒）、`art.mjs`（その話の小物・背景）、`voices.py`（キャラの一言）、`audio.py`（効果音・BGMのきっかけ）、`thumb.mjs` を書き換える。
 - 3.5〜5分・15〜23場面・ナレーション25〜35行。1行目でタイトルの問いを出し、2行目で「今回は〜をひとつずつ調べていきます」。途中に「では、本当に〜？答えは…」の山場。最後は「一番おどろいた〇〇は？コメントで」。
 - キャラは eli.mjs のオリジナル（白い丸顔）。新しい人物は SPEC に足す。他作品のキャラ・絵は使わない。
 - 冒頭は一番インパクトのある場面（巨人が山をまたぐ等）＋タイトルの大文字。
@@ -46,7 +46,7 @@
 4. `node render.mjs frames | ffmpeg ... out/video.mp4` → 音声と mux → `out/<slug>-main.mp4`（時間がかかるので run_in_background）
 5. `node thumb.mjs` → 1280x720。**派手に（12/5 ユーザー「目を引くように派手に」）**: `pipeline/short/flashy.mjs` の `FX.big`（白明朝＋金グラデのDela、黒の極太フチ＋立体）で問いの文字を画面上半分いっぱいに（2行、1行8文字以内、size 190〜260）＋上部を暗くするグラデ＋主役キャラ＋`FX.tag('正体は…')` の赤帯。文字が顔に重ならないか目で確認。見本 pipeline/silent/orochi/thumb.mjs・kyojin/thumb.mjs。
 6. `python3 pipeline/silent/mktl.py pipeline/silent/<slug>`（ショート/TikTok用 timeline.json）
-7. ショート3本（予告編。答えの直前で切る、各30〜55秒）: config に `"badge":"なぞ","theme":"nazo","name":"伝説・昔話のなぞ","sched":"毎日10時・16時に新作！","outro_voice":"../../short/outro_voice_nazo2.wav","outro_dur":4.6` ＋**`"title1":"ヤマタノオロチは","title2":"実在した？"`（その話のタイトルで3本とも統一。12/5 ユーザー指示）＋`"sub":"しっぽから何が出た！？"`（そのショートだけのひとこと。下の赤帯に出る）**を付けて `mkshort.py`（1秒目に集中線＋本編の1コマ＋画面いっぱいのタイトル＋sub＋毎日更新の帯が自動で入る。本編は横を切らずに全幅、上にチャンネル名、下に sub・「毎日10時・16時に新作！」・「続きは本編で｜チャンネル登録」。表紙の絵は `hook_at`（区間の頭から何秒目）で、主役がよく見えるコマを選ぶ。例 `pipeline/silent/kyojin/out/shorts/s1.json` は out/ なので git に無い → 下の例を見る）。
+7. ショート3本（予告編。答えの直前で切る、各30〜55秒）: config に `"badge":"なぞ","theme":"nazo","name":"伝説・昔話のなぞ","sched":"毎日10時・16時に新作！","outro_voice":"../../short/outro_voice_nazo2.wav","outro_dur":4.6` ＋**`"title1":"ヤマタノオロチは","title2":"実在した？"`（その話のタイトルで3本とも統一。12/5 ユーザー指示）＋`"sub":"しっぽから何が出た！？"`（そのショートだけのひとこと。下の赤帯に出る）**を付けて `mkshort.py`＋**`"pal":["#明るい色","#暗い色"]`（背景色を話ごとに変える。例 紫 #4a1a78/#12052e・緑 #1f7a3a/#04200c・赤 #8a1020/#200408・青 #1a4f9a/#050f26・茶 #7a4a12/#1e0f02。前の話と同じ色にしない）**（1秒目に集中線＋本編の1コマ＋画面いっぱいのタイトル＋sub＋毎日更新の帯が自動で入る。本編は横を切らずに全幅、上にチャンネル名、下に sub・「毎日10時・16時に新作！」・「続きは本編で｜チャンネル登録」。表紙の絵は `hook_at`（区間の頭から何秒目）で、主役がよく見えるコマを選ぶ。例 `pipeline/silent/kyojin/out/shorts/s1.json` は out/ なので git に無い → 下の例を見る）。
    例: `{"src":"out/kyojin-main.mp4","timeline":"audio/timeline.json","work":"out/shorts/w_s1","out":"out/shorts/s1.mp4","lines":[[3,7]],"title1":"富士山を作った巨人","title2":"その正体は…！？","outro_text":"正体は本編で！", ...上の5項目}`
 8. TikTok: `python3 pipeline/short/tiktok_split.py audio/timeline.json out/<slug>-main.mp4 out/tiktok "<タイトル>"` → 各 part を mkshort。7.3MB を超えたら `-b:v 520k` で再圧縮。
 9. 本編圧縮 `bash pipeline/short/compress_main.sh out/<slug>-main.mp4 out/<slug>-up.mp4` → Drive「YouTube投稿」へ本編・サムネ・ショート3・TikTok を create_file。
@@ -113,7 +113,7 @@
 - 本物の資料（博物館・自治体・論文・古典の原文）で事実を3つ以上確認し、説明欄に「▼参考」として書く。説が分かれるものは「〜という説があります」と言う（論破されない）。
 
 ### B2. 台本・絵（見本: `pipeline/silent/kyojin/`（巨人）、`pipeline/silent/orochi/`（ヤマタノオロチ））
-- `pipeline/silent/kyojin/` をコピーして `pipeline/silent/<slug>/`。`narr.py`（LINES = (scene, gap, 文, 話者)。ナレーターは **ずんだもん speaker 3, speed 1.08**、FIX辞書で読み修正）、`render.mjs`（SC=場面ごとの描画、MIN=最短秒）、`art.mjs`（その話の小物・背景）、`voices.py`（キャラの一言）、`audio.py`（効果音・BGMのきっかけ）、`thumb.mjs` を書き換える。
+- `pipeline/silent/kyojin/` をコピーして `pipeline/silent/<slug>/`。`narr.py`（LINES = (scene, gap, 文, 話者)。ナレーターは **ずんだもん speaker 3, speed 1.08**、FIX辞書で読み修正。**12/5〜 解説役との掛け合い（ユーザーOK・量産判定対策）**: ずんだもんが聞き役・ツッコミ（「えっ、本当なのだ？」など）、解説役が説明（全体の4〜6割）。解説役は話ごとに替える＝四国めたん 2 / 春日部つむぎ 8 / 玄野武宏 11 / 青山龍星 13 / 冥鳴ひまり 14 から前の話と違う人（LINES の4番目に speaker を入れる）。1行目の問いはずんだもん）、`render.mjs`（SC=場面ごとの描画、MIN=最短秒）、`art.mjs`（その話の小物・背景）、`voices.py`（キャラの一言）、`audio.py`（効果音・BGMのきっかけ）、`thumb.mjs` を書き換える。
 - 3.5〜5分・15〜23場面・ナレーション25〜35行。1行目でタイトルの問いを出し、2行目で「今回は〜をひとつずつ調べていきます」。途中に「では、本当に〜？答えは…」の山場。最後は「一番おどろいた〇〇は？コメントで」。
 - キャラは eli.mjs のオリジナル（白い丸顔）。新しい人物は SPEC に足す。他作品のキャラ・絵は使わない。
 - 冒頭は一番インパクトのある場面（巨人が山をまたぐ等）＋タイトルの大文字。
@@ -124,7 +124,7 @@
 4. `node render.mjs frames | ffmpeg ... out/video.mp4` → 音声と mux → `out/<slug>-main.mp4`（時間がかかるので run_in_background）
 5. `node thumb.mjs` → 1280x720。**派手に（12/5 ユーザー「目を引くように派手に」）**: `pipeline/short/flashy.mjs` の `FX.big`（白明朝＋金グラデのDela、黒の極太フチ＋立体）で問いの文字を画面上半分いっぱいに（2行、1行8文字以内、size 190〜260）＋上部を暗くするグラデ＋主役キャラ＋`FX.tag('正体は…')` の赤帯。文字が顔に重ならないか目で確認。見本 pipeline/silent/orochi/thumb.mjs・kyojin/thumb.mjs。
 6. `python3 pipeline/silent/mktl.py pipeline/silent/<slug>`（ショート/TikTok用 timeline.json）
-7. ショート3本（予告編。答えの直前で切る、各30〜55秒）: config に `"badge":"なぞ","theme":"nazo","name":"伝説・昔話のなぞ","sched":"毎日10時・16時に新作！","outro_voice":"../../short/outro_voice_nazo2.wav","outro_dur":4.6` ＋**`"title1":"ヤマタノオロチは","title2":"実在した？"`（その話のタイトルで3本とも統一。12/5 ユーザー指示）＋`"sub":"しっぽから何が出た！？"`（そのショートだけのひとこと。下の赤帯に出る）**を付けて `mkshort.py`（1秒目に集中線＋本編の1コマ＋画面いっぱいのタイトル＋sub＋毎日更新の帯が自動で入る。本編は横を切らずに全幅、上にチャンネル名、下に sub・「毎日10時・16時に新作！」・「続きは本編で｜チャンネル登録」。表紙の絵は `hook_at`（区間の頭から何秒目）で、主役がよく見えるコマを選ぶ。例 `pipeline/silent/kyojin/out/shorts/s1.json` は out/ なので git に無い → 下の例を見る）。
+7. ショート3本（予告編。答えの直前で切る、各30〜55秒）: config に `"badge":"なぞ","theme":"nazo","name":"伝説・昔話のなぞ","sched":"毎日10時・16時に新作！","outro_voice":"../../short/outro_voice_nazo2.wav","outro_dur":4.6` ＋**`"title1":"ヤマタノオロチは","title2":"実在した？"`（その話のタイトルで3本とも統一。12/5 ユーザー指示）＋`"sub":"しっぽから何が出た！？"`（そのショートだけのひとこと。下の赤帯に出る）**を付けて `mkshort.py`＋**`"pal":["#明るい色","#暗い色"]`（背景色を話ごとに変える。例 紫 #4a1a78/#12052e・緑 #1f7a3a/#04200c・赤 #8a1020/#200408・青 #1a4f9a/#050f26・茶 #7a4a12/#1e0f02。前の話と同じ色にしない）**（1秒目に集中線＋本編の1コマ＋画面いっぱいのタイトル＋sub＋毎日更新の帯が自動で入る。本編は横を切らずに全幅、上にチャンネル名、下に sub・「毎日10時・16時に新作！」・「続きは本編で｜チャンネル登録」。表紙の絵は `hook_at`（区間の頭から何秒目）で、主役がよく見えるコマを選ぶ。例 `pipeline/silent/kyojin/out/shorts/s1.json` は out/ なので git に無い → 下の例を見る）。
    例: `{"src":"out/kyojin-main.mp4","timeline":"audio/timeline.json","work":"out/shorts/w_s1","out":"out/shorts/s1.mp4","lines":[[3,7]],"title1":"富士山を作った巨人","title2":"その正体は…！？","outro_text":"正体は本編で！", ...上の5項目}`
 8. TikTok: `python3 pipeline/short/tiktok_split.py audio/timeline.json out/<slug>-main.mp4 out/tiktok "<タイトル>"` → 各 part を mkshort。7.3MB を超えたら `-b:v 520k` で再圧縮。
 9. 本編圧縮 `bash pipeline/short/compress_main.sh out/<slug>-main.mp4 out/<slug>-up.mp4` → Drive「YouTube投稿」へ本編・サムネ・ショート3・TikTok を create_file。

@@ -2,9 +2,9 @@
 import fs from 'node:fs';
 import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { big, fit, speedLines, burst, tag, GOLD, RED, WHITE } from './flashy.mjs';
-const [out, t1, t2, framePath, theme = 'nazo', sub = '', sched = ''] = process.argv.slice(2);
+const [out, t1, t2, framePath, theme = 'nazo', sub = '', sched = '', pal = ''] = process.argv.slice(2);
 const W = 1080, H = 1920, c = createCanvas(W, H), ctx = c.getContext('2d');
-const BG = { nazo: ['#3b0a5e', '#0a0220'], moshimo: ['#ff7a00', '#7a1400'], buzz: ['#0050c8', '#001040'] }[theme] || ['#3b0a5e', '#0a0220'];
+const BG = pal ? pal.split(',') : { nazo: ['#3b0a5e', '#0a0220'], moshimo: ['#ff7a00', '#7a1400'], buzz: ['#0050c8', '#001040'] }[theme] || ['#3b0a5e', '#0a0220'];
 const g = ctx.createRadialGradient(W / 2, 1000, 50, W / 2, 1000, 1300); g.addColorStop(0, BG[0]); g.addColorStop(1, BG[1]); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 speedLines(ctx, W / 2, 1000, W, H, { n: 110, col: 'rgba(255,255,255,0.28)' });
 // 本編の1コマ（白フチ・少し傾け）
