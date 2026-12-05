@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "WebSearch",
+      "WebFetch",
+      "mcp__Metricool_Social_Media_Management",
+      "mcp__Google_Drive",
+      "mcp__claude-code-remote",
+      "mcp__Windsor_ai"
+    ]
+  }
+}
