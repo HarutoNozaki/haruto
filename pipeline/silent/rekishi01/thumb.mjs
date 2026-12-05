@@ -11,5 +11,5 @@ monkey(170, 1060, 1.3, 1);
 { const v = c.createLinearGradient(0, 0, 0, 1080); v.addColorStop(0, 'rgba(0,0,0,0.6)'); v.addColorStop(0.5, 'rgba(0,0,0,0)'); c.fillStyle = v; c.fillRect(0, 0, 1920, 1080); }
 FX.big(c, '人類は', 560, 150, 220, FX.WHITE, { rot: -0.03 });
 FX.big(c, 'どこから来た？', 1060, 360, FX.fit(c, 'どこから来た？', 230, 1700, 'Dela'), FX.GOLD, { rot: -0.03 });
-FX.tag(c, '歴史の教科書 第1話', 1480, 120, 70, { rot: 0.04 });
+FX.tag(c, '旧石器時代 Part1', 1500, 120, 70, { rot: 0.04 });
 const out = createCanvas(1280, 720); out.getContext('2d').drawImage(cv, 0, 0, 1280, 720); fs.writeFileSync(new URL('./out/thumb.png', import.meta.url), out.toBuffer('image/png'));
