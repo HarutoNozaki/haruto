@@ -44,7 +44,7 @@ function chalkDust(c, u, a, b, tip) { if (u < a) return; c.save(); for (let k = 
   const n = ((k * 9301 + 49297) % 233280) / 233280, x = 420 + n * 1080 + Math.sin(k) * 30 * age, y = 330 + (k % 3) * 120 + age * 220; c.globalAlpha = (1 - age / 0.9) * 0.6; c.fillStyle = '#ffffff'; c.fillRect(x, y, 4, 4); } c.restore(); }
 const SC = [
   [(u, t) => { // 0 つかみ：黒板にチョークで書いていく → 進化の行進 → 問い
-    const c = G.ctx, L1 = off(0, 3), TA = 6.9;
+    const c = G.ctx, L1 = off(0, 3), TA = 8.1;
     const band = (s, x, y, col, a, from, size = 58) => { const k = easeOut(prog(u, a, a + 0.3)); if (k <= 0) return; const w = size * [...s].length + 80, xx = lerp(from, x, k); c.save(); c.translate(xx, y); c.rotate(-0.03); shape([[-w / 2 - 20, -size * 0.85], [w / 2, -size * 0.85], [w / 2 + 20, size * 0.85], [-w / 2, size * 0.85]], col, { w: 1.2 }); text(c, s, 0, 0, { size, color: '#ffffff', ow: 0 }); c.restore(); };
     const card = (s, x, y, col, a, size = 66) => { const k = prog(u, a, a + 0.18); if (k <= 0) return; const w = size * [...s].length * 0.98 + 90, sc = lerp(1.5, 1, easeOut(k)); c.save(); c.translate(x, y); c.rotate(-0.025); c.scale(sc, sc); c.globalAlpha = Math.min(1, k * 3);
       c.fillStyle = 'rgba(0,0,0,0.3)'; c.fillRect(-w / 2 + 10, -size * 0.85 + 12, w, size * 1.7); shape([[-w / 2, -size * 0.85], [w / 2, -size * 0.85], [w / 2, size * 0.85], [-w / 2, size * 0.85]], col, { w: 1.2 });
@@ -54,8 +54,9 @@ const SC = [
       const r1 = chalkWrite(c, 'アニメでわかる', W / 2, 300, 112, '#ffe14d', prog(u, 0.2, 1.0)); if (r1) tip = [...r1, '#ffe14d'];
       const r2 = chalkWrite(c, '歴史の教科書', W / 2, 500, 236, '#ffffff', prog(u, 1.1, 2.7)); if (r2) tip = [...r2, '#f4f1ea'];
       const ku = prog(u, 2.7, 2.95); if (ku > 0) { c.save(); c.globalAlpha = 0.85; c.lineCap = 'round'; c.strokeStyle = '#ffe14d'; c.lineWidth = 12; for (const [dy, dx] of [[0, 0], [26, 40]]) { c.beginPath(); c.moveTo(W / 2 - 720 + dx, 650 + dy); c.lineTo(lerp(W / 2 - 720 + dx, W / 2 + 720 - dx, ku), 650 + dy - 8 * ku); c.stroke(); } c.restore(); if (ku < 1) tip = [lerp(W / 2 - 720, W / 2 + 720, ku), 650, '#ffe14d']; }
-      card('中学教科書版！', 610, 840, '#2f8a4a', 3.0); card('旧石器時代 Part1', 1300, 840, '#1f3a8a', 4.75);
-      chalkDust(c, u, 0.2, 2.95, tip); if (tip) chalkHand(c, tip[0], tip[1], u, tip[2]);
+      card('中学教科書版！', 610, 840, '#2f8a4a', 3.0); card('旧石器時代 Part1', 1300, 840, '#1f3a8a', 6.0);
+      const r3 = chalkWrite(c, '第1話', 330, 170, 104, '#ff8fb0', prog(u, 4.9, 5.5)); if (r3) tip = [...r3, '#ff8fb0']; if (u > 5.5) { c.save(); c.globalAlpha = 0.85 * prog(u, 5.5, 5.7); c.strokeStyle = '#ff8fb0'; c.lineWidth = 8; c.beginPath(); c.ellipse(330, 170, 175, 78, -0.04, 0, TAU); c.stroke(); c.restore(); }
+      chalkDust(c, u, 0.2, 5.5, tip); if (tip) chalkHand(c, tip[0], tip[1], u, tip[2]);
       const fl = prog(u, TA - 0.25, TA); if (fl > 0) { c.fillStyle = `rgba(255,255,255,${fl})`; c.fillRect(0, 0, W, H); } return; }
     // B: 進化の行進 → 問い
     const v = u - TA, z = lerp(1.25, 1.0, easeOut(prog(v, 0, 1.2))); const sh = v > 1.2 && v < 1.5 ? 12 : 0;
@@ -66,7 +67,7 @@ const SC = [
     if (v < 0.4) { c.save(); c.fillStyle = `rgba(255,255,255,${1 - v / 0.4})`; c.fillRect(0, 0, W, H); c.restore(); }
     const kq = prog(v, 1.2, 1.42); if (kq > 0) { c.save(); c.globalAlpha = 0.85; FX.speedLines(c, W / 2, 330, W, H, { n: 80, col: 'rgba(255,255,255,0.35)', r0: 0.32 }); c.restore();
       c.save(); c.translate(W / 2, 330); const s = lerp(2.6, 1, easeOut(kq)) * (1 + 0.025 * Math.sin(u * 7)); c.scale(s, s); c.globalAlpha = Math.min(1, kq * 2); FX.big(c, '人類はどこから来た？', 0, 0, 150, FX.WHITE, { rot: -0.03, font: 'Dela' }); c.restore(); }
-    band('中学教科書版！', 290, 90, '#2f8a4a', 0.3, -400, 44); band('旧石器時代 Part1', 740, 90, '#1f3a8a', 0.45, -600, 44);
+    band('中学教科書版！', 290, 90, '#2f8a4a', 0.3, -400, 44); band('第1話', 625, 90, '#c2185b', 0.38, -500, 44); band('旧石器時代 Part1', 1040, 90, '#1f3a8a', 0.45, -600, 44);
     if (u > L1) stamp('アフリカ！', 1500, 620, u, L1 + 4.2, { size: 90 }); }],
   [(u, t) => { // 1 今回の流れ
     board(t, '第1話の流れ'); const c = G.ctx;

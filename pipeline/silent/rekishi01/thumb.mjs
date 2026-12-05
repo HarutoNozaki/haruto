@@ -11,6 +11,6 @@ monkey(170, 1060, 1.3, 1);
 { const v = c.createLinearGradient(0, 0, 0, 1080); v.addColorStop(0, 'rgba(0,0,0,0.6)'); v.addColorStop(0.5, 'rgba(0,0,0,0)'); c.fillStyle = v; c.fillRect(0, 0, 1920, 1080); }
 FX.big(c, '人類は', 520, 300, 220, FX.WHITE, { rot: -0.03, font: 'Dela' });
 FX.big(c, 'どこから来た？', 1060, 500, FX.fit(c, 'どこから来た？', 230, 1700, 'Dela'), '#ffe14d', { rot: -0.03, font: 'Dela' });
-const band = (s, x, y, col, size) => { const w = size * [...s].length * 0.98 + 80; c.save(); c.translate(x, y); c.rotate(-0.03); c.fillStyle = 'rgba(0,0,0,0.35)'; c.fillRect(-w / 2 + 10, -size * 0.85 + 12, w, size * 1.7); c.fillStyle = col; c.strokeStyle = '#111'; c.lineWidth = 6; c.fillRect(-w / 2, -size * 0.85, w, size * 1.7); c.strokeRect(-w / 2, -size * 0.85, w, size * 1.7); text(c, s, 0, 0, { size, color: '#ffffff', ow: 0 }); c.restore(); };
-band('中学教科書版！', 420, 110, '#2f8a4a', 78); band('旧石器時代 Part1', 1150, 110, '#1f3a8a', 78);
+let BX = 40; const band = (s, _x, y, col, size) => { c.font = `${size}px Zen Maru Gothic`; const w = c.measureText(s).width + 80, x = BX + w / 2; BX += w + 16; c.save(); c.translate(x, y); c.rotate(-0.03); c.fillStyle = 'rgba(0,0,0,0.35)'; c.fillRect(-w / 2 + 10, -size * 0.85 + 12, w, size * 1.7); c.fillStyle = col; c.strokeStyle = '#111'; c.lineWidth = 6; c.fillRect(-w / 2, -size * 0.85, w, size * 1.7); c.strokeRect(-w / 2, -size * 0.85, w, size * 1.7); text(c, s, 0, 0, { size, color: '#ffffff', ow: 0 }); c.restore(); };
+band('中学教科書版！', 380, 110, '#2f8a4a', 74); band('第1話', 790, 110, '#c2185b', 74); band('旧石器時代 Part1', 1340, 110, '#1f3a8a', 74);
 const out = createCanvas(1280, 720); out.getContext('2d').drawImage(cv, 0, 0, 1280, 720); fs.writeFileSync(new URL('./out/thumb.png', import.meta.url), out.toBuffer('image/png'));
