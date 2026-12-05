@@ -1,5 +1,6 @@
 // 歴史の教科書 第1話 人類の出現と旧石器時代 1920x1080（ずんだもん×春日部つむぎ）
 import fs from 'node:fs';
+import * as FX from '../../short/flashy.mjs';
 import { createCanvas, text, G, INK, TAU, clamp, lerp, prog, ease, easeOut, easeBack, shape, E, L, curve, arc, sparkle, exclaim } from '../urashima2/toon.mjs';
 import { person, POSE } from '../urashima2/eli.mjs';
 import { board, savanna, monkey, fire, handAxe, rock, chip, worldMap, arrowPath, cave, iceLand, seaSection, naumann, deer, tent, soil, timeline, stamp2, polishedAxe, pot, wheat, sheep, eraBadge, term } from './art.mjs';
@@ -21,13 +22,29 @@ const card = (x, y, w, h, k, col = '#fffaf0') => { const c = G.ctx; c.save(); c.
 const spear = (h, len = 200) => { const [x, y] = h.front; L([x - 20, y + 60], [x + 20, y - len], { w: 1.2, color: '#6b4424' }); shape([[x + 20, y - len], [x + 34, y - len - 50], [x + 8, y - len - 46]], '#9a958a', { w: 0.8 }); };
 const MARCH = [['monkey'], ['enjin', 0.28], ['genjin', 0.12], ['shinjin', 0.03], ['man', 0]];
 const SC = [
-  [(u, t) => { // 0 つかみ：進化の行進
-    const L1 = off(0, 1); cam(960, 540, 1.0, () => { savanna(t, { dusk: false });
-      MARCH.forEach(([sp, lean], i) => { const x = 260 + i * 340 + Math.sin(u * 0.5) * 10, k = prog(u, 0.3 + i * 0.35, 0.7 + i * 0.35); if (k <= 0) return; const c = G.ctx; c.save(); c.globalAlpha = k;
-        if (sp === 'monkey') monkey(x, 960, 0.9, t); else person(x, 960, sp, { s: 1.15, f: 1, seed: i, lean, pose: POSE.walk(u * 4 + i, 0.6), face: { eyes: 'normal', mouth: 'smile', brows: i < 3 ? 'determined' : undefined } }); c.restore();
-        if (i < 4 && k >= 1) { const ax = x + 170; shape([[ax - 30, 700], [ax + 10, 700], [ax + 10, 684], [ax + 34, 710], [ax + 10, 736], [ax + 10, 720], [ax - 30, 720]], '#ffffff', { w: 0.8 }); } }); });
-    pop('歴史の教科書がアニメで丸わかり！', 960, 100, u, 0.2, 99, { size: 54, color: '#ffffff', ow: 0, box: '#2f5a46' }); pop('旧石器時代 Part1', 960, 215, u, 0.4, 99, { size: 64, color: '#ffffff', ow: 0, box: '#b8322c' });
-    pop('人類はどこから来た？', 960, 360, u, 0.8, 99, { size: 120, color: '#ffd23f', ow: 22, outline: '#2a1a10' }); if (u > L1) stamp('アフリカ！', 1500, 600, u, L1 + 4.2, { size: 90 }); }],
+  [(u, t) => { // 0 つかみ：タイトル叩きつけ → 進化の行進 → 問い
+    const c = G.ctx, L1 = off(0, 1);
+    const slam = (a, d = 0.22) => { const k = prog(u, a, a + d); return k <= 0 ? 0 : k; };
+    const band = (s, x, y, col, a, from, size = 58) => { const k = easeOut(prog(u, a, a + 0.3)); if (k <= 0) return; const w = size * [...s].length + 80, xx = lerp(from, x, k); c.save(); c.translate(xx, y); c.rotate(-0.03); shape([[-w / 2 - 20, -size * 0.85], [w / 2, -size * 0.85], [w / 2 + 20, size * 0.85], [-w / 2, size * 0.85]], col, { w: 1.2 }); text(c, s, 0, 0, { size, color: '#ffffff', ow: 0 }); c.restore(); };
+    if (u < 2.7) { // A: タイトル
+      const sh = (u > 0.45 && u < 0.75) || (u > 0.15 && u < 0.3) ? 14 : 0; c.save(); c.translate(Math.sin(u * 90) * sh, Math.cos(u * 77) * sh);
+      board(t); c.save(); c.translate(W / 2, H / 2); c.rotate(u * 0.25); c.translate(-W / 2, -H / 2); FX.speedLines(c, W / 2, H / 2 - 60, W, H, { n: 70, col: 'rgba(255,255,255,0.13)', r0: 0.3 }); c.restore();
+      const k2 = slam(0.45); if (k2 > 0) { c.save(); c.globalAlpha = 0.9; FX.burst(c, W / 2, 470, lerp(200, 520, easeOut(k2)), '#f6d24a', '#fff3a0', { n: 18, rot: u * 0.6 }); c.restore(); }
+      const k1 = slam(0.15); if (k1 > 0) { c.save(); c.translate(W / 2, 300); const s = lerp(3, 1, easeOut(k1)); c.scale(s, s); c.globalAlpha = Math.min(1, k1 * 2); FX.big(c, 'アニメでわかる', 0, 0, 120, FX.WHITE, { rot: -0.02 }); c.restore(); }
+      if (k2 > 0) { c.save(); c.translate(W / 2, 480); const s = lerp(3.2, 1, easeOut(k2)) * (1 + 0.03 * Math.sin(u * 8)); c.scale(s, s); c.globalAlpha = Math.min(1, k2 * 2); FX.big(c, '歴史の教科書', 0, 0, 250, FX.GOLD, { rot: -0.02 }); c.restore(); }
+      band('中学歴史', 640, 760, '#2f8a4a', 1.1, -600, 70); band('旧石器時代 Part1', 1240, 760, '#d4001c', 1.35, W + 700, 70);
+      c.restore(); const fl = prog(u, 2.45, 2.7); if (fl > 0) { c.fillStyle = `rgba(255,255,255,${fl})`; c.fillRect(0, 0, W, H); } return; }
+    // B: 進化の行進 → 問い
+    const v = u - 2.7, z = lerp(1.25, 1.0, easeOut(prog(v, 0, 1.2))); const sh = v > 1.2 && v < 1.5 ? 12 : 0;
+    cam(960, 560, z, () => { savanna(t);
+      MARCH.forEach(([sp, lean], i) => { const x = 260 + i * 340 + Math.sin(u * 0.5) * 10, k = prog(v, 0.05 + i * 0.14, 0.25 + i * 0.14); if (k <= 0) return; const s = easeBack(k);
+        if (sp === 'monkey') monkey(x, 960, 0.9 * s, t); else person(x, 960, sp, { s: 1.15 * s, f: 1, seed: i, lean, pose: POSE.walk(u * 4 + i, 0.6), face: { eyes: i === 4 && v > 1.3 ? 'wide' : 'normal', mouth: i === 4 && v > 1.3 ? 'o' : 'smile', brows: i < 3 ? 'determined' : undefined } });
+        if (i < 4 && k >= 1) { const ax = x + 170; shape([[ax - 30, 700], [ax + 10, 700], [ax + 10, 684], [ax + 34, 710], [ax + 10, 736], [ax + 10, 720], [ax - 30, 720]], '#ffffff', { w: 0.8 }); } }); }, sh);
+    if (v < 0.4) { c.save(); c.fillStyle = `rgba(255,255,255,${1 - v / 0.4})`; c.fillRect(0, 0, W, H); c.restore(); }
+    const kq = prog(v, 1.2, 1.42); if (kq > 0) { c.save(); c.globalAlpha = 0.85; FX.speedLines(c, W / 2, 330, W, H, { n: 80, col: 'rgba(255,255,255,0.35)', r0: 0.32 }); c.restore();
+      c.save(); c.translate(W / 2, 330); const s = lerp(2.6, 1, easeOut(kq)) * (1 + 0.025 * Math.sin(u * 7)); c.scale(s, s); c.globalAlpha = Math.min(1, kq * 2); FX.big(c, '人類はどこから来た？', 0, 0, 150, FX.GOLD, { rot: -0.03 }); c.restore(); }
+    band('中学歴史', 260, 90, '#2f8a4a', 0.3, -400, 44); band('旧石器時代 Part1', 660, 90, '#d4001c', 0.45, -600, 44);
+    if (u > L1) stamp('アフリカ！', 1500, 620, u, L1 + 4.2, { size: 90 }); }],
   [(u, t) => { // 1 今回の流れ
     board(t, '第1話の流れ'); const c = G.ctx;
     [[300, '猿人', 'enjin', 0.3], [760, '原人', 'genjin', 1.2], [1220, '新人', 'shinjin', 2.1], [1650, '旧石器時代', null, 3.0]].forEach(([x, l, sp, a], i) => { const k = prog(u, a, a + 0.4); if (k <= 0) return; card(x, 580, 380, 520, k, '#fffaf0');
@@ -134,7 +151,7 @@ const SC = [
     if (u > L1) { pop('毎日 7時・19時 更新', 960, 640, u, L1 + 0.2, 99, { size: 80, color: '#ffffff', ow: 0, box: '#2f5a46' }); pop('次回 四大文明', 960, 820, u, L1 + 2.4, 99, { size: 70, color: '#2a2220', ow: 0, box: '#f6d24a' }); }
     const e = prog(u, G.dur - 1.0, G.dur); if (e > 0) { c.fillStyle = `rgba(0,0,0,${e})`; c.fillRect(0, 0, W, H); } }],
 ];
-const MIN = [12, 8, 12, 15, 10, 10, 9, 17, 10, 18, 14, 13, 11, 22, 9, 12, 12, 12];
+const MIN = [14, 8, 12, 15, 10, 10, 9, 17, 10, 18, 14, 13, 11, 22, 9, 12, 12, 12];
 const ERA = ['', '', '約700万年前', '約700万年前', '約200万年前', '約200万年前', '約200万年前', '約20万年前', '約20万年前', '旧石器時代', '旧石器時代', '旧石器時代', '日本の旧石器時代', '岩宿遺跡（群馬県）', '約1万年前', '新石器時代', '', ''];
 const ND = SC.map((s, i) => Math.max(MIN[i], ...NARR.filter(n => n.scene === i).map(n => n.off + n.dur + 0.6)));
 const ST = []; { let s = 0; for (const d of ND) { ST.push(s); s += d; } ST.push(s); }
@@ -156,4 +173,4 @@ function frame(t) { let i = 0; while (i + 1 < SC.length && t >= ST[i + 1]) i++;
 const a = process.argv;
 if (a[2] === 'still') for (const s of a.slice(3)) { frame(+s); fs.writeFileSync(new URL(`./out/s-${s}.png`, import.meta.url), cv.toBuffer('image/png')); }
 else if (a[2] === 'dur') console.log(ST.map(x => x.toFixed(1)).join(' '));
-else if (a[2] === 'frames') { for (let k = 0; k < Math.round(ST.at(-1) * FPS); k++) { frame(k / FPS); const b = Buffer.from(cv.data()); let off2 = 0; while (off2 < b.length) { try { off2 += fs.writeSync(1, b, off2, b.length - off2); } catch (e) { if (e.code !== 'EAGAIN') throw e; } } } }
+else if (a[2] === 'frames') { const END = a[3] ? +a[3] : ST.at(-1); for (let k = 0; k < Math.round(END * FPS); k++) { frame(k / FPS); const b = Buffer.from(cv.data()); let off2 = 0; while (off2 < b.length) { try { off2 += fs.writeSync(1, b, off2, b.length - off2); } catch (e) { if (e.code !== 'EAGAIN') throw e; } } } }
