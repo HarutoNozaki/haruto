@@ -26,6 +26,13 @@ YouTubeチャンネルの動画を作り、Metricoolで自動投稿する。
 |---|---|---|---|
 | 12/6 12:00 | 中学 第1話 旧石器時代 Part1 人類はどこから来た？（4:27） | 332033131177132630 | 1i2l4zEcE32oqjjLaGwIHVeP4WSPuhiVI / 1P_E3onm2lxRssPMG7UK-Pm8f3clxe50w |
 | 12/6 17:00 | 高校 第1話 旧石器時代 Part1 日本列島に人はいつ来た？（4:21） | 5374302122734405092 | 1_IYQoPyD980WPEwwlfhVOz6OTnFXhZ_a / 1KLJFR51eopJY1DLfAlXv64goenx1FG8H |
+- **ショート（12/6 ユーザー「ショートも時間で自動投稿」）**: 1話2本。中学 13:00・19:00、高校 18:00・20:00（本編の字幕なし版 nocap.mp4 から mkshort、見本 rekishi01/out/shorts/s1.json）。
+| 公開 | ショート | uuid | Drive |
+|---|---|---|---|
+| 12/6 13:00 | 中学1 ご先祖さまはアフリカ出身！？ | -4312115381112584778 | 1vVd1zB0hcbQMFkHmXa3xb3teiT7yGiEY |
+| 12/6 19:00 | 中学1 日本に旧石器時代はなかった！？ | -6478997426769082536 | 1QwstWBD6iqq-PSzk0-ztodrAAAJQLlBS |
+| 12/6 18:00 | 高校1 日本は大陸と陸つづきだった！？ | 2480546602270148298 | 1ABVhql8JibOWg28wfOpD74Sy0nFj9dKe |
+| 12/6 20:00 | 高校1 沖縄で見つかった大昔の人骨！？ | 6024659009555746189 | 1qvzDzuBuMN5hBEs7AKjX49e3P8bFc1qg |
 - 次回: 中学 第2話＝四大文明（第1話の次回予告どおり）、高校 第2話＝縄文文化。
 
 ## ユーザーへの返信
