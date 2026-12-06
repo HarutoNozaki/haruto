@@ -37,6 +37,8 @@ export const SPEC = {
   shinjin: { r: 58, sh: -176, leg: 70, bw: 46, top: '#b8895a', hair: 'bun', arm: 86 },
   shinjin2: { r: 58, sh: -178, leg: 72, bw: 48, top: '#a07850', hair: 'bowl', arm: 88 },
   aizawa: { r: 58, sh: -176, leg: 70, bw: 46, top: '#5a6a4a', hair: 'bowl', arm: 86 },
+  oni: { r: 62, sh: -190, leg: 74, bw: 56, top: '#f2c230', hair: 'oni', arm: 96, skin: '#e2574a' },
+  oniB: { r: 62, sh: -190, leg: 74, bw: 56, top: '#f2c230', hair: 'oni', arm: 96, skin: '#4a8ad0' },
   hanzo: { r: 60, sh: -182, leg: 70, bw: 50, top: '#3a3f4a', hair: 'chon', arm: 88 },
 };
 export const POSE = {
@@ -88,6 +90,7 @@ const HAIR = {
     c.save(); c.beginPath(); c.arc(0, 0, r, 0, TAU); c.clip(); shape([[-1.1 * r, 0.25 * r], [-1.1 * r, -1.2 * r], [1.1 * r, -1.2 * r], [1.1 * r, -0.42 * r], [0.7 * r, -0.5 * r], [0.45 * r, -0.36 * r], [0.15 * r, -0.5 * r], [-0.2 * r, -0.38 * r], [-0.5 * r, -0.2 * r], [-0.62 * r, 0.25 * r]], '#2b2b2b', { stroke: null }); c.restore();
     arc(0, 0, r, Math.PI * 0.62, Math.PI * 1.9, { w: 1.0 }); curve([[-0.98 * r, -0.38 * r], [0, -0.62 * r], [0.95 * r, -0.4 * r]], { w: 4.2, color: INK }); curve([[-0.98 * r, -0.38 * r], [0, -0.62 * r], [0.95 * r, -0.4 * r]], { w: 3.0, color: '#f4f4f4' });
     const sw = Math.sin(t * 7) * 0.1 * r; shape([[-0.98 * r, -0.42 * r], [-1.4 * r, -0.5 * r + sw], [-1.35 * r, -0.28 * r + sw], [-0.98 * r, -0.32 * r]], '#f4f4f4', { w: 0.8 }); },
+  oni: (r) => { HAIR.spiky(r); [-1, 1].forEach(k => shape([[k * 0.32 * r, -0.9 * r], [k * 0.5 * r, -1.55 * r], [k * 0.62 * r, -0.82 * r]], '#f3e6c0', { w: 1 })); },
   bowl: (r) => shape([[-1.02 * r, 0.3 * r], [-1.05 * r, -0.4 * r], [-0.7 * r, -0.95 * r], [0, -1.1 * r], [0.75 * r, -0.9 * r], [1.04 * r, -0.3 * r], [0.95 * r, -0.22 * r], [-0.3 * r, -0.26 * r], [-0.5 * r, 0.3 * r]], '#7a4a2a', { smooth: true, w: 1 }),
   spiky: (r) => shape([[-1.0 * r, 0.2 * r], [-1.1 * r, -0.4 * r], [-0.85 * r, -0.95 * r], [-0.45 * r, -1.2 * r], [-0.2 * r, -0.98 * r], [0.15 * r, -1.2 * r], [0.35 * r, -0.95 * r], [0.75 * r, -1.0 * r], [0.8 * r, -0.7 * r], [1.03 * r, -0.45 * r], [0.6 * r, -0.4 * r], [0.2 * r, -0.5 * r], [-0.2 * r, -0.35 * r], [-0.45 * r, 0.0 * r], [-0.6 * r, 0.25 * r]], '#2e2a26', { w: 1 }),
   buns: (r) => { E(-0.55 * r, -0.98 * r, 0.3 * r, 0.27 * r, '#5a3420'); E(0.38 * r, -1.05 * r, 0.3 * r, 0.27 * r, '#5a3420');
@@ -146,7 +149,7 @@ export function person(x, y, sp, o = {}) {
   if (o.basket) { const bx = -bw * 0.85, by = top + (bot - top) * 0.7; shape([[bx - 22, by], [bx + 20, by], [bx + 16, by + 38], [bx - 18, by + 38]], '#c9a15b', { w: 0.8 }); if (o.basket > 0) shape([[bx - 3, by], [bx - 12, by - 20], [bx + 5, by - 23], [bx + 3, by]], '#9fb7c9', { w: 0.7 }); }
   c.save(); c.translate(0, top); c.rotate(o.tilt ?? 0); c.translate(4, -r * 0.82);
   const headP = () => { c.beginPath(); c.arc(0, 0, r, 0, TAU); };
-  headP(); c.fillStyle = '#ffffff'; c.fill(); shadeClip(headP, 0.2 * r, -0.05 * r, 0.93 * r); headP(); c.lineWidth = 4.6 / (G.sc * G.camz) * Math.pow(G.camz, 0.45); c.strokeStyle = INK; c.stroke();
+  headP(); c.fillStyle = S.skin ?? '#ffffff'; c.fill(); shadeClip(headP, 0.2 * r, -0.05 * r, 0.93 * r); headP(); c.lineWidth = 4.6 / (G.sc * G.camz) * Math.pow(G.camz, 0.45); c.strokeStyle = INK; c.stroke();
   const fc = o.face || {}; face(r, fc, o.blink ?? (((t + (o.seed ?? 0)) % 3.3) < 0.11), t); HAIR[S.hair](r, t);
   if (o.exclaim) { c.save(); c.scale(f, 1); exclaim(0, -1.45 * r, o.exclaim); c.restore(); }
   if (o.notes) { c.save(); c.scale(f, 1); for (let k = 0; k < 3; k++) { const ph = (t * 0.7 + k / 3) % 1; note(f * (0.9 * r + ph * 60), -0.8 * r - ph * 100, ph, Math.sin(t * 3 + k) * 0.3); } c.restore(); }
