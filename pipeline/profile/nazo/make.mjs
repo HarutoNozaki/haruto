@@ -11,13 +11,16 @@ function loupe(c, x, y, r) { c.save(); c.globalAlpha = 0.25; E(x, y, r, r, '#bfe
   c.save(); c.strokeStyle = '#f6d24a'; c.lineWidth = r * 0.12; c.beginPath(); c.arc(x, y, r, 0, 7); c.stroke(); c.restore(); }
 // ---------- アイコン ----------
 { const S = 800, cv = createCanvas(S, S), c = cv.getContext('2d'); G.ctx = c; night(c, S, S);
-  E(610, 170, 90, 90, '#fff4c2', { stroke: null });
-  shape([[60, 800], [300, 470], [540, 800]], '#d9a84e', { w: 1.2 }); shape([[300, 470], [540, 800], [420, 800]], '#b88a3a', { w: 0 });
-  person(560, 780, 'ninja', { s: 1.3, f: -1, face: { eyes: 'happy', mouth: 'open' }, pose: { armF: [2.2, 2.6] } });
-  loupe(c, 330, 330, 150);
-  text(c, '？', 330, 335, { size: 210, color: '#ffffff', ow: 0 });
+  E(200, 170, 70, 70, '#fff4c2', { stroke: null });
+  shape([[380, 800], [600, 470], [820, 800]], '#d9a84e', { w: 1.2 }); shape([[600, 470], [820, 800], [700, 800]], '#b88a3a', { w: 0 });
+  person(250, 790, 'ninja', { s: 1.5, f: 1, face: { eyes: 'happy', mouth: 'open', look: [1, -0.6] }, pose: { armF: [2.3, 2.6], armB: [-0.2, -0.1] }, propFront: h => {
+    const [hx, hy] = h.front, r = 85, lx = hx + 85, ly = hy - 105;
+    c.save(); c.lineCap = 'round'; c.strokeStyle = '#1b1b1b'; c.lineWidth = 26; c.beginPath(); c.moveTo(hx, hy); c.lineTo(lx - r * 0.7, ly + r * 0.7); c.stroke(); c.strokeStyle = '#8a5a32'; c.lineWidth = 18; c.stroke(); c.restore();
+    c.save(); c.globalAlpha = 0.85; c.fillStyle = '#46507a'; c.beginPath(); c.arc(lx, ly, r, 0, 7); c.fill(); c.restore();
+    c.save(); c.strokeStyle = '#f6d24a'; c.lineWidth = 15; c.beginPath(); c.arc(lx, ly, r, 0, 7); c.stroke(); c.restore();
+    text(c, '？', lx, ly + 4, { size: 115, color: '#ffffff', ow: 0 }); } });
   fs.writeFileSync(new URL('./icon.png', import.meta.url), cv.toBuffer('image/png'));
-  const r = createCanvas(S, S), rc = r.getContext('2d'); rc.beginPath(); rc.arc(S / 2, S / 2, S / 2, 0, 7); rc.clip(); rc.drawImage(cv, 0, 0); fs.writeFileSync('/tmp/nazo_icon_round.png', r.toBuffer('image/png')); }
+  const rr = createCanvas(S, S), rc = rr.getContext('2d'); rc.beginPath(); rc.arc(S / 2, S / 2, S / 2, 0, 7); rc.clip(); rc.drawImage(cv, 0, 0); fs.writeFileSync('/tmp/nazo_icon_round.png', rr.toBuffer('image/png')); }
 // ---------- バナー（中央 1546x423 が全端末で見える）----------
 { const W = 2560, H = 1440, cv = createCanvas(W, H), c = cv.getContext('2d'); G.ctx = c; night(c, W, H);
   E(1960, 560, 70, 70, '#fff4c2', { stroke: null });
