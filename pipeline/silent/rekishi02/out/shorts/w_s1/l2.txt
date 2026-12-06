@@ -1,0 +1,2 @@
+file '/home/user/haruto/pipeline/silent/rekishi02/out/shorts/w_s1/body.mp4'
+file '/home/user/haruto/pipeline/silent/rekishi02/out/shorts/w_s1/outro.mp4'

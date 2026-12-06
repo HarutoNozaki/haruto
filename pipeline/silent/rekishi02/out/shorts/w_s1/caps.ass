@@ -1,0 +1,20 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Zen Maru Gothic,64,&H00FFFFFF,&H00FFFFFF,&H002A2B2B,&H00000000,-1,0,0,0,100,100,0,0,1,9,0,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:04.70,0:00:06.50,Cap,,0,0,0,,{\pos(540,1280)}つぎは、メソポタミア文明。
+Dialogue: 0,0:00:06.51,0:00:09.16,Cap,,0,0,0,,{\pos(540,1280)}チグリス川とユーフ\Nラテス川のあいだで、
+Dialogue: 0,0:00:09.17,0:00:11.12,Cap,,0,0,0,,{\pos(540,1280)}たくさんの都市\Nが生まれたよ。
+Dialogue: 0,0:00:11.42,0:00:14.19,Cap,,0,0,0,,{\pos(540,1280)}粘土の板に、\N先のとがった棒で刻んだ、
+Dialogue: 0,0:00:14.20,0:00:16.37,Cap,,0,0,0,,{\pos(540,1280)}くさび形文字が\N使われたんだ。
+Dialogue: 0,0:00:16.67,0:00:19.74,Cap,,0,0,0,,{\pos(540,1280)}月の満ち欠けをもとにした、\N太陰暦や、
+Dialogue: 0,0:00:19.75,0:00:21.62,Cap,,0,0,0,,{\pos(540,1280)}60を区切りに数える、
+Dialogue: 0,0:00:21.63,0:00:23.86,Cap,,0,0,0,,{\pos(540,1280)}60進法も考えだされたよ。
+Dialogue: 0,0:00:24.16,0:00:27.88,Cap,,0,0,0,,{\pos(540,1280)}1時間が60分なのは、\Nここから来ているのだ！

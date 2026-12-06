@@ -1,10 +1,11 @@
-// 鬼の正体 1920x1080（ずんだもん×雨晴はう 掛け合い）
+// 浦島太郎の本当の結末 1920x1080（ずんだもん×冥鳴ひまり 掛け合い）
 import fs from 'node:fs';
-import { createCanvas, text, G, INK, TAU, clamp, lerp, prog, ease, easeOut, easeBack, shape, E, L, curve, arc, sparkle, exclaim } from '../urashima2/toon.mjs';
+import { createCanvas, text, G, INK, TAU, clamp, lerp, prog, ease, easeOut, easeBack, shape, E, L, curve, arc, sparkle, exclaim, puff } from '../urashima2/toon.mjs';
+import { turtle } from '../urashima2/eli.mjs';
 import { person, POSE } from '../urashima2/eli.mjs';
 import { paper } from '../orochi/art.mjs';
-import { nightTown, castle, oldDoc, mountains, speedBg } from '../ninja/art.mjs';
-import { furnace, sword } from '../orochi/art.mjs';
+import { beach } from '../urashima2/bg.mjs';
+import { palaceIn, newVillage } from '../urashima2/sea.mjs';
 G.clean = true;
 const W = 1920, H = 1080, FPS = 30, GR = 900;
 const cv = createCanvas(W, H);
@@ -20,86 +21,78 @@ const off = (sc, k) => NARR.filter(n => n.scene === sc)[k]?.off ?? 99;
 const pull = (u, x0, i) => POSE.walk(u * 5 + i, 0.8);
 const card = (x, y, w, h, k, col = '#fffaf0') => { const c = G.ctx; c.save(); c.translate(x, y); c.scale(easeBack(k), easeBack(k)); shape([[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]], col, { w: 1 }); c.restore(); };
 // ---------- scenes ----------
-const ONI = (x, y, s, o = {}) => person(x, y, o.blue ? 'oniB' : 'oni', { s, f: o.f ?? 1, seed: o.seed ?? 0, pose: o.pose, face: o.face ?? { eyes: 'mean', brows: 'angry', mouth: 'open' }, propFront: o.club === false ? undefined : (h => kanabo(h.front[0], h.front[1], 1)) });
-const kanabo = (x, y, s) => { const c = G.ctx; c.save(); c.translate(x, y); c.rotate(0.75); c.scale(s, s); shape([[-12, 40], [12, 40], [22, -200], [-22, -200]], '#4a4a52', { w: 1 }); for (let k = 0; k < 5; k++) for (const d of [-1, 1]) E(d * 20, -30 - k * 38, 6, 6, '#c9c9d2', { w: 0.6 }); c.restore(); };
-const tora = (x, y, w, h) => { shape([[x - w / 2, y - h / 2], [x + w / 2, y - h / 2], [x + w / 2, y + h / 2], [x - w / 2, y + h / 2]], '#f2c230', { w: 1 }); for (let k = 0; k < 4; k++) L([x - w / 2 + 20 + k * w / 4, y - h / 2], [x - w / 2 + 40 + k * w / 4, y + h / 2], { w: 2.2, color: '#2a2220' }); };
-const compass = (u) => { const c = G.ctx, Z12 = '子丑寅卯辰巳午未申酉戌亥'; E(960, 560, 330, 330, '#fff6df', { w: 1.2 }); for (let k = 0; k < 12; k++) { const an = -Math.PI / 2 + k * TAU / 12; const hl = (k === 1 || k === 2) && u > 3; text(c, Z12[k], 960 + Math.cos(an) * 260, 560 + Math.sin(an) * 260, { size: hl ? 84 : 62, color: hl ? '#e2483d' : '#2a2220', ow: 0 }); }
-  text(c, '北', 960, 150, { size: 56, color: '#ffffff', ow: 10 }); text(c, '南', 960, 975, { size: 56, color: '#ffffff', ow: 10 }); text(c, '東', 1340, 560, { size: 56, color: '#ffffff', ow: 10 }); text(c, '西', 580, 560, { size: 56, color: '#ffffff', ow: 10 });
-  if (u > 3) { c.save(); c.strokeStyle = '#e2483d'; c.lineWidth = 12; c.beginPath(); c.moveTo(960, 560); c.lineTo(960 + 200, 560 - 200); c.stroke(); c.restore(); } };
-const fog = (t, a = 0.5) => { const c = G.ctx; c.save(); for (let k = 0; k < 7; k++) { c.globalAlpha = a * (0.4 + 0.3 * Math.sin(t * 0.8 + k)); E(((k * 330 + t * 40) % 2400) - 200, 620 + (k % 3) * 90, 360, 90, '#6a3a8a', { stroke: null }); } c.restore(); };
+const box = (x, y, s, open = 0) => { const c = G.ctx; c.save(); c.translate(x, y); c.scale(s, s); shape([[-70, 0], [70, 0], [70, -80], [-70, -80]], '#1a1a1a', { w: 1 }); L([-70, -40], [70, -40], { w: 0.8, color: '#d9443a' }); L([0, 0], [0, -80], { w: 0.8, color: '#d9443a' }); c.save(); c.translate(-75, -80); c.rotate(-open * 1.2); shape([[0, 0], [150, 0], [150, -26], [0, -26]], '#1a1a1a', { w: 1 }); L([75, 0], [75, -26], { w: 0.8, color: '#d9443a' }); c.restore(); c.restore(); };
+const smoke = (x, y, u, a, s = 1) => { const k = prog(u, a, a + 3); if (k <= 0) return; for (let q = 0; q < 7; q++) { const kk = clamp(k * 1.4 - q * 0.08, 0, 1); if (kk <= 0) continue; puff(x + Math.sin(q * 2.1 + u) * 60 * s, y - kk * 420 * s - q * 30 * s, (60 + q * 14) * s * kk, 0.85 * (1 - k * 0.5)); } };
+const crane = (x, y, s, t) => { const c = G.ctx, fl = Math.sin(t * 6) * 0.5; c.save(); c.translate(x, y); c.scale(s, s); E(0, 0, 90, 34, '#ffffff', { w: 1 }); for (const d of [-1, 1]) shape([[-30, -10], [40, -10], [10 + d * 0, -10 - 130 * Math.cos(fl) * 1]], '#ffffff', { w: 1 });
+  shape([[-40, -10], [20, -10], [-10, -130 * Math.cos(fl)]], '#f4f4f4', { w: 1 }); L([80, -10], [170, -60], { w: 1.4 }); E(178, -64, 14, 12, '#ffffff', { w: 1 }); E(180, -74, 7, 5, '#e2302a', { stroke: null }); L([190, -62], [235, -55], { w: 1, color: '#d9a441' }); L([-80, 10], [-190, 30], { w: 1 }); L([-80, 14], [-190, 40], { w: 1 }); c.restore(); };
+const sky = (t, gold) => { const c = G.ctx; const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, gold ? '#f7b24a' : '#7fc6ee'); g.addColorStop(1, gold ? '#fde9b0' : '#d8f0fb'); c.fillStyle = g; c.fillRect(-800, -800, W + 1600, 2000); for (let q = 0; q < 5; q++) { const x = ((q * 470 + t * 30) % 2400) - 200; puff(x, 200 + (q % 3) * 220, 70, 0.9); puff(x + 70, 200 + (q % 3) * 220, 55, 0.9); } };
+const book = (x, y, s, title, col = '#7a3a2a') => { const c = G.ctx; c.save(); c.translate(x, y); c.scale(s, s); shape([[-110, -150], [110, -150], [110, 150], [-110, 150]], col, { w: 1 }); shape([[-70, -120], [70, -120], [70, 110], [-70, 110]], '#f6ecd2', { w: 0.6 }); { const n = [...title].length, st = Math.min(46, 210 / n), sz = Math.min(40, st * 0.9); [...title].forEach((ch, i) => text(c, ch, 0, -100 + st / 2 + i * st, { size: sz, color: '#2a2220', ow: 0 })); } c.restore(); };
 const SC = [
-  [(u, t) => { // 0 つかみ：夜の山に赤鬼と青鬼
-    const L1 = off(0, 1); cam(960, 540, 1.0 + u * 0.01, () => { nightTown(t, { moon: [1600, 180] }); fog(t, 0.4);
-      ONI(700, 1000, 1.7, { pose: { armF: [2.4, 0.4], armB: [-1.2, -1.8] } }); ONI(1260, 1000, 1.55, { blue: true, f: -1, seed: 2, pose: { armF: [2.2, 0.6], armB: [-1.0, -2.0] } }); }, shakeAt(u, [0.5]));
-    pop('鬼の正体は？', 960, 160, u, 0.4, 99, { size: 150, color: '#ffd23f', ow: 22, outline: '#1a1030' }); if (u > L1) stamp('見えないもの！？', 1350, 450, u, L1 + 4.6, { size: 84 }); }],
+  [(u, t) => { // 0 つかみ：玉手箱の煙
+    const L1 = off(0, 1); cam(960, 540, 1.0, () => { beach(t, { tod: 'day' }); person(820, 960, u > 6 ? 'old' : 'taro', { s: 1.4, f: 1, face: u > 6 ? { eyes: 'wide', mouth: 'o', sweat: true } : { eyes: 'happy', mouth: 'smile' } }); box(1060, 960, 1.1, prog(u, 3.5, 4.2)); smoke(1060, 880, u, 4.0, 1.0); });
+    pop('浦島太郎の本当の結末は？', 960, 150, u, 0.4, 99, { size: 110, color: '#ffd23f', ow: 20, outline: '#1a3050' }); if (u > L1) stamp('つづきがある！', 1450, 450, u, L1 + 5.4, { size: 84 }); }],
   [(u, t) => { // 1 3つのなぞ
     paper(t, '3つのなぞ'); const c = G.ctx;
-    [[420, '名前', 0.4], [960, 'すがた', 1.2], [1500, '正体', 2.0]].forEach(([x, l, a], i) => { const k = prog(u, a, a + 0.4); if (k <= 0) return; card(x, 560, 440, 500, k);
-      if (k < 1) return; if (i === 0) text(c, '隠', x, 600, { size: 200, color: '#2a2220', ow: 0 }); if (i === 1) ONI(x, 760, 0.9, { club: false, face: { eyes: 'normal', mouth: 'smile' } }); if (i === 2) text(c, '？', x, 600, { size: 220, color: '#e2483d', ow: 0 });
-      text(c, l, x, 380, { size: 64, color: '#2a2220', ow: 0 }); }); }],
-  [(u, t) => { // 2 名前：隠（おん）
-    const L1 = off(2, 1); paper(t, '名前のなぞ'); const c = G.ctx; oldDoc(640, 560, 1.15, '');
-    pop('和名類聚抄', 640, 400, u, 1.2, 99, { size: 72, color: '#2a2220', ow: 0 }); pop('平安時代の辞書', 640, 520, u, 2.0, 99, { size: 50, color: '#7a5a3a', ow: 0 });
-    pop('隠（おん）', 1400, 400, u, 5.0, 99, { size: 110, color: '#ffffff', ow: 0, box: '#3a2a5a' }); pop('↓', 1400, 540, u, 6.5, 99, { size: 90, color: '#e2483d', ow: 0 }); pop('おに', 1400, 680, u, 7.2, 99, { size: 130, color: '#e2483d', ow: 0 });
-    if (u > L1) pop('かくれて見えないもの', 960, 900, u, L1 + 0.5, 99, { size: 64, color: '#ffffff', ow: 0, box: '#b8322c' }); }],
-  [(u, t) => { // 3 見えないこわいもの
-    const L1 = off(3, 1); cam(960, 540, 1.0, () => { nightTown(t, {}); fog(t, 0.7);
-      person(640, 960, 'vil1', { s: 1.2, f: 1, face: { eyes: 'scared', mouth: 'open', sweat: true }, pose: POSE.walk(Math.sin(t * 9), 0.15) }); person(900, 960, 'vil2', { s: 1.15, f: 1, seed: 3, face: { eyes: 'scared', mouth: 'o', sweat: true } });
-      const c = G.ctx; c.save(); c.globalAlpha = 0.35 + 0.15 * Math.sin(t * 3); ONI(1450, 980, 1.6, { club: false, face: { eyes: 'mean', mouth: 'smile' } }); c.restore(); });
-    pop('はやり病・災い', 960, 170, u, 1.2, 99, { size: 90, color: '#ffffff', ow: 16 }); pop('＝ 鬼の仕業？', 960, 300, u, 4.0, 99, { size: 72, color: '#ffd23f', ow: 14 });
-    if (u > L1) pop('えっ！？', 1500, 500, u, L1 + 0.1, 99, { size: 110, color: '#3f9a3a', ow: 14, outline: '#ffffff' }); }],
-  [(u, t) => { // 4 方角：鬼門
-    const L1 = off(4, 1); speedBg(t, '#3a2a5a', '#0b0820'); const c = G.ctx;
-    if (u < L1) { ONI(960, 1000, 1.9, { club: false, face: { eyes: 'normal', mouth: 'smile' } }); pop('角と虎のパンツ、なぜ？', 960, 160, u, 0.4, 99, { size: 90, color: '#ffffff', ow: 16 }); return; }
-    compass(u - L1); pop('北東 ＝ 丑寅（うしとら）', 1480, 250, u, L1 + 3.5, 99, { size: 54, color: '#ffffff', ow: 0, box: '#b8322c' }); stamp('鬼門', 1500, 760, u, L1 + 6.4, { size: 110 }); }],
-  [(u, t) => { // 5 牛の角＋虎の皮
-    const L1 = off(5, 1); speedBg(t, '#8a1020', '#200408'); const c = G.ctx;
-    ONI(960, 1010, 2.1, { club: false, face: { eyes: 'happy', mouth: 'smile' } });
-    pop('丑（うし）→ 牛の角', 470, 330, u, 1.0, 99, { size: 64, color: '#ffffff', ow: 0, box: '#5a3d26' }); pop('寅（とら）→ 虎の皮', 1450, 640, u, 3.6, 99, { size: 64, color: '#2a2220', ow: 0, box: '#f2c230' });
-    if (u > 3.6) tora(1450, 780, 260, 90);
-    if (u > L1) pop('なぞなぞみたい！', 960, 160, u, L1 + 0.1, 99, { size: 90, color: '#3f9a3a', ow: 14, outline: '#ffffff' }); }],
-  [(u, t) => { // 6 鬼に金棒
-    speedBg(t, '#1a4f9a', '#050f26'); const c = G.ctx;
-    ONI(760, 1010, 2.0, { pose: { armF: [2.5, 0.2], armB: [-1.0, -2.2] } }); for (let k = 0; k < 6; k++) { const an = k * TAU / 6 + t; sparkle(1100 + Math.cos(an) * 160, 420 + Math.sin(an) * 120, 18, '#ffd23f'); }
-    pop('金棒 ＝ 鉄の棒', 1420, 320, u, 0.8, 99, { size: 72, color: '#ffffff', ow: 0, box: '#4a4a52' }); stamp('鬼に金棒', 1420, 620, u, 4.0, { size: 100 }); pop('強い者がさらに強くなる', 1420, 830, u, 5.0, 99, { size: 52, color: '#ffffff', ow: 12 }); }],
-  [(u, t) => { // 7 説①：山でくらす人たち
-    const L1 = off(7, 1); cam(960, 560, 1.0, () => { mountains(t, { dusk: true }); });
-    if (u < L1) { pop('正体は？', 960, 300, u, 0.4, 99, { size: 140, color: '#ffffff', ow: 20 }); return; }
-    pop('説①', 300, 160, u, L1 + 0.2, 99, { size: 90, color: '#ffffff', ow: 0, box: '#b8322c' }); pop('都から遠い山でくらす人たち', 1080, 160, u, L1 + 2.5, 99, { size: 66, color: '#ffffff', ow: 14 });
-    for (const [x, d] of [[760, 0], [1160, 0.5]]) { const k = prog(u, L1 + 3 + d, L1 + 3.6 + d); if (k > 0) person(x, 990, d ? 'daida' : 'jomon2', { s: 1.1 * easeBack(k), seed: d * 4, face: { eyes: 'normal', mouth: 'flat' } }); } }],
-  [(u, t) => { // 8 大江山の酒呑童子
-    const L1 = off(8, 1); cam(960, 540, 1.0, () => { mountains(t, { dusk: true }); ONI(1350, 1000, 1.5, { pose: { armF: [2.4, 0.4] }, face: { eyes: 'happy', mouth: 'open' } }); ONI(1650, 1000, 1.2, { blue: true, seed: 3, club: false, face: { eyes: 'happy', mouth: 'smile' } });
-      person(500, 1000, 'lord', { s: 1.3, f: 1, pose: { armF: [2.6, 0.3] }, face: { eyes: 'mean', brows: 'determined' }, propFront: h => sword(h.front[0], h.front[1], -0.6, 0.8) }); }, shakeAt(u, [1.0]));
-    pop('大江山（京都）', 960, 140, u, 0.6, 99, { size: 72, color: '#ffffff', ow: 0, box: '#3a2a5a' }); pop('酒呑童子', 1400, 330, u, 2.0, 99, { size: 70, color: '#ffffff', ow: 0, box: '#b8322c' }); pop('源頼光', 500, 420, u, 4.0, 99, { size: 64, color: '#ffffff', ow: 0, box: '#3d5f8f' });
-    if (u > L1) pop('山にこもる強い集団？', 960, 260, u, L1 + 1.5, 99, { size: 64, color: '#ffd23f', ow: 14 }); }],
-  [(u, t) => { // 9 説②：鉄を作る人たち
-    const L1 = off(9, 1), L2 = off(9, 2); const c = G.ctx; c.fillStyle = '#2a1a14'; c.fillRect(0, 0, W, H);
-    { const g = c.createRadialGradient(1100, 700, 50, 1100, 700, 900); g.addColorStop(0, `rgba(255,120,40,${0.55 + 0.1 * Math.sin(t * 9)})`); g.addColorStop(1, 'rgba(255,120,40,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H); }
-    furnace(1150, 900, 1.3, t); person(620, 1000, 'smith', { s: 1.4, f: 1, face: { eyes: 'normal', mouth: 'flat', sweat: true }, pose: { armF: [1.6, 0.3] } });
-    pop('説②', 300, 160, u, 0.2, 99, { size: 90, color: '#ffffff', ow: 0, box: '#b8322c' }); pop('たたら製鉄', 1050, 160, u, 1.2, 99, { size: 80, color: '#ffffff', ow: 16 });
-    if (u > L1) { pop('赤い顔', 620, 430, u, L1 + 0.6, 99, { size: 64, color: '#ffffff', ow: 0, box: '#e2574a' }); pop('鉄の道具', 1500, 430, u, L1 + 2.4, 99, { size: 64, color: '#ffffff', ow: 0, box: '#4a4a52' }); pop('＝ 赤鬼と金棒？', 1050, 300, u, L1 + 4.4, 99, { size: 72, color: '#ffd23f', ow: 14 }); }
-    if (u > L2) pop('ヤマタノオロチ回にも鉄！', 960, 560, u, L2 + 0.1, 99, { size: 70, color: '#3f9a3a', ow: 14, outline: '#ffffff' }); }],
-  [(u, t) => { // 10 こぶとりじいさん：おどりが好きな鬼
-    const L1 = off(10, 1), L2 = off(10, 2); cam(960, 540, 1.0, () => { nightTown(t, { moon: [400, 180] });
-      person(960, 1000, 'old', { s: 1.4, pose: { ...POSE.walk(t * 6, 0.6), armF: [2.6 + Math.sin(t * 8) * 0.4, 0.4], armB: [-2.4 - Math.sin(t * 8) * 0.4, -0.4] }, face: { eyes: 'happy', mouth: 'open' } });
-      ONI(450, 1000, 1.4, { club: false, pose: { armF: [1.4 + Math.sin(t * 10) * 0.3, 1.2], armB: [-1.4, -1.2] }, face: { eyes: 'happy', mouth: 'open' } }); ONI(1450, 1000, 1.35, { blue: true, f: -1, seed: 2, club: false, pose: { armF: [1.4 + Math.cos(t * 10) * 0.3, 1.2] }, face: { eyes: 'happy', mouth: 'open' } });
-      for (let k = 0; k < 4; k++) text(G.ctx, '♪', 700 + k * 180, 380 + Math.sin(t * 4 + k) * 30, { size: 70, color: '#ffd23f', ow: 10 }); });
-    pop('宇治拾遺物語（鎌倉時代）', 960, 150, u, 1.0, 99, { size: 64, color: '#ffffff', ow: 0, box: '#3a2a5a' });
-    if (u > L1) pop('こぶとりじいさんのもと', 960, 270, u, L1 + 0.3, 99, { size: 64, color: '#ffd23f', ow: 14 }); }],
+    [[420, '一番古い話', 0.4], [960, '御伽草子の結末', 2.0], [1500, 'なぜ変わった？', 4.4]].forEach(([x, l, a], i) => { const k = prog(u, a, a + 0.4); if (k <= 0) return; card(x, 560, 460, 500, k); if (k < 1) return;
+      if (i === 0) book(x, 620, 0.9, '風土記'); if (i === 1) box(x, 720, 1.2, 0.4); if (i === 2) text(c, '？', x, 620, { size: 220, color: '#e2483d', ow: 0 }); text(c, l, x, 370, { size: 52, color: '#2a2220', ow: 0 }); }); }],
+  [(u, t) => { // 2 一番古いお話：奈良時代の本
+    const L1 = off(2, 1), L2 = off(2, 2); paper(t, '一番古いお話'); const c = G.ctx;
+    [[420, '日本書紀', 2.6, '#7a3a2a'], [960, '万葉集', 3.6, '#2a5a7a'], [1500, '丹後国風土記', 4.6, '#3a6a3a']].forEach(([x, l, a, col]) => { const k = prog(u, a, a + 0.4); if (k <= 0) return; book(x, 560, easeBack(k) * (l.length > 4 ? 0.95 : 1.1), l, col); });
+    pop('奈良時代', 960, 230, u, 1.6, 99, { size: 66, color: '#ffffff', ow: 0, box: '#b8322c' }); if (u > L1) { pop('約1300年前', 520, 880, u, L1 + 0.4, 99, { size: 60, color: '#ffffff', ow: 0, box: '#3a2a5a' }); pop('名前は「浦嶋子」', 1400, 880, u, L1 + 3.4, 99, { size: 60, color: '#ffffff', ow: 0, box: '#1a3050' }); }
+    if (u > L2) pop('1300年も前！？', 960, 740, u, L2 + 0.1, 99, { size: 80, color: '#3f9a3a', ow: 14, outline: '#ffffff' }); }],
+  [(u, t) => { // 3 風土記：五色の亀 → 女性 → とこよのくに
+    const L1 = off(3, 1), L2 = off(3, 2); cam(960, 540, 1.0, () => { beach(t, { tod: 'day' }); person(560, 960, 'taro', { s: 1.3, f: 1, face: { eyes: u > 3.5 ? 'wide' : 'happy', mouth: u > 3.5 ? 'o' : 'smile' } });
+      const k = prog(u, 3.0, 4.0); const c = G.ctx; if (k < 1) { c.save(); c.globalAlpha = 1 - k; turtle(1100, 960, { s: 0.9, f: -1, face: { eyes: 'happy', mouth: 'smile' } }); c.restore(); for (let q = 0; q < 5; q++) sparkle(1000 + q * 50, 860 - (q % 2) * 40, 14, ['#e2483d', '#3f9a3a', '#f6d24a', '#3d6fbf', '#ffffff'][q]); }
+      if (k > 0) { c.save(); c.globalAlpha = k; person(1100, 960, 'hime', { s: 1.3, f: -1, face: { eyes: 'happy', mouth: 'smile' } }); c.restore(); } });
+    pop('五色の亀', 1100, 300, u, 1.4, 99, { size: 66, color: '#ffffff', ow: 0, box: '#3a6a3a' }); pop('→ 美しい女性に', 1100, 420, u, 3.8, 99, { size: 56, color: '#ffd23f', ow: 12 });
+    if (u > L1) pop('とこよのくに', 600, 300, u, L1 + 2.6, 99, { size: 72, color: '#ffffff', ow: 0, box: '#6a3a8a' }); if (u > L2) pop('竜宮城じゃない！', 960, 150, u, L2 + 0.1, 99, { size: 84, color: '#3f9a3a', ow: 14, outline: '#ffffff' }); }],
+  [(u, t) => { // 4 300年たっていた → 箱をあける → 若いすがたが空へ
+    const L1 = off(4, 1); cam(960, 540, 1.0, () => { beach(t, { tod: 'dusk', village: true }); newVillage(t, {}); const old = u > L1 + 3.5;
+      person(820, 960, old ? 'old' : 'taro', { s: 1.4, f: 1, face: old ? { eyes: 'tired', mouth: 'o' } : { eyes: 'wide', mouth: 'o', sweat: u > 4 } }); box(1060, 960, 1.0, prog(u, L1 + 1.5, L1 + 2.2)); smoke(1060, 880, u, L1 + 2.0, 1.0);
+      if (u > L1 + 2.5) { const c = G.ctx; c.save(); c.globalAlpha = 0.5 * (1 - prog(u, L1 + 5, L1 + 6.5)); person(1060, 800 - (u - L1 - 2.5) * 120, 'taro', { s: 1.0, face: { eyes: 'closed', mouth: 'smile' } }); c.restore(); } });
+    pop('3年 → 300年！', 960, 150, u, 4.6, 99, { size: 96, color: '#ffffff', ow: 0, box: '#b8322c' }); if (u > L1) pop('若いすがたが空へ…', 1450, 300, u, L1 + 3.4, 99, { size: 60, color: '#ffffff', ow: 12 }); }],
+  [(u, t) => { // 5 御伽草子
+    const L1 = off(5, 1); paper(t, '時代が進むと…'); const c = G.ctx; book(560, 560, 1.4, '御伽草子', '#8a2a4a');
+    pop('室町〜江戸時代', 1360, 330, u, 2.6, 99, { size: 64, color: '#ffffff', ow: 0, box: '#3a2a5a' }); if (u > L1) { pop('竜宮城', 1200, 560, u, L1 + 0.8, 99, { size: 72, color: '#ffffff', ow: 0, box: '#d9443a' }); pop('玉手箱', 1560, 560, u, L1 + 1.6, 99, { size: 72, color: '#ffffff', ow: 0, box: '#1a1a1a' }); pop('今の形に近い！', 1380, 760, u, L1 + 3.0, 99, { size: 64, color: '#ffd23f', ow: 12 }); } }],
+  [(u, t) => { // 6 助けたカメ＝お姫さま
+    const L1 = off(6, 1); cam(960, 540, 1.0, () => { palaceIn(t, {}); const k = prog(u, 2.0, 3.2); const c = G.ctx;
+      person(560, 960, 'taro', { s: 1.3, f: 1, face: { eyes: u > L1 ? 'wide' : 'happy', mouth: u > L1 ? 'o' : 'smile' } });
+      c.save(); c.globalAlpha = 1 - k; turtle(1250, 960, { s: 0.9, f: -1, face: { eyes: 'happy', mouth: 'smile' } }); c.restore(); if (k > 0) { c.save(); c.globalAlpha = k; person(1250, 960, 'hime', { s: 1.35, f: -1, face: { eyes: 'happy', mouth: 'smile' } }); c.restore(); for (let q = 0; q < 6; q++) sparkle(1250 + Math.cos(t * 2 + q) * 180, 700 + Math.sin(t * 2 + q) * 120, 16, '#ffe14d'); } });
+    pop('助けたカメ ＝ お姫さま', 960, 160, u, 2.4, 99, { size: 80, color: '#ffffff', ow: 0, box: '#d9443a' }); if (u > L1) pop('えっ！？', 600, 450, u, L1 + 0.1, 99, { size: 100, color: '#3f9a3a', ow: 14, outline: '#ffffff' }); }],
+  [(u, t) => { // 7 700年 → おじいさん
+    const L1 = off(7, 1); cam(960, 540, 1.0, () => { beach(t, { tod: 'day', village: true }); newVillage(t, {}); const old = u > L1 + 3.2;
+      person(820, 960, old ? 'old' : 'taro', { s: 1.4, f: 1, face: old ? { eyes: 'squeeze', mouth: 'open' } : { eyes: 'wide', mouth: 'o', sweat: true } }); box(1060, 960, 1.0, prog(u, L1 + 1.4, L1 + 2.0)); smoke(1060, 880, u, L1 + 1.8, 1.1); });
+    pop('竜宮城で3年', 560, 160, u, 0.8, 99, { size: 66, color: '#ffffff', ow: 0, box: '#3d6fbf' }); pop('→ ふるさとは700年！', 1300, 160, u, 4.2, 99, { size: 66, color: '#ffffff', ow: 0, box: '#b8322c' }); if (u > L1 + 3.2) stamp('おじいさんに', 1450, 450, u, L1 + 3.4, { size: 84 }); }],
+  [(u, t) => { // 8 つづき：鶴になる → カメと再会
+    const L1 = off(8, 1), L2 = off(8, 2); cam(960, 540, 1.0, () => { sky(t, false); const k = prog(u, 4.0, 6.0); const c = G.ctx;
+      if (k < 1) { c.save(); c.globalAlpha = 1 - k; person(900, 1000, 'old', { s: 1.3, face: { eyes: 'closed', mouth: 'smile' } }); c.restore(); }
+      if (k > 0) crane(lerp(900, 760, k) + Math.sin(t) * 20, lerp(800, 420, k) + Math.sin(t * 1.5) * 20, 1.4, t);
+      if (u > L1) turtle(1400, 980, { s: 1.0, f: -1, face: { eyes: 'happy', mouth: 'smile' } }); });
+    pop('つづきがある！', 960, 150, u, 0.6, 99, { size: 90, color: '#ffffff', ow: 0, box: '#b8322c' }); if (u > 4.6) pop('鶴になって空へ', 560, 280, u, 4.8, 99, { size: 64, color: '#2a2220', ow: 12, outline: '#ffffff' });
+    if (u > L1) pop('カメのお姫さまと再会', 1400, 680, u, L1 + 1.0, 99, { size: 58, color: '#ffffff', ow: 0, box: '#3a6a3a' }); if (u > L2) pop('鶴に！？', 960, 300, u, L2 + 0.1, 99, { size: 90, color: '#3f9a3a', ow: 14, outline: '#ffffff' }); }],
+  [(u, t) => { // 9 鶴は千年亀は万年 → ハッピーエンド
+    const L1 = off(9, 1), L2 = off(9, 2); cam(960, 540, 1.0, () => { sky(t, true); crane(700 + Math.sin(t) * 30, 450 + Math.sin(t * 1.3) * 20, 1.3, t); turtle(1300, 900, { s: 1.1, f: -1, face: { eyes: 'happy', mouth: 'open' } }); for (let q = 0; q < 8; q++) sparkle(960 + Math.cos(t + q) * 700, 540 + Math.sin(t * 0.7 + q) * 380, 18, '#ffffff'); });
+    pop('鶴は千年　亀は万年', 960, 160, u, 1.0, 99, { size: 80, color: '#ffffff', ow: 0, box: '#b8322c' }); pop('長生きのおめでたいしるし', 960, 290, u, 4.0, 99, { size: 56, color: '#2a2220', ow: 12, outline: '#ffffff' });
+    if (u > L1) stamp('ハッピーエンド！', 1300, 520, u, L1 + 3.6, { size: 90 }); }],
+  [(u, t) => { // 10 なぜ変わった？明治時代
+    const L1 = off(10, 1), L2 = off(10, 2); paper(t, 'なぜ変わった？'); const c = G.ctx;
+    if (u > L1) { book(560, 580, 1.3, 'むかしばなし', '#3d6fbf'); pop('明治時代', 1350, 330, u, L1 + 0.4, 99, { size: 72, color: '#ffffff', ow: 0, box: '#3a2a5a' }); pop('子ども向けの本などで', 1350, 480, u, L1 + 1.6, 99, { size: 56, color: '#2a2220', ow: 0 }); pop('おじいさんで終わる形に', 1350, 620, u, L1 + 4.4, 99, { size: 60, color: '#ffffff', ow: 0, box: '#b8322c' }); }
+    else { person(960, 940, 'old', { s: 1.6, face: { eyes: 'tired', mouth: 'flat' } }); pop('なぜ？', 960, 300, u, 0.6, 99, { size: 140, color: '#e2483d', ow: 0 }); }
+    if (u > L2) pop('約束を守る大切さ？', 1350, 800, u, L2 + 0.6, 99, { size: 60, color: '#3f9a3a', ow: 12, outline: '#ffffff' }); }],
   [(u, t) => { // 11 まとめ
-    const L1 = off(11, 1), L2 = off(11, 2); paper(t, 'まとめ　鬼の正体'); const c = G.ctx;
-    [[420, '見えない\n病・災い', 1.0], [960, '方角\n（鬼門）', 2.6], [1500, '山や鉄の\n人たち', 4.4]].forEach(([x, l, a]) => { const k = prog(u, a, a + 0.4); if (k <= 0) return; card(x, 520, 440, 380, k); if (k < 1) return; l.split('\n').forEach((r, j) => text(c, r, x, 470 + j * 90, { size: 66, color: '#2a2220', ow: 0 })); });
-    if (u > L1) stamp('昔の人の不安のすがた', 960, 830, u, L1 + 1.0, { size: 80 }); }],
+    const L1 = off(11, 1); paper(t, 'まとめ　浦島太郎の結末'); const c = G.ctx;
+    [[400, '奈良時代', '風土記など\n若いすがたが空へ', 0.6, '#3a6a3a'], [960, '室町〜江戸', '御伽草子\n鶴と亀のハッピーエンド', 2.4, '#d9443a'], [1520, '明治時代', '子ども向けの本\nおじいさんで終わる', 4.4, '#3d6fbf']].forEach(([x, h, b, a, col]) => { const k = prog(u, a, a + 0.4); if (k <= 0) return; card(x, 520, 500, 400, k); if (k < 1) return; shape([[x - 250, 345], [x + 250, 345], [x + 250, 415], [x - 250, 415]], col, { w: 0 }); text(c, h, x, 380, { size: 52, color: '#ffffff', ow: 0 }); b.split('\n').forEach((r, j) => text(c, r, x, 500 + j * 80, { size: j ? 40 : 52, color: '#2a2220', ow: 0 })); });
+    if (u > L1) stamp('本当はハッピーエンド！', 960, 850, u, L1 + 1.0, { size: 76 }); }],
   [(u, t) => { // 12 エンディング
-    const L1 = off(12, 1); speedBg(t, '#3a2a7a', '#0b0820'); ONI(640, 1000, 1.6, { club: false, pose: { armF: [2.8 + Math.sin(t * 6) * 0.3, 0.2] }, face: { eyes: 'happy', mouth: 'open' } }); ONI(1280, 1000, 1.5, { blue: true, f: -1, seed: 2, club: false, pose: { armF: [2.8 + Math.cos(t * 6) * 0.3, 0.2] }, face: { eyes: 'happy', mouth: 'open' } });
-    pop('どの説が正体だと思う？', 960, 160, u, 0.3, 99, { size: 80, color: '#ffffff', ow: 16 }); pop('コメントで教えてね！', 960, 290, u, 1.5, 99, { size: 64, color: '#ffd23f', ow: 12 });
-    if (u > L1) pop('毎日10時・16時に新しいなぞ！', 960, 440, u, L1 + 0.2, 99, { size: 60, color: '#ffffff', ow: 0, box: '#b8322c' }); }],
+    const L1 = off(12, 1); cam(960, 540, 1.0, () => { sky(t, true); person(640, 1000, 'taro', { s: 1.4, pose: { armF: [2.8 + Math.sin(t * 6) * 0.3, 0.2] }, face: { eyes: 'happy', mouth: 'open' } }); person(1280, 1000, 'hime', { s: 1.4, f: -1, pose: { armF: [2.8 + Math.cos(t * 6) * 0.3, 0.2] }, face: { eyes: 'happy', mouth: 'open' } }); crane(960, 560 + Math.sin(t * 1.4) * 20, 0.8, t); });
+    pop('どっちの結末が好き？', 960, 160, u, 0.3, 99, { size: 84, color: '#ffffff', ow: 16 }); pop('コメントで教えてね！', 960, 290, u, 1.5, 99, { size: 64, color: '#ffd23f', ow: 12 });
+    if (u > L1) pop('毎日10時・16時に新しいなぞ！', 960, 420, u, L1 + 0.2, 99, { size: 60, color: '#ffffff', ow: 0, box: '#b8322c' }); }],
 ];
-const MIN = [12, 6, 14, 11, 12, 11, 10, 11, 13, 18, 15, 16, 11];
+const MIN = [12, 8, 19, 15, 16, 14, 9, 16, 15, 17, 20, 13, 10];
 const ND = SC.map((s, i) => Math.max(MIN[i], ...NARR.filter(n => n.scene === i).map(n => n.off + n.dur + 0.6)));
 const ST = []; { let s = 0; for (const d of ND) { ST.push(s); s += d; } ST.push(s); }
 fs.writeFileSync(new URL('./audio/timing.json', import.meta.url), JSON.stringify({ ND, ST }));
-const SPK = { 3: ['ずんだもん', '#3f9a3a'], 10: ['はう', '#d0508a'] };
+const SPK = { 3: ['ずんだもん', '#3f9a3a'], 14: ['ひまり', '#7a4ab0'] };
 function chunks(s, M = 27) { const sent = s.match(/[^。！？]+[。！？」]*|[^。！？]+$/g) || [s]; const out = []; let cur = '';
   const pushPieces = (x) => { if (x.length <= M) return [x]; const parts = x.match(/[^、…]+[、…]*/g) || [x]; const r = []; let c2 = ''; for (const p2 of parts) { if ((c2 + p2).length > M && c2) { r.push(c2); c2 = ''; } c2 += p2; } if (c2) r.push(c2); return r; };
   for (const x of sent.flatMap(pushPieces)) { if ((cur + x).length > M && cur) { out.push(cur); cur = ''; } cur += x; } if (cur) out.push(cur); return out; }

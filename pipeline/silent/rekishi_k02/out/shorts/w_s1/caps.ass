@@ -1,0 +1,18 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Zen Maru Gothic,64,&H00FFFFFF,&H00FFFFFF,&H002A2B2B,&H00000000,-1,0,0,0,100,100,0,0,1,9,0,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:04.70,0:00:06.81,Cap,,0,0,0,,{\pos(540,1280)}海面が上がって\N入り江がふえ、
+Dialogue: 0,0:00:06.82,0:00:08.32,Cap,,0,0,0,,{\pos(540,1280)}漁がさかんになった。
+Dialogue: 0,0:00:08.33,0:00:11.21,Cap,,0,0,0,,{\pos(540,1280)}そのようすを今に伝えるのが、\N貝塚だよ。
+Dialogue: 0,0:00:11.51,0:00:14.53,Cap,,0,0,0,,{\pos(540,1280)}1877年、\Nアメリカ人のモースが、
+Dialogue: 0,0:00:14.54,0:00:17.91,Cap,,0,0,0,,{\pos(540,1280)}東京の大森貝塚を発\N掘調査した。これが、
+Dialogue: 0,0:00:17.92,0:00:21.84,Cap,,0,0,0,,{\pos(540,1280)}日本の近代的な考古学の\N始まりとされているんだ
+Dialogue: 0,0:00:22.32,0:00:24.73,Cap,,0,0,0,,{\pos(540,1280)}ゴミ捨て場が、\Nたからものなのだ！

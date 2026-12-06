@@ -1,0 +1,2 @@
+file '/home/user/haruto/pipeline/silent/rekishi_k02/out/shorts/w_s1/seg0.mkv'
+file '/home/user/haruto/pipeline/silent/rekishi_k02/out/shorts/w_s1/seg1.mkv'

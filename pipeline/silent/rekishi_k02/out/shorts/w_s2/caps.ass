@@ -1,0 +1,16 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Zen Maru Gothic,64,&H00FFFFFF,&H00FFFFFF,&H002A2B2B,&H00000000,-1,0,0,0,100,100,0,0,1,9,0,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:04.70,0:00:07.46,Cap,,0,0,0,,{\pos(540,1280)}長野県の和田峠など\Nでとれる黒曜石や、
+Dialogue: 0,0:00:07.47,0:00:10.08,Cap,,0,0,0,,{\pos(540,1280)}新潟県の姫川流域\Nでとれるひすいが、
+Dialogue: 0,0:00:10.09,0:00:12.86,Cap,,0,0,0,,{\pos(540,1280)}遠くはなれた地域で\Nも見つかっている。
+Dialogue: 0,0:00:13.16,0:00:16.58,Cap,,0,0,0,,{\pos(540,1280)}かなり広い範囲で、\N交易が行われていたんだね。
+Dialogue: 0,0:00:16.88,0:00:20.18,Cap,,0,0,0,,{\pos(540,1280)}縄文時代に、\N遠くと取引していたのだ！
