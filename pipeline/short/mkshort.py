@@ -4,10 +4,12 @@ C = json.load(open(sys.argv[1]))
 for _k in ('src', 'timeline', 'work', 'out'): C[_k] = os.path.abspath(C[_k])
 T = json.load(open(C['timeline'])); Ls = T['lines']; W = C['work']; os.makedirs(W, exist_ok=True)
 segs = [(max(0, Ls[a - 1]['start'] - 0.35), min(T['duration'], Ls[b - 1]['end'] + 0.35)) for a, b in C['lines']]
+IN = C.get('intro')   # [start, end]: 本編の冒頭（タイトル）を先頭に付ける（歴史チャンネル）。字幕なし
+if IN: segs.insert(0, tuple(IN))
 def ts(t): return f"{int(t//3600)}:{int(t%3600//60):02d}:{t%60:05.2f}"
 ev, off = [], 0
-for a, b in segs:
-    for l in Ls:
+for si, (a, b) in enumerate(segs):
+    for l in ([] if IN and si == 0 else Ls):
         for c in l['caps']:
             s, e = max(c['s'], a), min(c['e'], b)
             if e - s > 0.2: ev.append([s - a + off, e - a + off, c['text']])
@@ -26,7 +28,7 @@ subprocess.run(['node', f'{here}/bg2.mjs', f'{W}/bg.png', C['title1'], C['title2
 run = lambda *a: subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *a], check=True)
 HK = C.get('hook', C.get('outro', True))   # 1秒目の派手な表紙（ショートのみ。TikTokパートは outro:false で無し）
 if HK:
-    run('-ss', str(segs[0][0] + C.get('hook_at', 0.6)), '-i', C['src'], '-frames:v', '1', '-vf', 'crop=1920:950:0:0', f'{W}/hookf.png')
+    run('-ss', str(segs[1 if IN else 0][0] + C.get('hook_at', 0.6)), '-i', C['src'], '-frames:v', '1', '-vf', 'crop=1920:950:0:0', f'{W}/hookf.png')
     subprocess.run(['node', f'{here}/hook.mjs', f'{W}/hook.png', C.get('hook1', C['title1']), C.get('hook2', C['title2']), f'{W}/hookf.png', C.get('theme', 'nazo'), C.get('sub', ''), C.get('sched', '毎日10時・16時に新作！'), ','.join(C.get('pal', []))], check=True, cwd=here)
 lst = []
 for i, (a, b) in enumerate(segs):
