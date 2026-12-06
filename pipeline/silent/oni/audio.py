@@ -45,24 +45,20 @@ NOFF = {}
 for n in NARR: NOFF.setdefault(n['scene'], []).append(n['off'])
 off = lambda sc, k: NOFF[sc][k] if k < len(NOFF[sc]) else 0
 wind = lambda d: lp(noise(d), 0.02) * 3
-sfx += wind(D) * 0.2 * (gate(0, S[1]) + gate(S[7] + off(7, 1), S[8]))
-for k in range(8): add(sfx, 0.8 + k * 1.3, whoosh(0.3), 1.4)
-add(sfx, S[0] + off(0, 1) + 1.2, sting(440, 1.0)); add(sfx, S[0] + off(0, 1) + 4.0, thud(), 0.8)
+sfx += wind(D) * 0.2 * (gate(0, S[1]) + gate(S[3], S[4]) + gate(S[10], S[11]))
+add(sfx, S[0] + 0.5, growl(2.0), 0.8); add(sfx, S[0] + off(0, 1) + 4.6, sting(440, 1.0)); add(sfx, S[0] + off(0, 1) + 4.6, thud(), 0.8)
 for k in range(3): add(sfx, S[1] + 0.4 + k * 0.8, pon(800 + k * 100))
-add(sfx, S[2] + 2.2, pon(700)); add(sfx, S[2] + off(2, 1) + 0.4, pon(500)); add(sfx, S[2] + off(2, 1) + 2.0, sting(494)); add(sfx, S[2] + off(2, 2), pon(1000))
-add(sfx, S[3] + 1.4, pon(700)); add(sfx, S[3] + 2.6, pon(800))
-add(sfx, S[4] + off(4, 1) + 3.4, thud(), 1.0); add(sfx, S[5] + 0.2, clang(), 0.5)
-for k in range(4): add(sfx, S[5] + 1.0 + k * 0.4, knock(), 0.5)
-for k in range(3): add(sfx, S[6] + 0.6 + k * 1.0, pon(600 + k * 120))
-add(sfx, S[6] + 5.5, sparkle(1.2, 1500))
-add(sfx, S[7] + 0.3, sting(330, 1.2)); add(sfx, S[7] + off(7, 2) + 0.3, whoosh(1.0), 1.2)
-add(sfx, S[8] + 0.4, thud(), 0.6); add(sfx, S[8] + 1.8, pon(800)); add(sfx, S[9] + 3.6, sparkle(1.0, 1400)); add(sfx, S[9] + 4.0, pon(700))
-add(sfx, S[10] + off(10, 1) + 1.0, thud(), 1.2); add(sfx, S[10] + off(10, 1) + 5.0, pon(600))
-add(sfx, S[11] + 6.0, splash(1.0), 2.0); add(sfx, S[11] + off(11, 1) + 0.3, pon(700))
-add(sfx, S[12] + 0.6, sting(392, 1.2)); add(sfx, S[13] + 4.0, sparkle(1.0, 1500)); add(sfx, S[13] + off(13, 1), pon(900))
-add(sfx, S[14] + 0.6, pon(800)); add(sfx, S[14] + 2.0, sting(523))
-for k in range(3): add(sfx, S[15] + 0.6 + k * 1.7, pon(700 + k * 100))
-add(sfx, S[16] + 3.0, pon(880))
+add(sfx, S[2] + 1.2, pon(700)); add(sfx, S[2] + 5.0, sting(494)); add(sfx, S[2] + 7.2, pon(1000)); add(sfx, S[2] + off(2, 1) + 0.5, thud(), 0.6)
+add(sfx, S[3] + 1.2, sting(330, 1.4)); add(sfx, S[3] + off(3, 1), pon(900))
+add(sfx, S[4] + 0.4, pon(700)); add(sfx, S[4] + off(4, 1) + 0.3, whoosh(1.0), 1.0); add(sfx, S[4] + off(4, 1) + 3.5, pon(800)); add(sfx, S[4] + off(4, 1) + 6.4, thud(), 1.0)
+add(sfx, S[5] + 1.0, pon(700)); add(sfx, S[5] + 3.6, pon(900)); add(sfx, S[5] + off(5, 1), sparkle(1.0, 1500))
+add(sfx, S[6] + 0.8, clang(), 0.5); add(sfx, S[6] + 4.0, thud(), 1.0)
+add(sfx, S[7] + 0.4, sting(330, 1.2)); add(sfx, S[7] + off(7, 1) + 0.2, pon(700)); add(sfx, S[7] + off(7, 1) + 3.0, pon(800))
+add(sfx, S[8] + 1.0, clang(), 0.4); add(sfx, S[8] + 2.0, pon(700)); add(sfx, S[8] + 4.0, pon(800))
+add(sfx, S[9] + 0.2, thud(), 0.6); add(sfx, S[9] + 1.2, pon(700)); [add(sfx, S[9] + off(9, 1) + a, pon(800 + i * 100)) for i, a in enumerate((0.6, 2.4, 4.4))]; add(sfx, S[9] + off(9, 2), sparkle(1.0, 1400))
+add(sfx, S[10] + 1.0, pon(700)); add(sfx, S[10] + off(10, 1) + 0.3, sparkle(1.0, 1500))
+for k in range(3): add(sfx, S[11] + 1.0 + k * 1.7, pon(700 + k * 100))
+add(sfx, S[11] + off(11, 1) + 1.0, thud(), 1.0); add(sfx, S[12] + 0.3, sting(523)); add(sfx, S[12] + 1.5, pon(880))
 # ---------- BGM ----------
 def koto(f, d=1.5, a=0.2):
     n = int(d * SR); p = max(2, int(SR / f)); buf = rng.uniform(-1, 1, p); out = np.zeros(n)
@@ -84,13 +80,12 @@ def part(t0, t1, scale, bpm, mel, low, vol=1.0, oct=2):
         tt += beat; k += 1
     e = np.ones(len(x)); fi = int(0.5 * SR); end = int((t1 - t0) * SR); e[:fi] = np.linspace(0, 1, fi); e[end:] = 0; e[end - fi:end] *= np.linspace(1, 0, fi)
     add(bgm, t0, x * e * vol)
-part(0.0, S[2] - 0.3, IN, 132, [3, 4, 3, 1, 3, 4, 5, 4, 3, None, 1, 0], [0, 1, 0, 3], 0.9)
-part(S[2], S[4] - 0.3, YO, 100, [4, None, 3, 2, None, 3, 4, None, 5, None, 4, 3, None, 2, 0, None], [0, 3, 0, 2], 0.8)
-part(S[4], S[7] - 0.3, IN, 110, [2, 3, 4, None, 4, 3, 2, None, 1, 2, 3, None, 2, 1, 0, None], [0, 1, 0, 3], 0.8)
-part(S[7], S[10] - 0.3, IN, 92, [0, None, 1, None, 3, None, 2, None, 1, None, 0, None], [0, 0, 1, 0], 0.8, 1)
-part(S[10], S[12] - 0.3, YO, 126, [2, 3, 4, None, 4, 5, 6, None, 5, 4, 3, None, 4, 3, 2, None], [0, 2, 3, 0], 0.8)
-part(S[12], S[15] - 0.3, YO, 96, [4, 5, 6, 5, 4, None, 7, 6, 5, 4, 3, None, 4, 5, 3, None], [0, 3, 2, 0], 0.8)
-part(S[15], S[17] - 0.5, YO, 112, [5, None, 4, 3, None, 4, 5, None, 6, None, 5, 4, None, 3, 2, None], [0, 3, 2, 0], 0.7)
+part(0.0, S[2] - 0.3, IN, 120, [3, 4, 3, 1, 3, 4, 5, 4, 3, None, 1, 0], [0, 1, 0, 3], 0.9)
+part(S[2], S[4] - 0.3, IN, 96, [0, None, 1, None, 3, None, 2, None, 1, None, 0, None], [0, 0, 1, 0], 0.8, 1)
+part(S[4], S[7] - 0.3, YO, 116, [2, 3, 4, None, 4, 5, 6, None, 5, 4, 3, None, 4, 3, 2, None], [0, 2, 3, 0], 0.8)
+part(S[7], S[10] - 0.3, IN, 104, [2, 3, 4, None, 4, 3, 2, None, 1, 2, 3, None, 2, 1, 0, None], [0, 1, 0, 3], 0.8)
+part(S[10], S[11] - 0.3, YO, 132, [4, 5, 6, 5, 4, None, 7, 6, 5, 4, 3, None, 4, 5, 3, None], [0, 3, 2, 0], 0.8)
+part(S[11], S[13] - 0.5, YO, 100, [5, None, 4, 3, None, 4, 5, None, 6, None, 5, 4, None, 3, 2, None], [0, 3, 2, 0], 0.7)
 # ---------- 声・ナレーション ----------
 def readwav(p):
     w = wave.open(p); sr = w.getframerate(); a = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768
@@ -100,10 +95,15 @@ for v in json.load(open('audio/voices.json')):
     v['t'] = ST[v['sc']] + v['off']; under = any(a - 0.1 <= v['t'] <= b for a, b in NW); add(vox, v['t'], readwav(v['f']), v['vol'] * (0.45 if under else 1.0))
 nar = np.zeros(N); duck = np.ones(N)
 for n, (a, b) in zip(NARR, NW):
-    add(nar, a, readwav(n['f']), 1.0); i0, i1 = int(a * SR), min(N, int(b * SR)); duck[i0:i1] = 0.25
+    add(nar, a, readwav(n['f']), 1.0); i0, i1 = int(a * SR), min(N, int(b * SR)); duck[i0:i1] = 0.45
 duck = ma(duck, int(0.3 * SR))
 sfx = np.tanh(sfx * 2) / 2
-mix = sfx * 0.4 * (0.4 + 0.6 * duck) + bgm * 0.3 * duck + vox * 0.8 + nar * 3.2
+spk = np.zeros(N, bool)
+for a, b in NW: spk[int(a * SR):min(N, int(b * SR))] = True
+rms = lambda x, m: np.sqrt(np.mean(x[m] ** 2) + 1e-12)
+narL = nar * 3.2; g = 0.15 * rms(narL, spk) / rms(bgm * duck, spk); bgmL = bgm * g * duck
+print('BGM/ナレ 話し中 %.0f%%  無音 %.0f%%' % (100 * rms(bgmL, spk) / rms(narL, spk), 100 * rms(bgmL, ~spk) / rms(narL, spk)))
+mix = sfx * 0.4 * (0.4 + 0.6 * duck) + bgmL + vox * 0.8 + narL
 fo = int(1.0 * SR); mix[-fo:] *= np.linspace(1, 0, fo)
 mix /= max(1e-6, np.abs(mix).max()) / 0.9
 o = wave.open('audio/mix_raw.wav', 'wb'); o.setnchannels(1); o.setsampwidth(2); o.setframerate(SR); o.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes()); o.close(); print('ok')

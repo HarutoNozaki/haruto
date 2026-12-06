@@ -39,6 +39,7 @@ export const SPEC = {
   aizawa: { r: 58, sh: -176, leg: 70, bw: 46, top: '#5a6a4a', hair: 'bowl', arm: 86 },
   oni: { r: 62, sh: -190, leg: 74, bw: 56, top: '#f2c230', hair: 'oni', arm: 96, skin: '#e2574a' },
   oniB: { r: 62, sh: -190, leg: 74, bw: 56, top: '#f2c230', hair: 'oni', arm: 96, skin: '#4a8ad0' },
+  smith: { r: 58, sh: -174, leg: 68, bw: 48, top: '#e9dcc0', hair: 'egy2', arm: 86, skin: '#f08a6a' },
   hanzo: { r: 60, sh: -182, leg: 70, bw: 50, top: '#3a3f4a', hair: 'chon', arm: 88 },
 };
 export const POSE = {
