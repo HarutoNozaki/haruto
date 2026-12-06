@@ -45,7 +45,7 @@ for p in (1, 2):
     run('-threads', '2', '-loop', '1', '-framerate', '30', '-i', f'{W}/bg.png', '-i', f'{W}/cat.mkv', *(['-loop', '1', '-framerate', '30', '-i', f'{W}/hook.png'] if HK else []), '-filter_complex', fc, '-map', '[v]', '-map', '1:a', *X,
         '-pass', str(p), '-passlogfile', f'{W}/pass', *(['-f', 'null', '/dev/null'] if p == 1 else ['-movflags', '+faststart', body]))
 if OD:  # カードを別に作って、同じ設定のままつなぐ
-    subprocess.run(['node', f'{here}/outro_card.mjs', f'{W}/outro.png', C.get('outro_text', '続きは本編で！'), C.get('badge', 'もしも'), C.get('name', 'アニメ研究所'), C.get('sched', '毎日 10時・16時に新作！')], check=True, cwd=here)
+    subprocess.run(['node', f'{here}/outro_card.mjs', f'{W}/outro.png', C.get('outro_text', '続きは本編で！'), C.get('badge', 'もしも'), C.get('name', 'アニメ研究所'), C.get('sched', '毎日 10時・16時に新作！'), C.get('pitch1', ''), C.get('pitch2', '')], check=True, cwd=here)
     run('-loop', '1', '-framerate', '30', '-t', str(OD), '-i', f'{W}/outro.png', '-i', C.get('outro_voice', f'{here}/outro_voice.wav'), '-filter_complex', f'[0:v]scale={sc}:-2,format=yuv420p[v];[1:a]apad=whole_dur={OD}[a]',
         '-map', '[v]', '-map', '[a]', '-t', str(OD), *X, f'{W}/outro.mp4')
     open(f'{W}/l2.txt', 'w').write(f"file '{body}'\nfile '{W}/outro.mp4'\n")
