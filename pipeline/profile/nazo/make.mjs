@@ -1,4 +1,4 @@
-// 「なぞときアニメ研究所」アイコン 800x800・バナー 2560x1440（オリジナル）
+// 「昔話・伝説ミステリー研究所」アイコン 800x800・バナー 2560x1440（オリジナル）
 import fs from 'node:fs';
 import { createCanvas, text, G, shape, E, L } from '../../silent/urashima2/toon.mjs';
 import { person } from '../../silent/urashima2/eli.mjs';
@@ -29,7 +29,7 @@ function loupe(c, x, y, r) { c.save(); c.globalAlpha = 0.25; E(x, y, r, r, '#bfe
   person(1000, 910, 'ninja', { s: 0.9, f: 1, face: { eyes: 'happy', mouth: 'smile' } });
   person(1600, 910, 'lord', { s: 0.9, f: -1, seed: 2, face: { eyes: 'normal', mouth: 'open' } });
   person(1760, 910, 'shinjin', { s: 0.9, f: -1, seed: 3, face: { eyes: 'happy', mouth: 'smile' }, pose: { armF: [2.4, 2.8] } });
-  FX.big(c, '伝説・昔話・歴史の', W / 2, 590, 64, FX.WHITE, { rot: 0 });
-  FX.big(c, 'なぞときアニメ研究所', W / 2, 690, FX.fit(c, 'なぞときアニメ研究所', 120, 1100, 'Dela'), '#ffe14d', { rot: 0 });
+  FX.big(c, '伝説・昔話・歴史のなぞをアニメで解説！', W / 2, 590, 60, FX.WHITE, { rot: 0 });
+  FX.big(c, '昔話・伝説ミステリー研究所', W / 2, 690, FX.fit(c, '昔話・伝説ミステリー研究所', 120, 1100, 'Dela'), '#ffe14d', { rot: 0 });
   shape([[W / 2 - 330, 778], [W / 2 + 330, 778], [W / 2 + 330, 832], [W / 2 - 330, 832]], '#e2483d', { w: 1 }); text(c, '毎日10時・16時に新しいなぞを公開！', W / 2, 805, { size: 36, color: '#ffffff', ow: 0 });
   fs.writeFileSync(new URL('./banner.png', import.meta.url), cv.toBuffer('image/png')); }
