@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import { createCanvas, GlobalFonts } from '@napi-rs/canvas';
 import * as FX from './flashy.mjs';
 GlobalFonts.registerFromPath(new URL('../fonts/ZenMaruGothic-Bold.ttf', import.meta.url).pathname, 'ZenMaru');
-const [out, t1, t2, badge = 'なぞ', theme = 'nazo', sub = '', sched = '毎日10時・16時に新作！', name = '伝説・昔話のなぞ', pal = ''] = process.argv.slice(2);
+const [out, t1, t2, badge = 'なぞ', theme = 'nazo', sub = '', sched = '毎日10時・16時に新作！', name = '伝説・昔話のなぞ', pal = '', tag = '▶ 続きは本編で｜チャンネル登録してね'] = process.argv.slice(2);
 export const VY = 640;
 const W = 1080, H = 1920, c = createCanvas(W, H), ctx = c.getContext('2d');
 const BG = pal ? pal.split(',') : ({ nazo: ['#4a1a78', '#12052e'], moshimo: ['#ff8a1e', '#8a1c00'] }[theme] || ['#4a1a78', '#12052e']);  // 話ごとに色を変える（config の pal）
@@ -29,5 +29,5 @@ if (sub) FX.tag(ctx, sub, W / 2, 1460, FX.fit(ctx, sub, 64, 860, 'Dela'), { rot:
 ctx.save(); ctx.translate(W / 2, 1600); ctx.rotate(-0.02);
 const rw = 900; ctx.fillStyle = '#000'; ctx.fillRect(-rw / 2 + 8, -52, rw, 104); const rg = ctx.createLinearGradient(0, -48, 0, 48); rg.addColorStop(0, '#ffe680'); rg.addColorStop(1, '#ffb300'); ctx.fillStyle = rg; ctx.fillRect(-rw / 2, -60, rw, 104);
 ctx.font = `${FX.fit(ctx, sched, 60, 840, 'Dela')}px Dela`; ctx.fillStyle = '#3a1000'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(sched, 0, -6); ctx.restore();
-ctx.font = '44px ZenMaru'; ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.fillText('▶ 続きは本編で｜チャンネル登録してね', W / 2, 1720);
+ctx.font = '44px ZenMaru'; ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.fillText(tag, W / 2, 1720);
 fs.writeFileSync(out, c.toBuffer('image/png'));

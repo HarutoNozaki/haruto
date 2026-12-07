@@ -24,7 +24,7 @@ with open(f'{W}/caps.ass', 'w') as f:
     f.write("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Cap,Zen Maru Gothic,64,&H00FFFFFF,&H00FFFFFF,&H002A2B2B,&H00000000,-1,0,0,0,100,100,0,0,1,9,0,5,40,40,0,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
     for s, e, t in ev: f.write(f"Dialogue: 0,{ts(s)},{ts(e)},Cap,,0,0,0,,{{\\pos(540,1280)}}{wrap(t)}\n")
 here = os.path.dirname(os.path.abspath(__file__))
-subprocess.run(['node', f'{here}/bg2.mjs', f'{W}/bg.png', C['title1'], C['title2'], C.get('badge', 'もしも'), C.get('theme', 'moshimo'), C.get('sub', ''), C.get('sched', '毎日10時・16時に新作！'), C.get('name', '伝説・昔話のなぞ'), ','.join(C.get('pal', []))], check=True, cwd=here)
+subprocess.run(['node', f'{here}/bg2.mjs', f'{W}/bg.png', C['title1'], C['title2'], C.get('badge', 'もしも'), C.get('theme', 'moshimo'), C.get('sub', ''), C.get('sched', '毎日10時・16時に新作！'), C.get('name', '伝説・昔話のなぞ'), ','.join(C.get('pal', [])), C.get('tagline', '▶ 続きは本編で｜チャンネル登録してね')], check=True, cwd=here)
 run = lambda *a: subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *a], check=True)
 HK = C.get('hook', C.get('outro', True))   # 1秒目の派手な表紙（ショートのみ。TikTokパートは outro:false で無し）
 if HK:
