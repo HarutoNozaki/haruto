@@ -1,18 +1,26 @@
 import fs from 'node:fs';
 import * as L from './lib2.mjs';
-const { createCanvas, W, H, INK, rrect, text, guy, dotsBg } = L;
+const { createCanvas, W, H, INK, rrect, text, guy, poly, circ } = L;
 const canvas = createCanvas(W, H), ctx = canvas.getContext('2d');
-dotsBg(ctx, '#ffd27a', '#ffc04d', 0);
-ctx.save(); const g = ctx.createRadialGradient(1450, 520, 50, 1450, 520, 700); g.addColorStop(0, 'rgba(255,255,255,0.7)'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(900, 0, 1020, H); ctx.restore();
-ctx.save(); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(1080, 0); ctx.lineTo(960, H); ctx.lineTo(0, H); ctx.closePath(); const g0 = ctx.createLinearGradient(0, 0, 0, H); g0.addColorStop(0, '#1c2340'); g0.addColorStop(1, '#2a1638'); ctx.fillStyle = g0; ctx.fill(); ctx.lineWidth = 14; ctx.strokeStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(1080, 0); ctx.lineTo(960, H); ctx.stroke(); ctx.restore();
-L.envelope(ctx, 1700, 250, 2.0, '月給32万', 0.1);
-guy(ctx, 'takeru', 1460, 840, 1.3, { facing: -1, pose: 'shock', face: { eyes: 'shock', mouth: 'wide', brows: -0.9, sweat: true } }, 0);
-ctx.save(); ctx.translate(90, 80); ctx.rotate(-0.04); rrect(ctx, 0, 0, 300, 110, 20, '#e0493b', { w: 8 }); text(ctx, 'もしも', 150, 56, { size: 76, color: '#ffffff', outline: null }); ctx.restore();
-const big = (s, x, y, size, col, rot = -0.03, plain = false) => { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.font = `700 ${size}px ZenMaru`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
-  ctx.lineWidth = size * 0.34; ctx.strokeStyle = INK; ctx.strokeText(s, 0, 0); if (col !== '#ffffff' && !plain) { ctx.lineWidth = size * 0.16; ctx.strokeStyle = '#ffffff'; ctx.strokeText(s, 0, 0); } ctx.fillStyle = col; ctx.fillText(s, 0, 0); ctx.restore(); };
-big('最低賃金', 90, 260, 110, '#ffffff');
-big('時給', 90, 410, 110, '#ffffff');
-big('2000円', 70, 580, 210, '#ffe14a', -0.03, true);
-big('天国？', 90, 790, 140, '#7fe08a', -0.05);
-big('地獄？', 470, 940, 140, '#ff5a4a', -0.05);
+// 背景: 赤→濃い赤の放射線
+const bg = ctx.createRadialGradient(560, 560, 50, 560, 560, 1400); bg.addColorStop(0, '#ff5a3a'); bg.addColorStop(1, '#8a0f1a'); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+ctx.save(); ctx.translate(1450, 560); ctx.fillStyle = 'rgba(255,220,80,0.22)'; for (let i = 0; i < 24; i++) { ctx.beginPath(); ctx.moveTo(0, 0); const a = i / 24 * Math.PI * 2; ctx.arc(0, 0, 2200, a, a + Math.PI / 24); ctx.closePath(); ctx.fill(); } ctx.restore();
+// 右: 黄色のスポット
+const sp = ctx.createRadialGradient(1450, 520, 40, 1450, 520, 560); sp.addColorStop(0, 'rgba(255,240,150,0.95)'); sp.addColorStop(1, 'rgba(255,240,150,0)'); ctx.fillStyle = sp; ctx.fillRect(800, 0, 1120, H);
+// お札が飛ぶ
+for (const [x, y, i] of [[1080, 120, 0], [1250, 60, 1], [1880, 420, 2], [1130, 380, 3], [1820, 700, 4], [1100, 820, 5]]) { L.bill(ctx, x, y, (i * 0.7) % 1.2 - 0.6, 1.3); }
+guy(ctx, 'takeru', 1470, 820, 1.35, { facing: -1, pose: 'shock', face: { eyes: 'shock', mouth: 'wide', brows: -0.9, sweat: true } }, 0);
+L.envelope(ctx, 1740, 200, 2.0, '月給32万', 0.12);
+// 文字
+const big = (s, x, y, size, fill, rot = -0.04, stroke = INK) => { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.font = `700 ${size}px ZenMaru`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillText(s, 10, 12); ctx.lineWidth = size * 0.3; ctx.strokeStyle = stroke; ctx.strokeText(s, 0, 0); ctx.fillStyle = fill; ctx.fillText(s, 0, 0); ctx.restore(); };
+ctx.save(); ctx.translate(80, 70); ctx.rotate(-0.05); rrect(ctx, 0, 0, 300, 110, 20, '#ffffff', { w: 8 }); text(ctx, 'もしも', 150, 56, { size: 76, color: '#e0193a', outline: null }); ctx.restore();
+big('最低賃金が', 80, 255, 120, '#ffffff');
+// 2000円: 黄色→オレンジのグラデーション、星形の爆発
+ctx.save(); ctx.translate(500, 590); const pts = []; for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2, r = i % 2 ? 300 : 370; pts.push([Math.cos(a) * r * 1.4, Math.sin(a) * r * 0.58]); } poly(ctx, pts, '#ffe14a', { w: 10 }); ctx.restore();
+big('時給', 120, 500, 90, '#e0193a', -0.05, '#ffffff');
+const g = ctx.createLinearGradient(0, 530, 0, 720); g.addColorStop(0, '#ff3b2f'); g.addColorStop(1, '#b0001c');
+big('2000円', 110, 630, 200, g, -0.05, '#ffffff');
+rrect(ctx, 70, 860, 430, 150, 26, '#2eb85c', { w: 10 }); text(ctx, '天国？', 285, 937, { size: 120, color: '#ffffff', outline: INK, ow: 14 });
+rrect(ctx, 540, 900, 430, 150, 26, '#1c1c2a', { w: 10 }); text(ctx, '地獄？', 755, 977, { size: 120, color: '#ff4a4a', outline: '#ffffff', ow: 10 });
 fs.writeFileSync('out/thumb-1920.png', canvas.toBuffer('image/png'));
