@@ -8,9 +8,14 @@ ctx.save(); ctx.translate(1450, 560); ctx.fillStyle = 'rgba(255,220,80,0.22)'; f
 // 右: 黄色のスポット
 const sp = ctx.createRadialGradient(1450, 520, 40, 1450, 520, 560); sp.addColorStop(0, 'rgba(255,240,150,0.95)'); sp.addColorStop(1, 'rgba(255,240,150,0)'); ctx.fillStyle = sp; ctx.fillRect(800, 0, 1120, H);
 // お札が飛ぶ
-for (const [x, y, i] of [[1080, 120, 0], [1250, 60, 1], [1880, 420, 2], [1130, 380, 3], [1820, 700, 4], [1100, 820, 5]]) { L.bill(ctx, x, y, (i * 0.7) % 1.2 - 0.6, 1.3); }
-guy(ctx, 'takeru', 1470, 820, 1.35, { facing: -1, pose: 'shock', face: { eyes: 'shock', mouth: 'wide', brows: -0.9, sweat: true } }, 0);
-L.envelope(ctx, 1740, 200, 2.0, '月給32万', 0.12);
+for (const [x, y, i] of [[1060, 420, 0], [1860, 120, 1], [1880, 640, 2], [1080, 760, 3]]) { L.bill(ctx, x, y, (i * 0.7) % 1.2 - 0.6, 1.3); }
+guy(ctx, 'takeru', 1500, 1010, 2.4, { facing: -1, pose: 'shock', face: { eyes: 'shock', mouth: 'wide', brows: -0.9, sweat: true } }, 0);
+// 驚きの線
+ctx.save(); ctx.translate(1560, 440); for (let i = 0; i < 14; i++) { const a = -Math.PI * 0.95 + i / 13 * Math.PI * 0.9; L.line(ctx, [Math.cos(a) * 300, Math.sin(a) * 300], [Math.cos(a) * 420, Math.sin(a) * 420], { w: 14 }); } ctx.restore();
+// 月給32万円 札束の吹き出し
+ctx.save(); ctx.translate(1150, 170); ctx.rotate(-0.06); rrect(ctx, -220, -80, 440, 160, 30, '#ffffff', { w: 10 }); text(ctx, '月給32万円', 0, 4, { size: 76, color: '#e0193a', outline: null }); ctx.restore();
+// 周辺を暗く
+const vg = ctx.createRadialGradient(W / 2, H / 2, 500, W / 2, H / 2, 1200); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.35)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
 // 文字
 const big = (s, x, y, size, fill, rot = -0.04, stroke = INK, align = 'left') => { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.font = `700 ${size}px ZenMaru`; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
   ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillText(s, 10, 12); ctx.lineWidth = size * 0.3; ctx.strokeStyle = stroke; ctx.strokeText(s, 0, 0); ctx.fillStyle = fill; ctx.fillText(s, 0, 0); ctx.restore(); };
