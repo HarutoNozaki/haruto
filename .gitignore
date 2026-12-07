@@ -19,3 +19,5 @@ pipeline/silent/*/out/**/*.mp4
 pipeline/silent/*/out/*.mp4
 pipeline/silent/*/audio/*.wav
 pipeline/silent/*/out/shorts/
+pipeline/episodes/*/audio/*.wav
+pipeline/episodes/*/out/
