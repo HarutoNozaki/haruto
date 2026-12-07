@@ -38,7 +38,7 @@ q['volumeScale'] = 1.0
 wav = post('/frame_synthesis?speaker=3003', q, raw=True)
 w = wave.open(io.BytesIO(wav)); SRV = w.getframerate(); voc = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768
 # たける punchline (talk)
-TK = 'マジか…！歌うのかよ！次は、税金がゼロになった世界も、のぞいてみてね！'
+TK = 'マジか…！歌うのかよ！明日の16時も、新しいもしもを、のぞいてみてね！'
 aq = post('/audio_query?speaker=11&text=' + urllib.parse.quote(TK)); aq['speedScale'] = 1.08; aq['postPhonemeLength'] = 0.2
 tw = wave.open(io.BytesIO(post('/synthesis?speaker=11', aq, raw=True))); tk = np.frombuffer(tw.readframes(tw.getnframes()), np.int16) / 32768
 SR = 48000
@@ -86,7 +86,7 @@ mix = mix[:int(D * SR)]; mix /= np.max(np.abs(mix)) * 1.05
 o = wave.open('audio/song.wav', 'wb'); o.setnchannels(1); o.setsampwidth(2); o.setframerate(SR); o.writeframes((mix * 32767).astype(np.int16).tobytes()); o.close()
 # timeline: 4 scene lines (ありがとう / 毎日16時 / 登録・高評価 / 次はこれ)
 L = [caps[0], caps[1], {'s': caps[2]['s'], 'e': caps[4]['e']}, {'s': TK_AT, 'e': TK_AT + len(tk)/SR}]
-lc = [[caps[0]], [caps[1]], caps[2:5], [{'s': TK_AT, 'text': 'マジか…！歌うのかよ！'}, {'s': TK_AT + 1.6, 'text': '次は、税金ゼロの世界ものぞいてみてね！'}]]
+lc = [[caps[0]], [caps[1]], caps[2:5], [{'s': TK_AT, 'text': 'マジか…！歌うのかよ！'}, {'s': TK_AT + 1.6, 'text': '明日の16時も、新しいもしもを見てね！'}]]
 TL = {'duration': D, 'voice': 'VOICEVOX sing', 'lines': []}
 for (a, cs) in zip(L, lc):
     cc = [dict(c) for c in cs]

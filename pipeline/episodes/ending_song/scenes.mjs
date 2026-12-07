@@ -244,8 +244,8 @@ add((ctx, u, o) => { base(ctx, u); logo(ctx); cast(ctx, o, 'point', 'point');
   const k = prog(u, 0.4, 1.0); if (k > 0) { ctx.save(); ctx.translate(lerp(1200, 1050, k), lerp(500, 380, k)); poly(ctx, [[0, 0], [0, 70], [18, 54], [32, 84], [44, 78], [30, 50], [54, 50]], '#ffffff', { w: 5 }); ctx.restore(); } }, { zoom: false, flash: false });
 // 4 + 終了画面（次の動画）
 add((ctx, u, o) => { base(ctx, u); logo(ctx); guy(ctx, 'takeru', 300, 560, 0.85, { pose: 'point', face: HAPPY }, o.t);
-  tele(ctx, u, 0.05, 1060, 180, '次はこれ！', { size: 100, color: '#ffffff' });
+  tele(ctx, u, 0.05, 1060, 180, '明日もあるよ！', { size: 100, color: '#ffffff' });
   pop(ctx, u, 0.3, 1060, 520, c => { rrect(c, -420, -240, 840, 480, 20, '#d8232f', { w: 10 }); for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; line(c, [0, 0], [Math.cos(a) * 400, Math.sin(a) * 220], { w: 30, color: 'rgba(255,210,60,0.25)' }); }
-    text(c, 'もしも', 0, -140, { size: 64, color: '#ffffff', outline: INK, ow: 10 }); text(c, '税金がゼロに', 0, -20, { size: 110, color: '#ffe14a', outline: INK, ow: 14 }); text(c, 'なったら', 0, 110, { size: 90, color: '#ffffff', outline: INK, ow: 12 }); });
+    text(c, '明日16時', 0, -120, { size: 90, color: '#ffffff', outline: INK, ow: 12 }); text(c, 'つぎの「もしも」', 0, 10, { size: 100, color: '#ffe14a', outline: INK, ow: 14 }); text(c, '公開！', 0, 135, { size: 90, color: '#ffffff', outline: INK, ow: 12 }); });
   pop(ctx, u, 0.6, 1640, 760, c => { rrect(c, -180, -60, 360, 120, 60, '#e0193a', { w: 7 }); text(c, '登録する', 0, 4, { size: 60, color: '#fff', outline: null }); }); }, { zoom: false, flash: false });
 export const scenes = S;
