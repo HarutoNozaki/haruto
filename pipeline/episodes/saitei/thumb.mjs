@@ -8,10 +8,11 @@ ctx.save(); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(1080, 0); ctx.lineTo(9
 L.envelope(ctx, 1700, 250, 2.0, '月給32万', 0.1);
 guy(ctx, 'takeru', 1460, 840, 1.3, { facing: -1, pose: 'shock', face: { eyes: 'shock', mouth: 'wide', brows: -0.9, sweat: true } }, 0);
 ctx.save(); ctx.translate(90, 80); ctx.rotate(-0.04); rrect(ctx, 0, 0, 300, 110, 20, '#e0493b', { w: 8 }); text(ctx, 'もしも', 150, 56, { size: 76, color: '#ffffff', outline: null }); ctx.restore();
-const big = (s, x, y, size, col, rot = -0.03) => { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.font = `700 ${size}px ZenMaru`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
-  ctx.lineWidth = size * 0.34; ctx.strokeStyle = INK; ctx.strokeText(s, 0, 0); if (col !== '#ffffff') { ctx.lineWidth = size * 0.16; ctx.strokeStyle = '#ffffff'; ctx.strokeText(s, 0, 0); } ctx.fillStyle = col; ctx.fillText(s, 0, 0); ctx.restore(); };
-big('最低賃金', 90, 290, 120, '#ffffff');
-big('時給2000円', 70, 500, 190, '#ffd23f');
-big('天国？', 90, 760, 170, '#7fe08a', -0.05);
-big('地獄？', 520, 900, 170, '#e0493b', -0.05);
+const big = (s, x, y, size, col, rot = -0.03, plain = false) => { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.font = `700 ${size}px ZenMaru`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  ctx.lineWidth = size * 0.34; ctx.strokeStyle = INK; ctx.strokeText(s, 0, 0); if (col !== '#ffffff' && !plain) { ctx.lineWidth = size * 0.16; ctx.strokeStyle = '#ffffff'; ctx.strokeText(s, 0, 0); } ctx.fillStyle = col; ctx.fillText(s, 0, 0); ctx.restore(); };
+big('最低賃金', 90, 260, 110, '#ffffff');
+big('時給', 90, 410, 110, '#ffffff');
+big('2000円', 70, 580, 210, '#ffe14a', -0.03, true);
+big('天国？', 90, 790, 140, '#7fe08a', -0.05);
+big('地獄？', 470, 940, 140, '#ff5a4a', -0.05);
 fs.writeFileSync('out/thumb-1920.png', canvas.toBuffer('image/png'));
