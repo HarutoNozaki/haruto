@@ -1,8 +1,16 @@
 # 毎日の自動制作（無人実行の手順書）
 
-毎日 16:20 (Asia/Tokyo) に予約タスクが届き、この手順を上から順に実行する。
+毎日 19:52 (Asia/Tokyo) に予約タスクが届き、この手順を上から順に実行する。
 ユーザーは見ていない前提。質問はしない（判断に迷ったら CLAUDE.md の方針で決める）。
 作業ブランチ: `claude/stickman-video-director-setup-dqcujk`（ここに commit / push する。PRは作らない）。
+
+## ⭐ 12/8〜 毎晩の手順（もしも＋歴史。これが最優先。下の A〜D の なぞ・バズ雑学・IG・Threads・アフィリエイトは旧ルールなのでやらない）
+1. **M0 リサーチ（毎回・全投稿）**: `pip install -q yt-dlp`。`python3 pipeline/research/yt_trend.py "検索語" 20 --month`（本編）／`--week --short`（ショート）で、明日のテーマ候補と同じ系統（お金・仕事・社会制度・ニュースの話題）の伸びている動画を見る。今日のニュース・話題（法改正、給付金、ボーナス、税制、物価、季節行事）も WebSearch で確認。候補3つ＋★→ 根拠（参考動画と再生数）を `pipeline/moshimo_pkg/NN_テーマ.md` に書く。数字は捏造しない。
+2. **M1 本編（16:00, brand 8503738）**: `pipeline/MOSHIMO_RULES.md` どおり（タイトル・サムネ10案→上位2、台本3稿→事実チェック→自己チェック、約8分、たける＋ずんだもん）。見本 `pipeline/episodes/saitei/`。サムネ `pipeline/moshimo/thumb_tpl.mjs`。最後に `pipeline/episodes/ending_song/out/ending_song.mp4` をつなぐ → 540p・15fps・x264 veryslow・-tune animation・2pass・映像45k・AAC モノ32k（約5.4MB、5.5MB超は Drive 失敗）→ Drive → 予約（チャプター・出典・固定コメント）。
+3. **M2 ショート4本（本編切り抜き1＋バズ3）**: バズ① 10:00／バズ② 12:00／切り抜き 17:30／バズ③ 19:00（YouTube short）。TikTok は各30分後。バズ3本は型を変える（数字の思考実験／仕事コント／クイズ・比較など）、完結させて最後「長編版は本編で」。config は `"outro_voice":"../../short/outro_song_moshimo.wav","outro_dur":3.5`。`compress_main.sh in out 4.4` で約5MB。見本 `pipeline/episodes/nenmatsu/`・`shukyu3/`。
+4. **E 歴史チャンネル**（下の E のとおり、中学12:00・高校17:00＋ショート4本）。
+5. 予約の前後に getScheduledPosts（両ブランド）で重複確認 → CLAUDE.md のもしも投稿ログ・歴史ログに追記 → commit/push。
+6. 通知は最後の1回だけ: 明日の投稿スケジュール表＋リサーチ根拠1行＋改善案1行。IG・Threads・アフィリエイト・なぞは一切やらない。
 
 ## 0. 準備
 1. `git fetch origin claude/stickman-video-director-setup-dqcujk && git checkout claude/stickman-video-director-setup-dqcujk && git pull`
