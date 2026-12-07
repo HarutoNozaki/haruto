@@ -21,3 +21,4 @@ pipeline/silent/*/audio/*.wav
 pipeline/silent/*/out/shorts/
 pipeline/episodes/*/audio/*.wav
 pipeline/episodes/*/out/
+ending_song_preview.mp4
