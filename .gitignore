@@ -23,3 +23,8 @@ pipeline/episodes/*/audio/*.wav
 pipeline/episodes/*/out/
 ending_song_preview.mp4
 short_outro_preview.mp4
+
+# ビルドログ・中間画像
+pipeline/**/*.log
+pipeline/episodes/*/out/
+pipeline/silent/*/out/*.png
