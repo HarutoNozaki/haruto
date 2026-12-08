@@ -28,3 +28,9 @@ short_outro_preview.mp4
 pipeline/**/*.log
 pipeline/episodes/*/out/
 pipeline/silent/*/out/*.png
+
+# いらすとや素材はリポジトリに入れない（fetch.py で取得）
+pipeline/sukatto/img/
+pipeline/sukatto/*/out/
+pipeline/sukatto/*/audio/*.wav
+/sukatto_sample.mp4

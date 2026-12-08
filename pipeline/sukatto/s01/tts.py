@@ -1,0 +1,16 @@
+import json,urllib.request,urllib.parse,wave,os
+H='http://127.0.0.1:50021'; FIX={'1年':'いちねん','本人':'ほんにん'}
+L=[l.rstrip('\n').split('|') for l in open('lines.txt',encoding='utf-8') if l.strip()]
+out=[]
+for i,(img,spk,txt,tel) in enumerate(L):
+  t=txt
+  for a,b in FIX.items(): t=t.replace(a,b)
+  q=json.loads(urllib.request.urlopen(urllib.request.Request(H+'/audio_query?speaker=%s&text=%s'%(spk,urllib.parse.quote(t)),method='POST')).read())
+  q['speedScale']=1.18; q['prePhonemeLength']=0.05; q['postPhonemeLength']=0.08
+  if spk in('13','12'): q['intonationScale']=1.3
+  w=urllib.request.urlopen(urllib.request.Request(H+'/synthesis?speaker=%s'%spk,data=json.dumps(q).encode(),headers={'Content-Type':'application/json'})).read()
+  p='audio/l%02d.wav'%i; open(p,'wb').write(w)
+  with wave.open(p) as f: d=f.getnframes()/f.getframerate()
+  out.append(dict(img=img,spk=spk,text=txt,tel=tel.replace('\\n','\n'),dur=d))
+json.dump(out,open('audio/lines.json','w'),ensure_ascii=False,indent=1)
+print(sum(o['dur'] for o in out))
