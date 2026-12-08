@@ -1,5 +1,5 @@
 import json,urllib.request,urllib.parse,wave,os
-H='http://127.0.0.1:50021'; FIX={'1年':'いちねん','本人':'ほんにん','有給':'ゆうきゅう','2年':'にねん','5日':'いつか','20日':'はつか','原則':'げんそく'}
+H='http://127.0.0.1:50021'; FIX={'日曜':'にちよう','35%':'さんじゅうごパーセント','手当':'てあて','1年':'いちねん','本人':'ほんにん','有給':'ゆうきゅう','2年':'にねん','5日':'いつか','20日':'はつか','原則':'げんそく'}
 L=[l.rstrip('\n').split('|') for l in open('lines.txt',encoding='utf-8') if l.strip()]
 out=[]
 for i,(img,spk,txt,tel,*fx) in enumerate(L):
