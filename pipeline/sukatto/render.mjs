@@ -11,15 +11,25 @@ const L = JSON.parse(fs.readFileSync(`${DIR}/audio/lines.json`));
 let t0 = 0.3; for (const l of L) { l.s = t0; l.e = t0 + l.dur; t0 = l.e + GAP; }
 const TOTAL = t0 + OUTRO;
 for (const l of L) { l.fx = {}; for (const p of (l.fxs || '').split(';').filter(Boolean)) { const [a, ...b] = p.split('='); l.fx[a] = b.join('=') || true; } }
-const IMG = {}; for (const n of new Set([...L.map(l => l.img).filter(n => n !== 'boss_sweat'), ...L.map(l => l.fx.pair).filter(Boolean), 'bg_office', 'boss_okoru', 'me_smile', 'me_guts'])) IMG[n] = await loadImage(new URL(`img/${n}.png`, import.meta.url).pathname);
+const IMG = {}; for (const n of new Set([...L.map(l => l.img).filter(n => n !== 'boss_sweat'), ...L.map(l => l.fx.pair).filter(Boolean), ...L.flatMap(l => l.fx.two ? l.fx.two.split(',').filter(n => !n.endsWith('_r')) : []), 'bg_office', 'boss_okoru', 'me_smile', 'me_guts'])) { IMG[n] = await loadImage(new URL(`img/${n}.png`, import.meta.url).pathname); IMG[n].name = n; }
+const MOUTH = JSON.parse(fs.readFileSync(new URL('mouth.json', import.meta.url)));
 const cv = createCanvas(W, H), c = cv.getContext('2d');
+// 2人ならび用：他の人が写っている絵は本人だけ切り出す（名前_r）
+const CROP = { boss_gekido: [300, 0, 800, 753], boss_okoru: [370, 0, 786, 800] };
+for (const [n, [x0, y0, x1, y1]] of Object.entries(CROP)) { if (!IMG[n]) IMG[n] = await loadImage(new URL(`img/${n}.png`, import.meta.url).pathname); const cc = createCanvas(x1 - x0, y1 - y0); cc.getContext('2d').drawImage(IMG[n], -x0, -y0); cc.name = n + '_r'; IMG[n + '_r'] = cc; if (MOUTH[n]) MOUTH[n + '_r'] = { ...MOUTH[n], x: MOUTH[n].x - x0, y: MOUTH[n].y - y0 }; }
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ease = k => 1 - Math.pow(1 - clamp(k), 3);
 const back = k => { k = clamp(k); const s = 1.7; return 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2); };
 function outlined(txt, x, y, size, fill, stroke = '#111', sw = 0.22, font = 'Dela', align = 'left') {
   c.font = `${size}px ${font}`; c.textAlign = align; c.textBaseline = 'top'; c.lineJoin = 'round';
   txt.split('\n').forEach((s, i) => { const yy = y + i * size * 1.18; c.lineWidth = size * sw; c.strokeStyle = stroke; c.strokeText(s, x, yy); c.fillStyle = fill; c.fillText(s, x, yy); });
 }
-function fit(img, cx, cy, maxW, maxH, sc = 1) { const k = Math.min(maxW / img.width, maxH / img.height) * sc; c.drawImage(img, cx - img.width * k / 2, cy - img.height * k / 2, img.width * k, img.height * k); }
+let TALK = 0; // 今しゃべっている口の開き 0〜1（-1=口パクなし）
+function fit(img, cx, cy, maxW, maxH, sc = 1, talk = -1) { const k = Math.min(maxW / img.width, maxH / img.height) * sc, ox = cx - img.width * k / 2, oy = cy - img.height * k / 2; c.drawImage(img, ox, oy, img.width * k, img.height * k); const m = MOUTH[img.name]; if (m && talk >= 0) mouth(m, ox + m.x * k, oy + m.y * k, k, talk); }
+function mouth(m, x, y, k, a) {
+  const ell = (w, h, f) => { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, w / 2, h / 2, 0, 0, Math.PI * 2); c.fill(); };
+  if (!m.open) { if (a < 0.2) return; ell(m.w * k * 1.15, m.h * k * 1.3, m.skin); const w = m.w * k * 0.8, h = m.h * k * (a > 0.6 ? 1.6 : 0.9); c.save(); c.beginPath(); c.ellipse(x, y, w / 2, h / 2, 0, 0, Math.PI * 2); c.clip(); c.fillStyle = '#9b1f35'; c.fillRect(x - w, y - h, w * 2, h * 2); c.fillStyle = '#e86a7a'; c.beginPath(); c.ellipse(x, y + h * 0.45, w * 0.32, h * 0.35, 0, 0, Math.PI * 2); c.fill(); c.restore(); c.strokeStyle = '#6e1020'; c.lineWidth = 3 * k; c.beginPath(); c.ellipse(x, y, w / 2, h / 2, 0, 0, Math.PI * 2); c.stroke(); }
+  else { if (a >= 0.2) return; ell(m.w * k * 1.12, m.h * k * 1.15, m.skin); c.strokeStyle = '#9b1f35'; c.lineWidth = 7 * k; c.lineCap = 'round'; c.beginPath(); c.moveTo(x - m.w * k * 0.3, y); c.quadraticCurveTo(x, y + m.h * k * 0.12, x + m.w * k * 0.3, y); c.stroke(); }
+}
 const TOP = 300, BOT = 1650, MIDY = (TOP + BOT) / 2 + 80;
 function rays(col1, col2, n = 28, rot = 0) { c.save(); c.translate(W / 2, MIDY); c.rotate(rot); for (let i = 0; i < n; i++) { c.fillStyle = i % 2 ? col1 : col2; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 1600, i / n * Math.PI * 2, (i + 1) / n * Math.PI * 2); c.fill(); } c.restore(); }
 function focus(t) { c.save(); c.strokeStyle = 'rgba(20,20,40,0.55)'; for (let i = 0; i < 90; i++) { const a = i * 2.399 + t * 3, r0 = 380 + ((i * 97) % 160); c.lineWidth = 3 + (i % 4) * 3; c.beginPath(); c.moveTo(W / 2 + Math.cos(a) * r0, MIDY + Math.sin(a) * r0 * 1.3); c.lineTo(W / 2 + Math.cos(a) * 1500, MIDY + Math.sin(a) * 1500); c.stroke(); } c.restore(); }
@@ -33,7 +43,7 @@ function header() {
 }
 function scene(l, u, i) {
   const k = u / Math.max(0.01, l.dur); c.save(); c.beginPath(); c.rect(0, TOP, W, BOT - TOP); c.clip();
-  const mood = { boss_okoru: 'angry', boss_gekido: 'angry', me_shock: 'shock', boss_sweat: 'shock', me_guts: 'win', bucho: 'calm' }[l.img] || 'normal';
+  const mood = { boss_okoru: 'angry', boss_gekido: 'angry', me_shock: 'shock', boss_sweat: 'shock', me_guts: 'win', bucho: 'calm' }[l.img] || 'normal'; if (l.fx.two && !l.fx.mood) l.fx.mood = 'normal';
   const mood2 = l.fx.mood || mood;
   if (mood2 === 'angry') { rays('#ff4b4b', '#c8102e', 30, u * 0.3); focus(u); }
   else if (mood2 === 'shock') { rays('#3b3bb8', '#1e1e7a', 30, -u * 0.3); focus(u); }
@@ -41,20 +51,22 @@ function scene(l, u, i) {
   else { const b = IMG.bg_office, kk = Math.max(W / b.width, (BOT - TOP) / b.height) * 1.05; c.drawImage(b, W / 2 - b.width * kk / 2, TOP, b.width * kk, b.height * kk); c.fillStyle = 'rgba(255,255,255,0.25)'; c.fillRect(0, TOP, W, BOT - TOP); }
   const pop = back(u / 0.28), shake = (mood2 === 'angry' || mood2 === 'shock') && u < 0.5 ? Math.sin(u * 90) * 14 * (1 - u / 0.5) : 0;
   const zoom = 1 + u * 0.03;
+  const ev = l.env ? (l.env[Math.floor(u * 30)] ?? 0) : 0; const T = l.fx.nomouth ? -1 : (ev > 0.55 ? 1 : ev > 0.2 ? 0.4 : 0);
   c.save(); c.translate(shake, 0);
-  if (l.img === 'boss_sweat') { fit(IMG.boss_okoru, W / 2, MIDY + 330, 1500, 1500, pop * zoom); for (const [dx, dy, s] of [[180, -260, 1], [290, -170, 0.8], [120, -120, 0.7]]) { const yy = MIDY + dy + ((u * 120 + dx) % 60); c.fillStyle = '#7fd0ff'; c.strokeStyle = '#fff'; c.lineWidth = 6; c.beginPath(); c.moveTo(W / 2 + dx, yy - 60 * s); c.quadraticCurveTo(W / 2 + dx + 40 * s, yy + 10 * s, W / 2 + dx, yy + 30 * s); c.quadraticCurveTo(W / 2 + dx - 40 * s, yy + 10 * s, W / 2 + dx, yy - 60 * s); c.fill(); c.stroke(); } }
+  if (l.img === 'boss_sweat') { fit(IMG.boss_okoru, W / 2, MIDY + 330, 1500, 1500, pop * zoom, T); for (const [dx, dy, s] of [[180, -260, 1], [290, -170, 0.8], [120, -120, 0.7]]) { const yy = MIDY + dy + ((u * 120 + dx) % 60); c.fillStyle = '#7fd0ff'; c.strokeStyle = '#fff'; c.lineWidth = 6; c.beginPath(); c.moveTo(W / 2 + dx, yy - 60 * s); c.quadraticCurveTo(W / 2 + dx + 40 * s, yy + 10 * s, W / 2 + dx, yy + 30 * s); c.quadraticCurveTo(W / 2 + dx - 40 * s, yy + 10 * s, W / 2 + dx, yy - 60 * s); c.fill(); c.stroke(); } }
   else if (l.img === 'timecard') { fit(IMG.timecard, W / 2 - 200, MIDY + 60, 640, 940, pop * zoom); fit(IMG.me_smile, W / 2 + 270, MIDY + 330, 640, 940, pop); if (i === 5) stamp('遅刻：上司', W / 2, MIDY - 120, (u - 0.8) / 0.3); else stamp('遅刻 0回', W / 2, MIDY - 120, (u - 1.0) / 0.3); }
+  else if (l.fx.two) { const [a, b] = l.fx.two.split(','), R = l.fx.talk === 'L' ? [T, -1] : [-1, T]; fit(IMG[a], W / 2 - 250, MIDY + 280, 620, 1000, pop, R[0]); fit(IMG[b], W / 2 + 260, MIDY + 260, 620, 1050, pop * zoom, R[1]); }
   else if (l.fx.pair) { fit(IMG[l.img], W / 2 - 200, MIDY + 60, 640, 940, pop * zoom); fit(IMG[l.fx.pair], W / 2 + 270, MIDY + 330, 640, 940, pop); }
   else if (l.fx.small) fit(IMG[l.img], W / 2, MIDY + 80, 980, 980, pop * zoom);
   else if (l.img === 'meisai') fit(IMG[l.img], W / 2, MIDY + 80, 980, 980, pop * zoom);
-  else fit(IMG[l.img], W / 2, MIDY + 330, 1500, 1500, pop * zoom);
+  else fit(IMG[l.img], W / 2, MIDY + 330, 1500, 1500, pop * zoom, T);
   if (l.fx.sweat) for (const [dx, dy, s] of [[180, -260, 1], [290, -170, 0.8], [120, -120, 0.7]]) { const yy = MIDY + dy + ((u * 120 + dx) % 60); c.fillStyle = '#7fd0ff'; c.strokeStyle = '#fff'; c.lineWidth = 6; c.beginPath(); c.moveTo(W / 2 + dx, yy - 60 * s); c.quadraticCurveTo(W / 2 + dx + 40 * s, yy + 10 * s, W / 2 + dx, yy + 30 * s); c.quadraticCurveTo(W / 2 + dx - 40 * s, yy + 10 * s, W / 2 + dx, yy - 60 * s); c.fill(); c.stroke(); }
   c.restore();
   if (l.fx.stamp) stamp(l.fx.stamp, W / 2, MIDY - 120, (u - (+l.fx.st || 0.6)) / 0.3);
   if (l.fx.burst) burst(l.fx.bx === 'l' ? 190 : 860, BOT - 300, 150 * back(u / 0.25), l.fx.burst);
   if (l.fx.bolt) { bolt(110, TOP + 300, 1.3 * clamp(u / 0.2)); bolt(860, TOP + 330, 1.1 * clamp(u / 0.25)); }
   if (l.img === 'me_shock') { bolt(110, TOP + 300, 1.3 * clamp(u / 0.2)); bolt(860, TOP + 330, 1.1 * clamp(u / 0.25)); burst(860, BOT - 300, 150 * back(u / 0.25), '!?'); }
-  if ((l.img === 'boss_okoru' || l.img === 'boss_gekido') && !l.fx.burst && !l.fx.noburst) burst(170, BOT - 300, 130 * back(u / 0.25), '怒');
+  if ((l.img === 'boss_okoru' || l.img === 'boss_gekido') && !l.fx.burst && !l.fx.noburst && !l.fx.two) burst(170, BOT - 300, 130 * back(u / 0.25), '怒');
   if (l.img === 'me_guts') burst(860, TOP + 360, 150 * back(u / 0.3), 'スカッ');
   c.restore();
   // テロップ（左上）
