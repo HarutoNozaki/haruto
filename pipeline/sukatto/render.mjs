@@ -10,7 +10,8 @@ const cfg = JSON.parse(fs.readFileSync(`${DIR}/config.json`));
 const L = JSON.parse(fs.readFileSync(`${DIR}/audio/lines.json`));
 let t0 = 0.3; for (const l of L) { l.s = t0; l.e = t0 + l.dur; t0 = l.e + GAP; }
 const TOTAL = t0 + OUTRO;
-const IMG = {}; for (const n of new Set([...L.map(l => l.img).filter(n => n !== 'boss_sweat'), 'bg_office', 'boss_okoru', 'me_smile'])) IMG[n] = await loadImage(new URL(`img/${n}.png`, import.meta.url).pathname);
+for (const l of L) { l.fx = {}; for (const p of (l.fxs || '').split(';').filter(Boolean)) { const [a, ...b] = p.split('='); l.fx[a] = b.join('=') || true; } }
+const IMG = {}; for (const n of new Set([...L.map(l => l.img).filter(n => n !== 'boss_sweat'), ...L.map(l => l.fx.pair).filter(Boolean), 'bg_office', 'boss_okoru', 'me_smile', 'me_guts'])) IMG[n] = await loadImage(new URL(`img/${n}.png`, import.meta.url).pathname);
 const cv = createCanvas(W, H), c = cv.getContext('2d');
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ease = k => 1 - Math.pow(1 - clamp(k), 3);
 const back = k => { k = clamp(k); const s = 1.7; return 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2); };
@@ -33,20 +34,27 @@ function header() {
 function scene(l, u, i) {
   const k = u / Math.max(0.01, l.dur); c.save(); c.beginPath(); c.rect(0, TOP, W, BOT - TOP); c.clip();
   const mood = { boss_okoru: 'angry', boss_gekido: 'angry', me_shock: 'shock', boss_sweat: 'shock', me_guts: 'win', bucho: 'calm' }[l.img] || 'normal';
-  if (mood === 'angry') { rays('#ff4b4b', '#c8102e', 30, u * 0.3); focus(u); }
-  else if (mood === 'shock') { rays('#3b3bb8', '#1e1e7a', 30, -u * 0.3); focus(u); }
-  else if (mood === 'win') rays('#ffd23f', '#ff9f1c', 30, u * 0.6);
+  const mood2 = l.fx.mood || mood;
+  if (mood2 === 'angry') { rays('#ff4b4b', '#c8102e', 30, u * 0.3); focus(u); }
+  else if (mood2 === 'shock') { rays('#3b3bb8', '#1e1e7a', 30, -u * 0.3); focus(u); }
+  else if (mood2 === 'win') rays('#ffd23f', '#ff9f1c', 30, u * 0.6);
   else { const b = IMG.bg_office, kk = Math.max(W / b.width, (BOT - TOP) / b.height) * 1.05; c.drawImage(b, W / 2 - b.width * kk / 2, TOP, b.width * kk, b.height * kk); c.fillStyle = 'rgba(255,255,255,0.25)'; c.fillRect(0, TOP, W, BOT - TOP); }
-  const pop = back(u / 0.28), shake = (mood === 'angry' || mood === 'shock') && u < 0.5 ? Math.sin(u * 90) * 14 * (1 - u / 0.5) : 0;
+  const pop = back(u / 0.28), shake = (mood2 === 'angry' || mood2 === 'shock') && u < 0.5 ? Math.sin(u * 90) * 14 * (1 - u / 0.5) : 0;
   const zoom = 1 + u * 0.03;
   c.save(); c.translate(shake, 0);
   if (l.img === 'boss_sweat') { fit(IMG.boss_okoru, W / 2, MIDY + 330, 1500, 1500, pop * zoom); for (const [dx, dy, s] of [[180, -260, 1], [290, -170, 0.8], [120, -120, 0.7]]) { const yy = MIDY + dy + ((u * 120 + dx) % 60); c.fillStyle = '#7fd0ff'; c.strokeStyle = '#fff'; c.lineWidth = 6; c.beginPath(); c.moveTo(W / 2 + dx, yy - 60 * s); c.quadraticCurveTo(W / 2 + dx + 40 * s, yy + 10 * s, W / 2 + dx, yy + 30 * s); c.quadraticCurveTo(W / 2 + dx - 40 * s, yy + 10 * s, W / 2 + dx, yy - 60 * s); c.fill(); c.stroke(); } }
   else if (l.img === 'timecard') { fit(IMG.timecard, W / 2 - 200, MIDY + 60, 640, 940, pop * zoom); fit(IMG.me_smile, W / 2 + 270, MIDY + 330, 640, 940, pop); if (i === 5) stamp('遅刻：上司', W / 2, MIDY - 120, (u - 0.8) / 0.3); else stamp('遅刻 0回', W / 2, MIDY - 120, (u - 1.0) / 0.3); }
+  else if (l.fx.pair) { fit(IMG[l.img], W / 2 - 200, MIDY + 60, 640, 940, pop * zoom); fit(IMG[l.fx.pair], W / 2 + 270, MIDY + 330, 640, 940, pop); }
+  else if (l.fx.small) fit(IMG[l.img], W / 2, MIDY + 80, 980, 980, pop * zoom);
   else if (l.img === 'meisai') fit(IMG[l.img], W / 2, MIDY + 80, 980, 980, pop * zoom);
   else fit(IMG[l.img], W / 2, MIDY + 330, 1500, 1500, pop * zoom);
+  if (l.fx.sweat) for (const [dx, dy, s] of [[180, -260, 1], [290, -170, 0.8], [120, -120, 0.7]]) { const yy = MIDY + dy + ((u * 120 + dx) % 60); c.fillStyle = '#7fd0ff'; c.strokeStyle = '#fff'; c.lineWidth = 6; c.beginPath(); c.moveTo(W / 2 + dx, yy - 60 * s); c.quadraticCurveTo(W / 2 + dx + 40 * s, yy + 10 * s, W / 2 + dx, yy + 30 * s); c.quadraticCurveTo(W / 2 + dx - 40 * s, yy + 10 * s, W / 2 + dx, yy - 60 * s); c.fill(); c.stroke(); }
   c.restore();
+  if (l.fx.stamp) stamp(l.fx.stamp, W / 2, MIDY - 120, (u - (+l.fx.st || 0.6)) / 0.3);
+  if (l.fx.burst) burst(l.fx.bx === 'l' ? 190 : 860, BOT - 300, 150 * back(u / 0.25), l.fx.burst);
+  if (l.fx.bolt) { bolt(110, TOP + 300, 1.3 * clamp(u / 0.2)); bolt(860, TOP + 330, 1.1 * clamp(u / 0.25)); }
   if (l.img === 'me_shock') { bolt(110, TOP + 300, 1.3 * clamp(u / 0.2)); bolt(860, TOP + 330, 1.1 * clamp(u / 0.25)); burst(860, BOT - 300, 150 * back(u / 0.25), '!?'); }
-  if (l.img === 'boss_okoru' || l.img === 'boss_gekido') burst(170, BOT - 300, 130 * back(u / 0.25), '怒');
+  if ((l.img === 'boss_okoru' || l.img === 'boss_gekido') && !l.fx.burst && !l.fx.noburst) burst(170, BOT - 300, 130 * back(u / 0.25), '怒');
   if (l.img === 'me_guts') burst(860, TOP + 360, 150 * back(u / 0.3), 'スカッ');
   c.restore();
   // テロップ（左上）
@@ -54,7 +62,7 @@ function scene(l, u, i) {
   outlined(l.tel, 36, TOP + 28, l.tel.split('\n').some(s => [...s].length > 9) ? 86 : 96, '#ffffff', '#111', 0.24); c.restore();
 }
 function outro(u) {
-  rays('#ffd23f', '#ff9f1c', 30, u * 0.6); fit(IMG.me_guts, W / 2, MIDY + 200, 1000, 1000, back(u / 0.3));
+  rays('#ffd23f', '#ff9f1c', 30, u * 0.6); fit(IMG[cfg.outro_img || 'me_guts'], W / 2, MIDY + 200, 1000, 1000, back(u / 0.3));
   outlined('チャンネル登録\nよろしくね！', W / 2, TOP + 60, 110, '#ffffff', '#e8183a', 0.22, 'Dela', 'center');
 }
 function frame(t) {
