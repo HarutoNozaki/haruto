@@ -51,6 +51,7 @@ function scene(l, u, i) {
   if (mood2 === 'angry') { rays('#ff4b4b', '#c8102e', 30, u * 0.3); focus(u); }
   else if (mood2 === 'shock') { rays('#3b3bb8', '#1e1e7a', 30, -u * 0.3); focus(u); }
   else if (mood2 === 'win') rays('#ffd23f', '#ff9f1c', 30, u * 0.6);
+  else if (cfg.bgcol) { const g = c.createLinearGradient(0, TOP, 0, BOT); g.addColorStop(0, cfg.bgcol); g.addColorStop(1, '#ffffff'); c.fillStyle = g; c.fillRect(0, TOP, W, BOT - TOP); }
   else { const b = IMG.bg_office, kk = Math.max(W / b.width, (BOT - TOP) / b.height) * 1.05; c.drawImage(b, W / 2 - b.width * kk / 2, TOP, b.width * kk, b.height * kk); c.fillStyle = 'rgba(255,255,255,0.25)'; c.fillRect(0, TOP, W, BOT - TOP); }
   const pop = back(u / 0.28), shake = (mood2 === 'angry' || mood2 === 'shock') && u < 0.5 ? Math.sin(u * 90) * 14 * (1 - u / 0.5) : 0;
   const zoom = 1 + u * 0.03;
