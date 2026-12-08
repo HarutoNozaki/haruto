@@ -54,7 +54,7 @@ function scene(l, u, i) {
   else { const b = IMG.bg_office, kk = Math.max(W / b.width, (BOT - TOP) / b.height) * 1.05; c.drawImage(b, W / 2 - b.width * kk / 2, TOP, b.width * kk, b.height * kk); c.fillStyle = 'rgba(255,255,255,0.25)'; c.fillRect(0, TOP, W, BOT - TOP); }
   const pop = back(u / 0.28), shake = (mood2 === 'angry' || mood2 === 'shock') && u < 0.5 ? Math.sin(u * 90) * 14 * (1 - u / 0.5) : 0;
   const zoom = 1 + u * 0.03;
-  const ev = l.env ? (l.env[Math.floor(u * 30)] ?? 0) : 0; const fr = Math.floor(u * 30), T = l.fx.nomouth ? -1 : (ev > 0.2 && fr % 6 < 3 ? (ev > 0.6 ? 1 : 0.4) : 0);
+  const ev = l.env ? (l.env[Math.floor(u * 30)] ?? 0) : 0; const fr = Math.floor(u * 30), T = (l.fx.nomouth || !cfg.kuchipaku) ? -1 : (ev > 0.2 && fr % 6 < 3 ? (ev > 0.6 ? 1 : 0.4) : 0);
   c.save(); c.translate(shake, 0);
   if (l.img === 'boss_sweat') { fit(IMG.boss_okoru, W / 2, MIDY + 330, 1500, 1500, pop * zoom, T); for (const [dx, dy, s] of [[180, -260, 1], [290, -170, 0.8], [120, -120, 0.7]]) { const yy = MIDY + dy + ((u * 120 + dx) % 60); c.fillStyle = '#7fd0ff'; c.strokeStyle = '#fff'; c.lineWidth = 6; c.beginPath(); c.moveTo(W / 2 + dx, yy - 60 * s); c.quadraticCurveTo(W / 2 + dx + 40 * s, yy + 10 * s, W / 2 + dx, yy + 30 * s); c.quadraticCurveTo(W / 2 + dx - 40 * s, yy + 10 * s, W / 2 + dx, yy - 60 * s); c.fill(); c.stroke(); } }
   else if (l.img === 'timecard') { fit(IMG.timecard, W / 2 - 200, MIDY + 60, 640, 940, pop * zoom); fit(IMG.me_smile, W / 2 + 270, MIDY + 330, 640, 940, pop); if (i === 5) stamp('遅刻：上司', W / 2, MIDY - 120, (u - 0.8) / 0.3); else stamp('遅刻 0回', W / 2, MIDY - 120, (u - 1.0) / 0.3); }
