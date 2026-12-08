@@ -12,6 +12,7 @@ let t0 = 0.3; for (const l of L) { l.s = t0; l.e = t0 + l.dur; t0 = l.e + GAP; }
 const TOTAL = t0 + OUTRO;
 for (const l of L) { l.fx = {}; for (const p of (l.fxs || '').split(';').filter(Boolean)) { const [a, ...b] = p.split('='); l.fx[a] = b.join('=') || true; } }
 const IMG = {}; for (const n of new Set([...L.map(l => l.img).filter(n => n !== 'boss_sweat'), ...L.map(l => l.fx.pair).filter(Boolean), ...L.flatMap(l => l.fx.two ? l.fx.two.split(',').filter(n => !n.endsWith('_r')) : []), 'bg_office', 'boss_okoru', 'me_smile', 'me_guts'])) { IMG[n] = await loadImage(new URL(`img/${n}.png`, import.meta.url).pathname); IMG[n].name = n; }
+const MO = await loadImage(new URL('img/mouth_open.png', import.meta.url).pathname), MC = await loadImage(new URL('img/mouth_close.png', import.meta.url).pathname);
 const MOUTH = JSON.parse(fs.readFileSync(new URL('mouth.json', import.meta.url)));
 const cv = createCanvas(W, H), c = cv.getContext('2d');
 // 2人ならび用：他の人が写っている絵は本人だけ切り出す（名前_r）
@@ -26,9 +27,11 @@ function outlined(txt, x, y, size, fill, stroke = '#111', sw = 0.22, font = 'Del
 let TALK = 0; // 今しゃべっている口の開き 0〜1（-1=口パクなし）
 function fit(img, cx, cy, maxW, maxH, sc = 1, talk = -1) { const k = Math.min(maxW / img.width, maxH / img.height) * sc, ox = cx - img.width * k / 2, oy = cy - img.height * k / 2; c.drawImage(img, ox, oy, img.width * k, img.height * k); const m = MOUTH[img.name]; if (m && talk >= 0) mouth(m, ox + m.x * k, oy + m.y * k, k, talk); }
 function mouth(m, x, y, k, a) {
-  const ell = (w, h, f) => { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, w / 2, h / 2, 0, 0, Math.PI * 2); c.fill(); };
-  if (!m.open) { if (a < 0.2) return; ell(m.w * k * 1.15, m.h * k * 1.3, m.skin); const w = m.w * k * 0.8, h = m.h * k * (a > 0.6 ? 1.6 : 0.9); c.save(); c.beginPath(); c.ellipse(x, y, w / 2, h / 2, 0, 0, Math.PI * 2); c.clip(); c.fillStyle = '#9b1f35'; c.fillRect(x - w, y - h, w * 2, h * 2); c.fillStyle = '#e86a7a'; c.beginPath(); c.ellipse(x, y + h * 0.45, w * 0.32, h * 0.35, 0, 0, Math.PI * 2); c.fill(); c.restore(); c.strokeStyle = '#6e1020'; c.lineWidth = 3 * k; c.beginPath(); c.ellipse(x, y, w / 2, h / 2, 0, 0, Math.PI * 2); c.stroke(); }
-  else { if (a >= 0.2) return; ell(m.w * k * 1.12, m.h * k * 1.15, m.skin); c.strokeStyle = '#9b1f35'; c.lineWidth = 7 * k; c.lineCap = 'round'; c.beginPath(); c.moveTo(x - m.w * k * 0.3, y); c.quadraticCurveTo(x, y + m.h * k * 0.12, x + m.w * k * 0.3, y); c.stroke(); }
+  // いらすとやの口（mouth_open/mouth_close）を貼る。元の口は肌色でぼかして消す
+  const hide = (w, h) => { const g = c.createRadialGradient(x, y, 0, x, y, w / 2); g.addColorStop(0, m.skin); g.addColorStop(0.85, m.skin); g.addColorStop(1, m.skin + '00'); c.save(); c.translate(x, y); c.scale(1, h / w); c.translate(-x, -y); c.fillStyle = g; c.beginPath(); c.arc(x, y, w / 2, 0, Math.PI * 2); c.fill(); c.restore(); };
+  const put = (s, w, hs = 1, dy = 0) => { const h = s.height * w / s.width * hs; c.drawImage(s, x - w / 2, y - h / 2 + dy, w, h); };
+  if (!m.open) { if (a <= 0) return; hide(m.w * k * 1.5, m.h * k * 2.2); put(MO, Math.min(m.w, 80) * k * 0.9, a > 0.6 ? 1 : 0.6, m.h * k * 0.15); }
+  else { if (a > 0) return; hide(m.w * k * 1.25, m.h * k * 1.35); put(MC, m.w * k * 0.6); }
 }
 const TOP = 300, BOT = 1650, MIDY = (TOP + BOT) / 2 + 80;
 function rays(col1, col2, n = 28, rot = 0) { c.save(); c.translate(W / 2, MIDY); c.rotate(rot); for (let i = 0; i < n; i++) { c.fillStyle = i % 2 ? col1 : col2; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 1600, i / n * Math.PI * 2, (i + 1) / n * Math.PI * 2); c.fill(); } c.restore(); }
@@ -51,7 +54,7 @@ function scene(l, u, i) {
   else { const b = IMG.bg_office, kk = Math.max(W / b.width, (BOT - TOP) / b.height) * 1.05; c.drawImage(b, W / 2 - b.width * kk / 2, TOP, b.width * kk, b.height * kk); c.fillStyle = 'rgba(255,255,255,0.25)'; c.fillRect(0, TOP, W, BOT - TOP); }
   const pop = back(u / 0.28), shake = (mood2 === 'angry' || mood2 === 'shock') && u < 0.5 ? Math.sin(u * 90) * 14 * (1 - u / 0.5) : 0;
   const zoom = 1 + u * 0.03;
-  const ev = l.env ? (l.env[Math.floor(u * 30)] ?? 0) : 0; const T = l.fx.nomouth ? -1 : (ev > 0.55 ? 1 : ev > 0.2 ? 0.4 : 0);
+  const ev = l.env ? (l.env[Math.floor(u * 30)] ?? 0) : 0; const fr = Math.floor(u * 30), T = l.fx.nomouth ? -1 : (ev > 0.2 && fr % 6 < 3 ? (ev > 0.6 ? 1 : 0.4) : 0);
   c.save(); c.translate(shake, 0);
   if (l.img === 'boss_sweat') { fit(IMG.boss_okoru, W / 2, MIDY + 330, 1500, 1500, pop * zoom, T); for (const [dx, dy, s] of [[180, -260, 1], [290, -170, 0.8], [120, -120, 0.7]]) { const yy = MIDY + dy + ((u * 120 + dx) % 60); c.fillStyle = '#7fd0ff'; c.strokeStyle = '#fff'; c.lineWidth = 6; c.beginPath(); c.moveTo(W / 2 + dx, yy - 60 * s); c.quadraticCurveTo(W / 2 + dx + 40 * s, yy + 10 * s, W / 2 + dx, yy + 30 * s); c.quadraticCurveTo(W / 2 + dx - 40 * s, yy + 10 * s, W / 2 + dx, yy - 60 * s); c.fill(); c.stroke(); } }
   else if (l.img === 'timecard') { fit(IMG.timecard, W / 2 - 200, MIDY + 60, 640, 940, pop * zoom); fit(IMG.me_smile, W / 2 + 270, MIDY + 330, 640, 940, pop); if (i === 5) stamp('遅刻：上司', W / 2, MIDY - 120, (u - 0.8) / 0.3); else stamp('遅刻 0回', W / 2, MIDY - 120, (u - 1.0) / 0.3); }
