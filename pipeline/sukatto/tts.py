@@ -1,12 +1,12 @@
 import json,urllib.request,urllib.parse,wave,os
-H='http://127.0.0.1:50021'; FIX={'日曜':'にちよう','35%':'さんじゅうごパーセント','手当':'てあて','1年':'いちねん','本人':'ほんにん','有給':'ゆうきゅう','2年':'にねん','5日':'いつか','20日':'はつか','原則':'げんそく'}
+H='http://127.0.0.1:50021'; FIX={'3割':'さんわり','黒田':'くろだ','日曜':'にちよう','35%':'さんじゅうごパーセント','手当':'てあて','1年':'いちねん','本人':'ほんにん','有給':'ゆうきゅう','2年':'にねん','5日':'いつか','20日':'はつか','原則':'げんそく'}
 L=[l.rstrip('\n').split('|') for l in open('lines.txt',encoding='utf-8') if l.strip()]
 out=[]
 for i,(img,spk,txt,tel,*fx) in enumerate(L):
   t=txt
   for a,b in FIX.items(): t=t.replace(a,b)
   q=json.loads(urllib.request.urlopen(urllib.request.Request(H+'/audio_query?speaker=%s&text=%s'%(spk,urllib.parse.quote(t)),method='POST')).read())
-  q['speedScale']=1.18; q['prePhonemeLength']=0.05; q['postPhonemeLength']=0.08
+  q['speedScale']=float(os.environ.get('SPEED','1.18')); q['prePhonemeLength']=0.05; q['postPhonemeLength']=0.08
   if spk in('13','12'): q['intonationScale']=1.3
   w=urllib.request.urlopen(urllib.request.Request(H+'/synthesis?speaker=%s'%spk,data=json.dumps(q).encode(),headers={'Content-Type':'application/json'})).read()
   p='audio/l%02d.wav'%i; open(p,'wb').write(w)
