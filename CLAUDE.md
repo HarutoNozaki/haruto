@@ -75,6 +75,11 @@
 | 12/8 17:00 | 高校 第3話 弥生時代 Part1 米づくりで何が変わった？（4:37） | 2156785389274614640 | 1XUvIB3kzbNfhMvTTLfdslySkrNyWQQTB / 1Bhffc9F01K_MZFflKhzTGTdpd3d225_s |
 | 12/9 12:00 | 中学 第4話 宗教のおこり 世界の三大宗教はどこで生まれた？（4:08） | -8195314196917042323 | 1WebLWpulJ_yNWzNwi0VzGuI0OqlQDS7X / 1jOHBjbMnJATj9mI08uM5QGj6TAjOL-N7 |
 | 12/9 17:00 | 高校 第4話 弥生時代 Part2 ムラはどうやってクニになった？（4:50） | 727683717754867527 | 1VvN3e9OH8Rifq_wDznv1L6Qsrx1LanVz / 1tThXerOcoPW3UULMw8jGKKcqxqozUBW0 |
+| 12/11 12:00 | 【再投稿・画質直し】中学 第3話 古代文明 Part2（12/10 ユーザー「第3話から画質変だから3消すから3話から投稿しよ」） | 3663844689684810364 | 1uLhMz1U7biD1AzvSMUzES46zzHRKRhGH / 11mgST8opVy6g_xkOH4dp37eE705zgdkS |
+| 12/11 17:00 | 【再投稿】高校 第3話 弥生時代 Part1 | -6438419260360801378 | 1zBfU6yeNv8MFuFM0oxp4EYW6aXmabhbP / 1Bhffc9F01K_MZFflKhzTGTdpd3d225_s |
+| 12/12 12:00 | 【再投稿】中学 第4話 宗教のおこり | 388645019119538092 | 1XYuSdPZnuGxMj2x1OflJtUeh3bM6KREs / 1jOHBjbMnJATj9mI08uM5QGj6TAjOL-N7 |
+| 12/12 17:00 | 【再投稿】高校 第4話 弥生時代 Part2 | -1378046042219589839 | 1jio50oOpAUztYz9Bz5Q04BI4z91MJ5VS / 1tThXerOcoPW3UULMw8jGKKcqxqozUBW0 |
+- **12/10 決定: 第3話・第4話は画質を直して 12/11・12/12 に再投稿（予約済み・ショートは作らない＝前に出したので）。新しい第5話は 12/13 分から（12/12 夜の自動制作で作る）。12/10 夜・12/11 夜の自動制作では歴史は作らない。** 古い第3・4話はユーザーが YouTube Studio で削除。
 - **ショート（12/6 ユーザー「ショートも時間で自動投稿」）**: 1話2本。中学 13:00・19:00、高校 18:00・20:00（本編の字幕なし版 nocap.mp4 から mkshort、見本 rekishi01/shorts/s1.json）。**最後のカード（12/6 ユーザー指示）**: 上に「中学・高校の歴史の教科書を／まるごとアニメで解説中！」（config pitch1/pitch2）＋ずんだもん「本編では、中学と高校の歴史の教科書を、まるごとアニメでわかりやすく解説中なのだ！ぜひ本編で見てね！」（short/outro_voice_rekishi2.wav, outro_dur 8.6）。説明欄にも「本編では、中学・高校の歴史の教科書をまるごとアニメでわかりやすく解説しています！ぜひ本編で見てください」。「わかる」より「まるごとわかる」と言う。**冒頭（12/6 ユーザー「ショートも本編の冒頭のやつ入れて」）**: 本編の黒板チョーク「アニメでわかる 歴史の教科書」0〜4.35秒（「中学教科書版！」カードとつむぎ「中学教科書版、」まで。12/6 ユーザー「中学教科書版！とかだけ入れて」。第N話・Partの声は入れない）をショートの頭に付ける（config `"intro":[0.0,4.35],"hook":false`）。
 | 公開 | ショート | uuid | Drive |
 |---|---|---|---|
