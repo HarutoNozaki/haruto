@@ -1,6 +1,8 @@
 // いらすとや劇場 本編（横1920x1080）: node render_main.mjs <dir> still t...|frames
 import fs from 'node:fs';
 import { createCanvas, loadImage, GlobalFonts } from '@napi-rs/canvas';
+import { loadDefaultJapaneseParser } from 'budoux';
+const BDX = loadDefaultJapaneseParser();
 const F = new URL('../fonts/', import.meta.url).pathname;
 GlobalFonts.registerFromPath(F + 'DelaGothicOne-Regular.ttf', 'Dela');
 GlobalFonts.registerFromPath(F + 'ZenMaruGothic-Bold.ttf', 'ZenMaru');
@@ -29,7 +31,9 @@ function sweat(u) { for (const [dx, dy, s] of [[230, -300, 1.2], [340, -200, 1],
 const OBJ = new Set(['kikaku', 'pc_back', 'hakusyu', 'present', 'zangyo', 'bucho', 'dogeza', 'copy_machine', 'syorui', 'ochakumi', 'graph_trouble', 'calendar', 'jimu']);
 const MOODS = { boss_okoru: 'angry', boss_gekido: 'angry', me_shock: 'shock', boss_sweat: 'shock', me_guts: 'win', me_cry: 'sad' };
 const NAMECOL = { 'たける': '#2f7de1', '黒田先輩': '#d9322b', '部長': '#2e9e5b', 'さくら': '#e5559a', '佐藤さん': '#e5559a', '課長': '#d9322b', '社長': '#2e9e5b' };
-function wrap(s, n) { const ch = [...s], out = []; let cur = []; for (let i = 0; i < ch.length; i++) { cur.push(ch[i]); if (cur.length >= n && !'、。！？）」…'.includes(ch[i + 1] || '') && i < ch.length - 1) { out.push(cur.join('')); cur = []; } } if (cur.length) out.push(cur.join('')); return out; }
+function wrapChars(s, n) { const ch = [...s], out = []; let cur = []; for (let i = 0; i < ch.length; i++) { cur.push(ch[i]); if (cur.length >= n && !'、。！？）」…'.includes(ch[i + 1] || '') && i < ch.length - 1) { out.push(cur.join('')); cur = []; } } if (cur.length) out.push(cur.join('')); return out; }
+// BudouX で文節ごとに区切って、n文字をこえる前で改行（自然な日本語の改行）。文節が長すぎるときだけ文字で切る
+function wrap(s, n) { if ([...s].length <= n) return [s]; const out = []; let cur = ''; for (const ph of BDX.parse(s)) { if ([...cur + ph].length > n && cur) { out.push(cur); cur = ''; } if ([...ph].length > n) { const w = wrapChars(ph, n); out.push(...w.slice(0, -1)); cur = w[w.length - 1]; } else cur += ph; } if (cur) out.push(cur); return out; }
 function sub(l, u) {
   c.save(); c.globalAlpha = 0.78; c.fillStyle = '#111'; c.beginPath(); c.roundRect(110, 850, 1700, 200, 26); c.fill(); c.restore();
   c.strokeStyle = '#fff'; c.lineWidth = 5; c.beginPath(); c.roundRect(110, 850, 1700, 200, 26); c.stroke();

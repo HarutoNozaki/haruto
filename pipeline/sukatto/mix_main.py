@@ -1,3 +1,4 @@
+import os
 # 本編（横）用: タイムライン（章カード・間）＋BGM（自作）＋効果音＋ミックス。python3 mix_main.py m01
 import json,sys,subprocess,numpy as np
 D=sys.argv[1]; L=json.load(open(f'{D}/audio/lines.json')); SR=48000; GAP=0.4; CH=2.0; OUT=4.0
@@ -58,3 +59,7 @@ print('BGM/ナレ 話し中 %.0f%% 無音 %.0f%%'%(100*rms(bgmL,spk)/rms(narL,sp
 y=narL+bgmL+sfx*0.35; y=y[:int(T*SR)]; y=y/np.abs(y).max()*0.92
 subprocess.run(['ffmpeg','-v','error','-y','-f','f64le','-ar',str(SR),'-ac','1','-i','-','-ar','48000',f'{D}/audio/mix.wav'],input=y.tobytes())
 json.dump(L,open(f'{D}/audio/lines.json','w'),ensure_ascii=False,indent=0); json.dump({'T':T,'outro':t},open(f'{D}/audio/tl.json','w')); print('T',round(T,1))
+
+# 音量をYouTube基準（-14 LUFS 前後）にそろえる（ffmpeg-normalize。12/9〜。前は -23 LUFS で他の動画より小さかった）
+_m = f'{D}/audio/mix.wav'; _t = f'{D}/audio/mix_raw.wav'; os.replace(_m, _t)
+subprocess.run(['ffmpeg-normalize', _t, '-o', _m, '-nt', 'ebu', '-t', '-14', '-tp', '-1.5', '-c:a', 'pcm_s16le', '-ar', '48000', '-f', '-q'], check=True)
