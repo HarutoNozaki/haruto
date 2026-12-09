@@ -37,3 +37,5 @@ pipeline/sukatto/*/audio/*.wav
 pipeline/sukatto/*.mp4
 pipeline/sukatto/*.png
 pipeline/sukatto/up/
+pipeline/sukatto/*/audio/
+pipeline/sukatto/*/out/
