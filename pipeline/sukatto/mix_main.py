@@ -35,7 +35,7 @@ def mood(l):
   f=fx(l); m=f.get('mood') or {'boss_okoru':'tense','boss_gekido':'tense','me_shock':'tense','boss_sweat':'win','me_cry':'tense','dogeza':'win','me_guts':'win'}.get(l['img'],'')
   return {'angry':'tense','shock':'tense','win':'win'}.get(m,m) or 'light'
 C=261.63; st=lambda n: C*2**(n/12)
-P={'light':(100,[0,4,7,12,7,4,9,7],[0,-3,-7,-5]),'tense':(84,[0,3,7,3,8,7,3,2],[-3,-4,-7,-8]),'win':(126,[0,4,7,12,14,12,7,4],[0,5,-3,7])}
+P={'light':(100,[0,4,7,12,7,4,9,7],[0,-3,-7,-5]),'tense':(84,[0,3,7,3,8,7,3,2],[-3,-4,-7,-8]),'win':(126,[0,4,7,12,14,12,7,4],[0,5,-3,7]),'sad':(72,[0,3,7,3,5,3,0,-2],[-3,-5,-7,-5])}
 blocks=[]; cur=None
 for l in L:
   m=mood(l); s=l.get('cs',l['s'])

@@ -1,0 +1,10 @@
+boy_smile|12|先生、宿題は、犬が食べました！|「先生、宿題は\n犬が食べました！」|
+sensei_okoru|13|ほう。じゃあ明日、その犬を、連れてきなさい。|「明日その犬を\n連れてきなさい」|small;mood=angry
+boy_shock|12|えっ…！|「えっ…！」|mood=shock;bolt
+dog|3|次の日。本当に、犬を連れてきた。|次の日\n本当に連れてきた|small;burst=ワン
+dog|12|ほら、ポチ。先生に、ノートを返して。|「ポチ、先生に\nノートを返して」|small
+dog|3|犬は、ノートをくわえて、先生にわたした。|ノートを\n先生にわたした|small;mood=win
+sensei_okoru|13|どれどれ…。ん？ まっ白じゃないか！|「ん？\nまっ白じゃないか！」|small;mood=angry;stamp=白紙;st=1.4
+boy_cry|12|ポチ…。ちゃんと、食べてくれなかったのか…。|「ポチ…ちゃんと\n食べなかったのか…」|mood=shock
+sensei_okoru|13|犬は悪くない！今日中に、やってきなさい！|「犬は悪くない！\n今日中にやりなさい！」|small;mood=angry;burst=怒
+boy_cry|12|はい…。|「はい…」|
