@@ -20,8 +20,8 @@ const CROP = { boss_gekido: [300, 0, 800, 753], boss_okoru: [370, 0, 786, 800] }
 for (const [n, [x0, y0, x1, y1]] of Object.entries(CROP)) { if (!IMG[n]) IMG[n] = await loadImage(new URL(`img/${n}.png`, import.meta.url).pathname); const cc = createCanvas(x1 - x0, y1 - y0); cc.getContext('2d').drawImage(IMG[n], -x0, -y0); cc.name = n + '_r'; IMG[n + '_r'] = cc; if (MOUTH[n]) MOUTH[n + '_r'] = { ...MOUTH[n], x: MOUTH[n].x - x0, y: MOUTH[n].y - y0 }; }
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ease = k => 1 - Math.pow(1 - clamp(k), 3);
 const back = k => { k = clamp(k); const s = 1.7; return 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2); };
-function outlined(txt, x, y, size, fill, stroke = '#111', sw = 0.22, font = 'Dela', align = 'left') {
-  c.font = `${size}px ${font}`; c.textAlign = align; c.textBaseline = 'top'; c.lineJoin = 'round';
+function outlined(txt, x, y, size, fill, stroke = '#111', sw = 0.22, font = 'Dela', align = 'left', maxW = 0) {
+  c.font = `${size}px ${font}`; if (maxW) { const w = Math.max(...txt.split('\n').map(s => c.measureText(s).width)) * (1 + sw * 0.5); if (w > maxW) { size = Math.floor(size * maxW / w); c.font = `${size}px ${font}`; } } c.textAlign = align; c.textBaseline = 'top'; c.lineJoin = 'round';
   txt.split('\n').forEach((s, i) => { const yy = y + i * size * 1.18; c.lineWidth = size * sw; c.strokeStyle = stroke; c.strokeText(s, x, yy); c.fillStyle = fill; c.fillText(s, x, yy); });
 }
 let TALK = 0; // 今しゃべっている口の開き 0〜1（-1=口パクなし）
@@ -33,7 +33,7 @@ function mouth(m, x, y, k, a) {
   if (!m.open) { if (a <= 0) return; hide(m.w * k * 1.5, m.h * k * 2.2); put(MO, Math.min(m.w, 80) * k * 0.9, a > 0.6 ? 1 : 0.6, m.h * k * 0.15); }
   else { if (a > 0) return; hide(m.w * k * 1.25, m.h * k * 1.35); put(MC, m.w * k * 0.6); }
 }
-const TOP = 300, BOT = 1650, MIDY = (TOP + BOT) / 2 + 80;
+const SAFE = 130, TOP = 300, BOT = 1650, MIDY = (TOP + BOT) / 2 + 80;
 function rays(col1, col2, n = 28, rot = 0) { c.save(); c.translate(W / 2, MIDY); c.rotate(rot); for (let i = 0; i < n; i++) { c.fillStyle = i % 2 ? col1 : col2; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 1600, i / n * Math.PI * 2, (i + 1) / n * Math.PI * 2); c.fill(); } c.restore(); }
 function focus(t) { c.save(); c.strokeStyle = 'rgba(20,20,40,0.55)'; for (let i = 0; i < 90; i++) { const a = i * 2.399 + t * 3, r0 = 380 + ((i * 97) % 160); c.lineWidth = 3 + (i % 4) * 3; c.beginPath(); c.moveTo(W / 2 + Math.cos(a) * r0, MIDY + Math.sin(a) * r0 * 1.3); c.lineTo(W / 2 + Math.cos(a) * 1500, MIDY + Math.sin(a) * 1500); c.stroke(); } c.restore(); }
 function bolt(x, y, s, col = '#ff2d6f') { c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = col; c.strokeStyle = '#fff'; c.lineWidth = 10; c.beginPath(); [[0, 0], [60, 0], [30, 90], [80, 90], [-10, 260], [20, 130], [-30, 130]].forEach(([a, b], i) => i ? c.lineTo(a, b) : c.moveTo(a, b)); c.closePath(); c.stroke(); c.fill(); c.restore(); }
@@ -41,8 +41,8 @@ function burst(x, y, r, txt, col = '#ffe14d') { c.save(); c.translate(x, y); c.f
 function stamp(txt, x, y, k) { if (k <= 0) return; c.save(); c.translate(x, y); c.rotate(-0.2); const s = 1 + (1 - ease(k)) * 1.4; c.scale(s, s); c.globalAlpha = clamp(k * 3); c.strokeStyle = '#e8183a'; c.lineWidth = 14; c.strokeRect(-300, -80, 600, 160); outlined(txt, 0, -58, 104, '#e8183a', '#fff', 0.1, 'Dela', 'center'); c.restore(); }
 function header() {
   const g = c.createLinearGradient(0, 0, 0, TOP); g.addColorStop(0, '#d0101c'); g.addColorStop(1, '#7a0008'); c.fillStyle = g; c.fillRect(0, 0, W, TOP);
-  outlined(cfg.head1, W / 2, 40, 118, '#ffffff', '#111', 0.2, 'Dela', 'center');
-  c.fillStyle = '#111'; c.fillRect(0, 190, W, 100); outlined(cfg.head2, W / 2, 200, 74, '#ffe14d', '#111', 0.16, 'Dela', 'center');
+  outlined(cfg.head1, W / 2, 48, 110, '#ffffff', '#111', 0.2, 'Dela', 'center', W - SAFE * 2);
+  c.fillStyle = '#111'; c.fillRect(0, 190, W, 100); outlined(cfg.head2, W / 2, 205, 70, '#ffe14d', '#111', 0.16, 'Dela', 'center', W - SAFE * 2);
 }
 function scene(l, u, i) {
   const k = u / Math.max(0.01, l.dur); c.save(); c.beginPath(); c.rect(0, TOP, W, BOT - TOP); c.clip();
@@ -57,36 +57,36 @@ function scene(l, u, i) {
   const zoom = 1 + u * 0.03;
   const ev = l.env ? (l.env[Math.floor(u * 30)] ?? 0) : 0; const fr = Math.floor(u * 30), T = (l.fx.nomouth || !cfg.kuchipaku) ? -1 : (ev > 0.2 && fr % 6 < 3 ? (ev > 0.6 ? 1 : 0.4) : 0);
   c.save(); c.translate(shake, 0);
-  if (l.img === 'boss_sweat') { fit(IMG.boss_okoru, W / 2, MIDY + 330, 1500, 1500, pop * zoom, T); for (const [dx, dy, s] of [[180, -260, 1], [290, -170, 0.8], [120, -120, 0.7]]) { const yy = MIDY + dy + ((u * 120 + dx) % 60); c.fillStyle = '#7fd0ff'; c.strokeStyle = '#fff'; c.lineWidth = 6; c.beginPath(); c.moveTo(W / 2 + dx, yy - 60 * s); c.quadraticCurveTo(W / 2 + dx + 40 * s, yy + 10 * s, W / 2 + dx, yy + 30 * s); c.quadraticCurveTo(W / 2 + dx - 40 * s, yy + 10 * s, W / 2 + dx, yy - 60 * s); c.fill(); c.stroke(); } }
-  else if (l.img === 'timecard') { fit(IMG.timecard, W / 2 - 200, MIDY + 60, 640, 940, pop * zoom); fit(IMG.me_smile, W / 2 + 270, MIDY + 330, 640, 940, pop); if (i === 5) stamp('遅刻：上司', W / 2, MIDY - 120, (u - 0.8) / 0.3); else stamp('遅刻 0回', W / 2, MIDY - 120, (u - 1.0) / 0.3); }
-  else if (l.fx.two) { const [a, b] = l.fx.two.split(','), R = l.fx.talk === 'L' ? [T, -1] : [-1, T]; fit(IMG[a], W / 2 - 250, MIDY + 280, 620, 1000, pop, R[0]); fit(IMG[b], W / 2 + 260, MIDY + 260, 620, 1050, pop * zoom, R[1]); }
-  else if (l.fx.pair) { fit(IMG[l.img], W / 2 - 200, MIDY + 60, 640, 940, pop * zoom); fit(IMG[l.fx.pair], W / 2 + 270, MIDY + 330, 640, 940, pop); }
-  else if (l.fx.small) fit(IMG[l.img], W / 2, MIDY + 80, 980, 980, pop * zoom);
-  else if (l.img === 'meisai') fit(IMG[l.img], W / 2, MIDY + 80, 980, 980, pop * zoom);
-  else fit(IMG[l.img], W / 2, MIDY + 330, 1500, 1500, pop * zoom, T);
+  if (l.img === 'boss_sweat') { fit(IMG.boss_okoru, W / 2, MIDY + 230, 1150, 1150, pop * zoom, T); for (const [dx, dy, s] of [[180, -260, 1], [290, -170, 0.8], [120, -120, 0.7]]) { const yy = MIDY + dy + ((u * 120 + dx) % 60); c.fillStyle = '#7fd0ff'; c.strokeStyle = '#fff'; c.lineWidth = 6; c.beginPath(); c.moveTo(W / 2 + dx, yy - 60 * s); c.quadraticCurveTo(W / 2 + dx + 40 * s, yy + 10 * s, W / 2 + dx, yy + 30 * s); c.quadraticCurveTo(W / 2 + dx - 40 * s, yy + 10 * s, W / 2 + dx, yy - 60 * s); c.fill(); c.stroke(); } }
+  else if (l.img === 'timecard') { fit(IMG.timecard, W / 2 - 170, MIDY + 60, 560, 900, pop * zoom); fit(IMG.me_smile, W / 2 + 215, MIDY + 330, 540, 900, pop); if (i === 5) stamp('遅刻：上司', W / 2, MIDY - 120, (u - 0.8) / 0.3); else stamp('遅刻 0回', W / 2, MIDY - 120, (u - 1.0) / 0.3); }
+  else if (l.fx.two) { const [a, b] = l.fx.two.split(','), R = l.fx.talk === 'L' ? [T, -1] : [-1, T]; fit(IMG[a], W / 2 - 205, MIDY + 280, 520, 940, pop, R[0]); fit(IMG[b], W / 2 + 215, MIDY + 260, 540, 980, pop * zoom, R[1]); }
+  else if (l.fx.pair) { fit(IMG[l.img], W / 2 - 170, MIDY + 60, 560, 900, pop * zoom); fit(IMG[l.fx.pair], W / 2 + 215, MIDY + 330, 540, 900, pop); }
+  else if (l.fx.small) fit(IMG[l.img], W / 2, MIDY + 80, 820, 900, pop * zoom);
+  else if (l.img === 'meisai') fit(IMG[l.img], W / 2, MIDY + 80, 820, 900, pop * zoom);
+  else fit(IMG[l.img], W / 2, MIDY + 230, 1150, 1150, pop * zoom, T);
   if (l.fx.sweat) for (const [dx, dy, s] of [[180, -260, 1], [290, -170, 0.8], [120, -120, 0.7]]) { const yy = MIDY + dy + ((u * 120 + dx) % 60); c.fillStyle = '#7fd0ff'; c.strokeStyle = '#fff'; c.lineWidth = 6; c.beginPath(); c.moveTo(W / 2 + dx, yy - 60 * s); c.quadraticCurveTo(W / 2 + dx + 40 * s, yy + 10 * s, W / 2 + dx, yy + 30 * s); c.quadraticCurveTo(W / 2 + dx - 40 * s, yy + 10 * s, W / 2 + dx, yy - 60 * s); c.fill(); c.stroke(); }
   c.restore();
   if (l.fx.stamp) stamp(l.fx.stamp, W / 2, MIDY - 120, (u - (+l.fx.st || 0.6)) / 0.3);
-  if (l.fx.burst) burst(l.fx.bx === 'l' ? 190 : 860, BOT - 300, 150 * back(u / 0.25), l.fx.burst);
-  if (l.fx.bolt) { bolt(110, TOP + 300, 1.3 * clamp(u / 0.2)); bolt(860, TOP + 330, 1.1 * clamp(u / 0.25)); }
-  if (l.img === 'me_shock') { bolt(110, TOP + 300, 1.3 * clamp(u / 0.2)); bolt(860, TOP + 330, 1.1 * clamp(u / 0.25)); burst(860, BOT - 300, 150 * back(u / 0.25), '!?'); }
-  if ((l.img === 'boss_okoru' || l.img === 'boss_gekido') && !l.fx.burst && !l.fx.noburst && !l.fx.two) burst(170, BOT - 300, 130 * back(u / 0.25), '怒');
-  if (l.img === 'me_guts') burst(860, TOP + 360, 150 * back(u / 0.3), 'スカッ');
+  if (l.fx.burst) burst(l.fx.bx === 'l' ? 250 : 830, BOT - 300, 150 * back(u / 0.25), l.fx.burst);
+  if (l.fx.bolt) { bolt(220, TOP + 330, 1.3 * clamp(u / 0.2)); bolt(850, TOP + 360, 1.1 * clamp(u / 0.25)); }
+  if (l.img === 'me_shock') { bolt(220, TOP + 330, 1.3 * clamp(u / 0.2)); bolt(850, TOP + 360, 1.1 * clamp(u / 0.25)); burst(830, BOT - 300, 150 * back(u / 0.25), '!?'); }
+  if ((l.img === 'boss_okoru' || l.img === 'boss_gekido') && !l.fx.burst && !l.fx.noburst && !l.fx.two) burst(250, BOT - 300, 120 * back(u / 0.25), '怒');
+  if (l.img === 'me_guts') burst(830, TOP + 380, 150 * back(u / 0.3), 'スカッ');
   c.restore();
   // テロップ（左上）
   const tk = ease(u / 0.18); c.save(); c.globalAlpha = tk; c.translate(-40 * (1 - tk), 0);
-  outlined(l.tel, 36, TOP + 28, l.tel.split('\n').some(s => [...s].length > 9) ? 86 : 96, '#ffffff', '#111', 0.24); c.restore();
+  outlined(l.tel, W / 2, TOP + 36, 92, '#ffffff', '#111', 0.24, 'Dela', 'center', W - SAFE * 2); c.restore();
 }
 function outro(u) {
-  rays('#ffd23f', '#ff9f1c', 30, u * 0.6); fit(IMG[cfg.outro_img || 'me_guts'], W / 2, MIDY + 200, 1000, 1000, back(u / 0.3));
-  outlined('チャンネル登録\nよろしくね！', W / 2, TOP + 60, 110, '#ffffff', '#e8183a', 0.22, 'Dela', 'center');
+  rays('#ffd23f', '#ff9f1c', 30, u * 0.6); fit(IMG[cfg.outro_img || 'me_guts'], W / 2, MIDY + 200, 820, 900, back(u / 0.3));
+  outlined('チャンネル登録\nよろしくね！', W / 2, TOP + 60, 100, '#ffffff', '#e8183a', 0.22, 'Dela', 'center');
 }
 function frame(t) {
   c.fillStyle = '#111'; c.fillRect(0, 0, W, H); header();
   let i = L.findIndex(l => t < l.e + GAP); if (t >= t0) { c.save(); c.beginPath(); c.rect(0, TOP, W, BOT - TOP); c.clip(); outro(t - t0); c.restore(); }
   else { if (i < 0) i = L.length - 1; scene(L[i], Math.max(0, t - (i ? L[i - 1].e + GAP : 0)), i); }
-  c.fillStyle = '#111'; c.fillRect(0, BOT, W, H - BOT); outlined(cfg.foot, W / 2, BOT + 40, 46, '#ffe14d', '#111', 0.1, 'ZenMaru', 'center');
-  outlined('イラスト：いらすとや', W - 24, H - 60, 28, '#bbbbbb', '#111', 0.1, 'ZenMaru', 'right');
+  c.fillStyle = '#111'; c.fillRect(0, BOT, W, H - BOT); outlined(cfg.foot || 'いらすと小劇場', W / 2, BOT + 40, 46, '#ffe14d', '#111', 0.1, 'ZenMaru', 'center');
+  outlined('イラスト：いらすとや', W - SAFE, H - 60, 28, '#bbbbbb', '#111', 0.1, 'ZenMaru', 'right');
 }
 if (MODE === 'dur') console.log(TOTAL.toFixed(2), JSON.stringify(L.map(l => +l.s.toFixed(2))));
 if (MODE === 'still') for (const s of ARGS) { frame(+s); fs.writeFileSync(`${DIR}/out/s-${s}.png`, cv.toBuffer('image/png')); }
