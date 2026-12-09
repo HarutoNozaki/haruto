@@ -103,7 +103,7 @@
 - **改善案はどんどん出す（12/4 ユーザー希望「じゃんじゃん言って」）**: 毎晩の報告の最後に、数字（再生・登録・保存）から気づいた改善案を1行（12/5〜 通知は短く）。大きな変更は提案してユーザーの「OK」を待つ。小さな改善（タイトル・サムネ・説明・時間の微調整）は試してから報告。
 
 ## 毎晩の自動制作・共通ルール
-- 毎日19:52に予約タスク（trig_01QQC8GpQWYJcTGgjW3NuRAy「いらすとや劇場 毎日自動制作」、12/9 に歴史を外した）が `pipeline/AUTOPILOT.md` の手順で翌日の全投稿（もしも9本＋TikTok8本、歴史 本編2＋ショート4）を作って前夜に予約 → 最後に1回だけ「明日の投稿スケジュール」表＋リサーチ根拠1行＋改善案1行を通知。失敗は「⚠️」で1〜2行。途中経過・ファイル送信の通知はしない。
+- 毎日19:52に予約タスク（trig_01QQC8GpQWYJcTGgjW3NuRAy「いらすとや劇場 毎日自動制作」、12/9 に歴史を外した）が `pipeline/AUTOPILOT.md` の手順で翌日の全投稿（いらすと小劇場 本編1＋ショート8＋TikTok8。歴史は停止中）を作って前夜に予約 → 最後に1回だけ「明日の投稿スケジュール」表＋リサーチ根拠1行＋改善案1行を通知。失敗は「⚠️」で1〜2行。途中経過・ファイル送信の通知はしない。
 - ユーザーが「ストップ」と言ったら自動制作の予約タスクを止める。
 - 再投稿・リトライの前に必ず getScheduledPosts で予約済み・公開済みを確認し、重複させない。
 - 扱わないテーマ（もしも）: 宗教、政治・選挙の是非、特定の国や民族、実在の事件・事故・災害の被害、実在の人物・企業の批判など、アンチが湧きそうなもの（制度の「もしも」は中立に、数字と出典で）。
@@ -117,7 +117,7 @@
 - もしも brand (blogId) 8503738（YouTube UCHMqS5In3yzOJ8whZerPmZA / TikTok 野﨑大翔）、歴史 brand 8611011、timezone Asia/Tokyo。Starter プラン（投稿上限なし・同じ内容の連投はしない）。
 - Drive「YouTube投稿」フォルダ 1r98g3kOhxtEOwTsZ38LZ7r5Qlpe8DOS9 に create_file（`sha256:<hash>:<絶対パス>`）→ share_file anyoneWithLink reader。1回 約5.5MB まで。
 - メディアは `https://drive.google.com/uc?export=download&id=<DriveID>` で渡す（Metricoolが再ホスト）。
-- YouTube: type video/short, public, category EDUCATION, madeForKids false, isAiGeneratedContent false。TikTok は tiktokData.title 必須。
+- YouTube: type video/short, public, category ENTERTAINMENT（いらすと小劇場。旧もしも・歴史は EDUCATION）, madeForKids false, isAiGeneratedContent false。TikTok は tiktokData.title 必須。
 - updateScheduledPost は全内容が必要。id が変わり uuid は残る。
 
 ## 制作パイプライン（`pipeline/`）
