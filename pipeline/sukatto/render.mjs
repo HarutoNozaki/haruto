@@ -79,7 +79,7 @@ function scene(l, u, i) {
 }
 function outro(u) {
   rays('#ffd23f', '#ff9f1c', 30, u * 0.6); fit(IMG[cfg.outro_img || 'me_guts'], W / 2, MIDY + 200, 820, 900, back(u / 0.3));
-  outlined('チャンネル登録\nよろしくね！', W / 2, TOP + 60, 100, '#ffffff', '#e8183a', 0.22, 'Dela', 'center');
+  outlined('チャンネル登録\nよろしくね！', W / 2, TOP + 60, 100, '#ffffff', '#e8183a', 0.22, 'Dela', 'center'); outlined(cfg.outro_sub || '毎日8本 新しい話を公開中！', W / 2, BOT - 130, 64, '#ffe14d', '#111', 0.2, 'Dela', 'center', W - SAFE * 2);
 }
 function frame(t) {
   c.fillStyle = '#111'; c.fillRect(0, 0, W, H); header();
