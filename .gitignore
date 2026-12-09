@@ -39,3 +39,4 @@ pipeline/sukatto/*.png
 pipeline/sukatto/up/
 pipeline/sukatto/*/audio/
 pipeline/sukatto/*/out/
+out_check/
