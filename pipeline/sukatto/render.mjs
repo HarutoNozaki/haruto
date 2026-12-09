@@ -70,7 +70,7 @@ function scene(l, u, i) {
   if (l.fx.burst) burst(l.fx.bx === 'l' ? 250 : 830, BOT - 300, 150 * back(u / 0.25), l.fx.burst);
   if (l.fx.bolt) { bolt(220, TOP + 330, 1.3 * clamp(u / 0.2)); bolt(850, TOP + 360, 1.1 * clamp(u / 0.25)); }
   if (l.img === 'me_shock') { bolt(220, TOP + 330, 1.3 * clamp(u / 0.2)); bolt(850, TOP + 360, 1.1 * clamp(u / 0.25)); burst(830, BOT - 300, 150 * back(u / 0.25), '!?'); }
-  if ((l.img === 'boss_okoru' || l.img === 'boss_gekido') && !l.fx.burst && !l.fx.noburst && !l.fx.two) burst(250, BOT - 300, 120 * back(u / 0.25), '怒');
+  if ((l.img === 'boss_okoru' || l.img === 'boss_gekido') && !l.fx.burst && !l.fx.noburst && !l.fx.two) burst(l.img === 'boss_gekido' ? 210 : 250, l.img === 'boss_gekido' ? TOP + 430 : BOT - 300, 120 * back(u / 0.25), '怒'); // boss_gekido の絵は左下に部下の顔があるので、左上のあいている所に出す
   if (l.img === 'me_guts') burst(830, TOP + 380, 150 * back(u / 0.3), 'スカッ');
   c.restore();
   // テロップ（左上）
