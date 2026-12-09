@@ -121,6 +121,7 @@
 
 ## Metricool・Drive
 - もしも brand (blogId) 8503738（YouTube UCHMqS5In3yzOJ8whZerPmZA / TikTok 野﨑大翔）、歴史 brand 8611011、timezone Asia/Tokyo。Starter プラン（投稿上限なし・同じ内容の連投はしない）。
+- **アップ前に必ず `pipeline/short/check_quality.sh <file>` で画質チェック（NGはアップ禁止。12/10 歴史第3・4話が1080p・40kbpsでブロックノイズだらけだった事故の再発防止）。**
 - Drive「YouTube投稿」フォルダ 1r98g3kOhxtEOwTsZ38LZ7r5Qlpe8DOS9 に create_file（`sha256:<hash>:<絶対パス>`）→ share_file anyoneWithLink reader。1回 約5.5MB まで。
 - メディアは `https://drive.google.com/uc?export=download&id=<DriveID>` で渡す（Metricoolが再ホスト）。
 - YouTube: type video/short, public, category ENTERTAINMENT（いらすと小劇場。旧もしも・歴史は EDUCATION）, madeForKids false, isAiGeneratedContent false。TikTok は tiktokData.title 必須。

@@ -8,4 +8,4 @@ VB=$(python3 -c "print(int(($MB*8*1024*1024/$D - 42000)/1000))")
 VF="scale=960:540:flags=lanczos,fps=15"
 ffmpeg -y -v error -i "$IN" -vf $VF -c:v libx264 -preset slow -tune animation -b:v ${VB}k -pass 1 -passlogfile $W/p -an -f mp4 /dev/null
 ffmpeg -y -v error -i "$IN" -vf $VF -c:v libx264 -preset slow -tune animation -b:v ${VB}k -pass 2 -passlogfile $W/p -c:a aac -b:a 40k -ac 1 -movflags +faststart "$OUT"
-rm -rf $W; ls -l "$OUT"
+rm -rf $W; ls -l "$OUT"; bash "$(dirname "$0")/check_quality.sh" "$OUT"
