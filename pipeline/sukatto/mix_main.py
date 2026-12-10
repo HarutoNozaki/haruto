@@ -1,7 +1,7 @@
 import os
 # 本編（横）用: タイムライン（章カード・間）＋BGM（自作）＋効果音＋ミックス。python3 mix_main.py m01
 import json,sys,subprocess,numpy as np
-D=sys.argv[1]; L=json.load(open(f'{D}/audio/lines.json')); SR=48000; GAP=0.4; CH=2.0; OUT=4.0
+D=sys.argv[1]; L=json.load(open(f'{D}/audio/lines.json')); SR=48000; GAP=0.25; CH=1.6; OUT=4.0
 def load(p): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',p,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,dtype=np.float32).astype(np.float64)
 def fx(l): return dict((p.split('=')+[''])[:2] for p in l.get('fxs','').split(';') if p)
 t=0.6; segs=[]

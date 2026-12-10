@@ -5,10 +5,10 @@ const F = new URL('../fonts/', import.meta.url).pathname;
 GlobalFonts.registerFromPath(F + 'DelaGothicOne-Regular.ttf', 'Dela');
 GlobalFonts.registerFromPath(F + 'ZenMaruGothic-Bold.ttf', 'ZenMaru');
 const [, , DIR, MODE, ...ARGS] = process.argv;
-const W = 1080, H = 1920, FPS = 30, GAP = 0.15, OUTRO = 3.5;
+const W = 1080, H = 1920, FPS = 30, GAP = 0.1, OUTRO = 3.5;
 const cfg = JSON.parse(fs.readFileSync(`${DIR}/config.json`));
 const L = JSON.parse(fs.readFileSync(`${DIR}/audio/lines.json`));
-let t0 = 0.3; for (const l of L) { l.s = t0; l.e = t0 + l.dur; t0 = l.e + GAP; }
+let t0 = 0.15; for (const l of L) { l.s = t0; l.e = t0 + l.dur; t0 = l.e + GAP; }
 const TOTAL = t0 + OUTRO;
 for (const l of L) { l.fx = {}; for (const p of (l.fxs || '').split(';').filter(Boolean)) { const [a, ...b] = p.split('='); l.fx[a] = b.join('=') || true; } }
 const IMG = {}; for (const n of new Set([...L.map(l => l.img).filter(n => n !== 'boss_sweat'), ...L.map(l => l.fx.pair).filter(Boolean), ...L.flatMap(l => l.fx.two ? l.fx.two.split(',').filter(n => !n.endsWith('_r')) : []), 'bg_office', 'boss_okoru', 'me_smile', 'me_guts'])) { IMG[n] = await loadImage(new URL(`img/${n}.png`, import.meta.url).pathname); IMG[n].name = n; }
