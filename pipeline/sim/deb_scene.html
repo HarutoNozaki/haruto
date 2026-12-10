@@ -1,0 +1,120 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:ZM;src:url(FONTURL)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:ZM,sans-serif}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.ov{position:absolute;left:0;width:1080px;text-align:center}
+#top{top:250px}
+#t1{display:inline-block;background:#fff;color:#222;font-size:64px;font-weight:900;padding:10px 34px;border-radius:20px;box-shadow:0 8px 0 #0004}
+#t2{margin-top:14px;font-size:118px;font-weight:900;color:#fff;-webkit-text-stroke:6px #222;paint-order:stroke;letter-spacing:4px}
+#t2 .a{color:#ff6a3d}#t2 .n{color:#3d8bff}
+#bar{top:1230px;height:70px}
+#barin{margin:0 auto;width:900px;height:56px;border-radius:30px;overflow:hidden;display:flex;border:5px solid #fff;box-shadow:0 6px 0 #0005}
+#ba{background:#ff6a3d;color:#fff;font-size:36px;font-weight:900;line-height:56px;text-align:left;padding-left:20px;box-sizing:border-box}
+#bn{flex:1;background:#3d8bff;color:#fff;font-size:36px;font-weight:900;line-height:56px;text-align:right;padding-right:20px}
+#cap{top:1335px;font-size:66px;font-weight:900;color:#fff;-webkit-text-stroke:12px #111;paint-order:stroke;line-height:1.25;white-space:pre}
+#pt{top:1090px;font-size:58px;font-weight:900}
+#pt span{display:inline-block;padding:12px 36px;border-radius:16px;color:#fff;border:6px solid #fff;box-shadow:0 8px 0 #0005}
+#who{top:1560px;font-size:44px;font-weight:900;color:#fff}
+#end{top:700px;display:none}
+#end div{display:inline-block;background:#fffc;color:#222;font-size:86px;font-weight:900;padding:24px 40px;border-radius:30px;line-height:1.3}
+#foot{top:1840px;font-size:30px;color:#fff9}
+</style>
+<script type="importmap">{"imports":{"three":"THREEURL"}}</script>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div class="ov" id="top"><div id="t1"></div><div id="t2"><span class="a">あり</span>？<span class="n">なし</span>？</div></div>
+<div class="ov" id="pt"></div>
+<div class="ov" id="bar"><div id="barin"><div id="ba">あり</div><div id="bn">なし</div></div></div>
+<div class="ov" id="cap"></div>
+<div class="ov" id="end"><div>あなたは<br><span style="color:#ff6a3d">あり派</span>？<span style="color:#3d8bff">なし派</span>？<br><span style="font-size:60px">コメントで投票！</span></div></div>
+<div class="ov" id="foot">3Dディベート劇場</div>
+<script type="module">
+import * as THREE from 'three';
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});
+R.setSize(1080,1920,false); R.shadowMap.enabled=true; R.outputColorSpace=THREE.SRGBColorSpace;
+const S=new THREE.Scene(); S.background=new THREE.Color('#1b1640'); S.fog=new THREE.Fog('#1b1640',18,40);
+const cam=new THREE.PerspectiveCamera(40,1080/1920,0.1,100);
+S.add(new THREE.HemisphereLight('#ffffff','#443366',1.4));
+const key=new THREE.DirectionalLight('#ffffff',2.2); key.position.set(3,8,8); key.castShadow=true; key.shadow.mapSize.set(1024,1024); S.add(key);
+const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.55,...o});
+// floor & stage
+const floor=new THREE.Mesh(new THREE.CircleGeometry(9,64),M('#2b2560')); floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; S.add(floor);
+const ring=new THREE.Mesh(new THREE.RingGeometry(3.2,3.35,64),M('#ffd54a',{emissive:'#ffd54a',emissiveIntensity:.8})); ring.rotation.x=-Math.PI/2; ring.position.y=.01; S.add(ring);
+// back wall with VS screen
+function tex(draw,w=1024,h=512){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+const scr=new THREE.Mesh(new THREE.PlaneGeometry(9,4.5),new THREE.MeshBasicMaterial({map:tex((g,w,h)=>{
+  let gr=g.createLinearGradient(0,0,w,0);gr.addColorStop(0,'#ff6a3d');gr.addColorStop(.5,'#2a1d5e');gr.addColorStop(1,'#3d8bff');g.fillStyle=gr;g.fillRect(0,0,w,h);
+  g.font='900 260px ZM';g.textAlign='center';g.textBaseline='middle';g.lineWidth=18;g.strokeStyle='#222';g.strokeText('VS',w/2,h/2);g.fillStyle='#ffd54a';g.fillText('VS',w/2,h/2);})}));
+scr.position.set(0,3.4,-5); S.add(scr);
+for(let i=0;i<14;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(.09,8,8),M('#fff',{emissive:'#fff',emissiveIntensity:1})); b.position.set(-5+i*10/13,1.0,-4.95); S.add(b);}
+// podium
+function podium(x,col,label){const g=new THREE.Group();
+  const p=new THREE.Mesh(new THREE.CylinderGeometry(.75,.9,1.1,6),M(col)); p.position.y=.55; p.castShadow=true; g.add(p);
+  const sign=new THREE.Mesh(new THREE.PlaneGeometry(1.2,.6),new THREE.MeshBasicMaterial({map:tex((c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);c.font='900 190px ZM';c.textAlign='center';c.textBaseline='middle';c.fillStyle=col;c.fillText(label,w/2,h/2+10);},512,256)}));
+  sign.position.set(0,.65,.79); g.add(sign); g.position.x=x; S.add(g); return g;}
+podium(-1.7,'#ff6a3d','あり'); podium(1.7,'#3d8bff','なし');
+// characters (original simple design)
+function chara(x,body,hairCol,girl){const g=new THREE.Group();
+  const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.42,.55,8,16),M(body)); torso.position.y=1.75; torso.castShadow=true; g.add(torso);
+  const head=new THREE.Group(); head.position.y=2.75; g.add(head);
+  const skin=new THREE.Mesh(new THREE.SphereGeometry(.55,32,32),M('#ffe0c4')); skin.castShadow=true; head.add(skin);
+  const hair=new THREE.Mesh(new THREE.SphereGeometry(.59,32,32,0,Math.PI*2,0,girl?1.45:1.35),M(hairCol)); hair.rotation.x=-.35; head.add(hair);
+  if(girl){const back=new THREE.Mesh(new THREE.SphereGeometry(.6,24,24),M(hairCol)); back.scale.set(1,1.05,.8); back.position.set(0,-.12,-.18); head.add(back);
+    const rib=new THREE.Mesh(new THREE.TorusGeometry(.13,.06,8,16),M('#ff4f8b')); rib.position.set(.38,.38,.1); head.add(rib);}
+  else{for(let i=0;i<5;i++){const s=new THREE.Mesh(new THREE.ConeGeometry(.12,.35,8),M(hairCol)); s.position.set(-.3+i*.15,.5,.15); s.rotation.x=.6; head.add(s);}}
+  const eyes=[];for(const ex of[-.19,.19]){const e=new THREE.Mesh(new THREE.SphereGeometry(.085,16,16),M('#222')); e.position.set(ex,.05,.5); e.scale.z=.5; head.add(e);
+    const hl=new THREE.Mesh(new THREE.SphereGeometry(.028,8,8),M('#fff',{emissive:'#fff'})); hl.position.set(ex+.03,.09,.55); head.add(hl); eyes.push(e);}
+  const brows=[];for(const ex of[-.19,.19]){const b=new THREE.Mesh(new THREE.BoxGeometry(.18,.04,.04),M('#333')); b.position.set(ex,.22,.52); head.add(b); brows.push(b);}
+  const mouth=new THREE.Mesh(new THREE.SphereGeometry(.1,16,16),M('#a8323e')); mouth.position.set(0,-.2,.51); mouth.scale.set(1.2,.2,.4); head.add(mouth);
+  const cheek=[-.33,.33].map(cx=>{const c=new THREE.Mesh(new THREE.CircleGeometry(.07,16),new THREE.MeshBasicMaterial({color:'#ff9aa8',transparent:true,opacity:.6})); c.position.set(cx,-.08,.5); head.add(c); return c;});
+  const arms=[-1,1].map(s=>{const a=new THREE.Group(); a.position.set(s*.5,2.1,0); const m=new THREE.Mesh(new THREE.CapsuleGeometry(.12,.55,6,12),M(body)); m.position.y=-.35; m.castShadow=true; a.add(m);
+    const hand=new THREE.Mesh(new THREE.SphereGeometry(.14,12,12),M('#ffe0c4')); hand.position.y=-.72; a.add(hand); g.add(a); return a;});
+  const sweat=new THREE.Mesh(new THREE.SphereGeometry(.08,12,12),M('#7fd3ff',{emissive:'#3aa0ff',emissiveIntensity:.5})); sweat.scale.y=1.5; sweat.position.set(.5,.25,.35); sweat.visible=false; head.add(sweat);
+  g.position.x=x; g.rotation.y=-x*.06; S.add(g);
+  return {g,head,mouth,arms,brows,sweat,torso};}
+const C={ari:chara(-1.7,'#ff8a5c','#3a2a1a',false),nashi:chara(1.7,'#5c9dff','#6b3d1f',true)};
+// MC: floating mic drone (original)
+const mc=new THREE.Group(); const orb=new THREE.Mesh(new THREE.SphereGeometry(.35,24,24),M('#9be564',{emissive:'#4c8a1e',emissiveIntensity:.5})); mc.add(orb);
+const mic=new THREE.Mesh(new THREE.CylinderGeometry(.07,.05,.4,12),M('#333')); mic.position.set(0,-.4,0); mc.add(mic);
+const mcEyes=[-.12,.12].map(ex=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.05,8,8),M('#222')); e.position.set(ex,.05,.32); mc.add(e); return e;});
+mc.position.set(0,1.7,1.2); S.add(mc);
+let TL=null; window.setTL=j=>{TL=j; document.getElementById('t1').textContent=j.topic1;};
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+const shots={wide:[[0,3.0,13.5],[0,1.6,0]],ari:[[-1.0,2.8,6.2],[-1.7,2.0,0]],nashi:[[1.0,2.8,6.2],[1.7,2.0,0]],mc:[[0,2.2,6.5],[0,1.4,0]]};
+// bar shift per line (ari +, nashi -)
+const shift={1:+12,2:-12,3:+10,4:-10,5:+8,6:-8};
+window.renderFrame=t=>{
+  let cur=null,idx=-1; TL.lines.forEach((l,i)=>{if(t>=l.s-0.1)idx=i;}); cur=TL.lines[idx]||TL.lines[0];
+  const lt=t-cur.s; const fi=Math.floor(lt*30); const env=(lt>=0&&fi<cur.env.length)?cur.env[fi]:0;
+  // camera
+  let sh=cur.who==='mc'?(idx===0?'wide':'wide'):cur.who; if(cur.who!=='mc'&&lt>cur.d*0.7)sh='wide';
+  
+  const [p,l]=shots[sh]; const k=ease(Math.min(1,Math.max(0,lt)/0.35)); const dz=-Math.min(lt,6)*.08;
+  cam.position.set(p[0],p[1],p[2]+dz+(sh==='wide'?Math.sin(t*.4)*.2:0)); cam.lookAt(l[0],l[1],l[2]);
+  for(const w of['ari','nashi']){const c=C[w]; const sp=cur.who===w&&lt>=0&&lt<=cur.d;
+    const e=sp?env:0; c.mouth.scale.set(1.2-e*.3,.2+e*1.3,.4);
+    c.head.rotation.z=sp?Math.sin(t*6)*.06:Math.sin(t*1.3+(w==='ari'?0:2))*.03;
+    c.head.rotation.x=sp?-.05+e*.08:0;
+    const a=sp?(.9+Math.sin(t*5)*.5):0.15; c.arms[w==='ari'?1:0].rotation.z=(w==='ari'?1:-1)*a; c.arms[w==='ari'?0:1].rotation.z=(w==='ari'?-1:1)*.15;
+    c.torso.scale.y=1+Math.sin(t*2+(w==='ari'?0:1))*.015;
+    // listener reaction: hit by opponent point
+    const hit=!sp&&cur.who!=='mc'&&cur.who!==w&&lt>cur.d*0.5;
+    c.sweat.visible=hit; if(hit)c.sweat.position.y=.25-((t*1.5)%1)*.3;
+    c.brows.forEach((b,i)=>b.rotation.z=(hit?(i?-.35:.35):sp?(i?.25:-.25):0));
+    c.g.position.y=sp?Math.abs(Math.sin(t*8))*.04*e:0;}
+  // nashi concedes on last line
+  if(idx>=6){C.nashi.head.rotation.x=.15;}
+  const mcs=cur.who==='mc'&&lt>=0&&lt<=cur.d; mc.position.y=1.7+Math.sin(t*2)*.12; orb.scale.setScalar(1+(mcs?env*.12:0)); mc.rotation.y=Math.sin(t*.8)*.3;
+  // overlays
+  let sc=50; for(let i=1;i<=idx&&i<=6;i++){const pr=i===idx?ease(lt/0.6):1; sc+=shift[i]*pr;}
+  document.getElementById('ba').style.width=(900*sc/100)+'px';
+  document.getElementById('ba').textContent='あり '+Math.round(sc); document.getElementById('bn').textContent=Math.round(100-sc)+' なし';
+  const pt=document.getElementById('pt'); if(cur.point&&lt>=0&&lt<cur.d){const pop=ease(lt/0.2); pt.innerHTML=`<span style="background:${cur.who==='ari'?'#ff6a3d':'#3d8bff'};transform:scale(${.5+pop*.5}) rotate(${cur.who==='ari'?-3:3}deg)">${cur.who==='ari'?'あり派':'なし派'}：${cur.point}</span>`;} else pt.innerHTML='';
+  document.getElementById('cap').textContent=(lt>=0&&lt<=cur.d+0.25)?(cur.cap||''):'';
+  const endOn=idx===7&&lt>3.0; document.getElementById('end').style.display=endOn?'block':'none';
+  document.getElementById('bar').style.opacity=endOn?0:1;
+  R.render(S,cam);
+};
+window.ready=true;
+</script></body></html>
