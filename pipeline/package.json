@@ -4,6 +4,7 @@
   "type": "module",
   "dependencies": {
     "@napi-rs/canvas": "0.1.100",
-    "budoux": "^0.10.5"
+    "budoux": "^0.10.5",
+    "three": "^0.170.0"
   }
 }
