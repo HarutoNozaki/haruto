@@ -6,7 +6,7 @@ GlobalFonts.registerFromPath(F + 'DelaGothicOne-Regular.ttf', 'Dela');
 GlobalFonts.registerFromPath(F + 'ZenMaruGothic-Bold.ttf', 'ZenMaru');
 const [, , DIR, MODE, ...ARGS] = process.argv;
 const W = 1080, H = 1920, FPS = 30, GAP = 0.1, OUTRO = 3.5;
-const cfg = JSON.parse(fs.readFileSync(`${DIR}/config.json`));
+const cfg = JSON.parse(fs.readFileSync(`${DIR}/config.json`)); const EN = cfg.lang === 'en'; // 英語版（12/10 試作）
 const L = JSON.parse(fs.readFileSync(`${DIR}/audio/lines.json`));
 let t0 = 0.15; for (const l of L) { l.s = t0; l.e = t0 + l.dur; t0 = l.e + GAP; }
 const TOTAL = t0 + OUTRO;
@@ -70,8 +70,8 @@ function scene(l, u, i) {
   if (l.fx.burst) burst(l.fx.bx === 'l' ? 250 : 830, BOT - 300, 150 * back(u / 0.25), l.fx.burst);
   if (l.fx.bolt) { bolt(220, TOP + 330, 1.3 * clamp(u / 0.2)); bolt(850, TOP + 360, 1.1 * clamp(u / 0.25)); }
   if (l.img === 'me_shock') { bolt(220, TOP + 330, 1.3 * clamp(u / 0.2)); bolt(850, TOP + 360, 1.1 * clamp(u / 0.25)); burst(830, BOT - 300, 150 * back(u / 0.25), '!?'); }
-  if ((l.img === 'boss_okoru' || l.img === 'boss_gekido') && !l.fx.burst && !l.fx.noburst && !l.fx.two) burst(l.img === 'boss_gekido' ? 210 : 250, l.img === 'boss_gekido' ? TOP + 430 : BOT - 300, 120 * back(u / 0.25), '怒'); // boss_gekido の絵は左下に部下の顔があるので、左上のあいている所に出す
-  if (l.img === 'me_guts') burst(830, TOP + 380, 150 * back(u / 0.3), 'スカッ');
+  if ((l.img === 'boss_okoru' || l.img === 'boss_gekido') && !l.fx.burst && !l.fx.noburst && !l.fx.two) burst(l.img === 'boss_gekido' ? 210 : 250, l.img === 'boss_gekido' ? TOP + 430 : BOT - 300, 120 * back(u / 0.25), EN ? '!!' : '怒'); // boss_gekido の絵は左下に部下の顔があるので、左上のあいている所に出す
+  if (l.img === 'me_guts') burst(830, TOP + 380, 150 * back(u / 0.3), EN ? 'YES!' : 'スカッ');
   c.restore();
   // テロップ（左上）
   const tk = ease(u / 0.18); c.save(); c.globalAlpha = tk; c.translate(-40 * (1 - tk), 0);
@@ -79,14 +79,14 @@ function scene(l, u, i) {
 }
 function outro(u) {
   rays('#ffd23f', '#ff9f1c', 30, u * 0.6); fit(IMG[cfg.outro_img || 'me_guts'], W / 2, MIDY + 200, 820, 900, back(u / 0.3));
-  outlined('チャンネル登録\nよろしくね！', W / 2, TOP + 60, 100, '#ffffff', '#e8183a', 0.22, 'Dela', 'center'); outlined(cfg.outro_sub || '毎日8本 新しい話を公開中！', W / 2, BOT - 130, 64, '#ffe14d', '#111', 0.2, 'Dela', 'center', W - SAFE * 2);
+  outlined(EN ? 'SUBSCRIBE\nFOR MORE!' : 'チャンネル登録\nよろしくね！', W / 2, TOP + 60, 100, '#ffffff', '#e8183a', 0.22, 'Dela', 'center'); outlined(cfg.outro_sub || '毎日8本 新しい話を公開中！', W / 2, BOT - 130, 64, '#ffe14d', '#111', 0.2, 'Dela', 'center', W - SAFE * 2);
 }
 function frame(t) {
   c.fillStyle = '#111'; c.fillRect(0, 0, W, H); header();
   let i = L.findIndex(l => t < l.e + GAP); if (t >= t0) { c.save(); c.beginPath(); c.rect(0, TOP, W, BOT - TOP); c.clip(); outro(t - t0); c.restore(); }
   else { if (i < 0) i = L.length - 1; scene(L[i], Math.max(0, t - (i ? L[i - 1].e + GAP : 0)), i); }
   c.fillStyle = '#111'; c.fillRect(0, BOT, W, H - BOT); outlined(cfg.foot || 'いらすと小劇場', W / 2, BOT + 40, 46, '#ffe14d', '#111', 0.1, 'ZenMaru', 'center');
-  outlined('イラスト：いらすとや', W - SAFE, H - 60, 28, '#bbbbbb', '#111', 0.1, 'ZenMaru', 'right');
+  outlined(EN ? 'Illustrations: Irasutoya' : 'イラスト：いらすとや', W - SAFE, H - 60, 28, '#bbbbbb', '#111', 0.1, 'ZenMaru', 'right');
 }
 if (MODE === 'dur') console.log(TOTAL.toFixed(2), JSON.stringify(L.map(l => +l.s.toFixed(2))));
 if (MODE === 'still') for (const s of ARGS) { frame(+s); fs.writeFileSync(`${DIR}/out/s-${s}.png`, cv.toBuffer('image/png')); }

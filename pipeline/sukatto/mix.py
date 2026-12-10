@@ -8,7 +8,7 @@ for i,l in enumerate(L):
   n=SR//30; e=np.array([np.sqrt(np.mean(x[j:j+n]**2)) for j in range(0,len(x),n)]); p=np.percentile(e,90) or 1
   l['env']=[round(float(min(1,v/p)),2) for v in e]
 json.dump(L,open(f'{D}/audio/lines.json','w'),ensure_ascii=False,indent=0)
-segs.append((t,load('../short/outro_song_moshimo.wav'))); T=t+3.5
+_cf=json.load(open(f'{D}/config.json')); segs.append((t,load(_cf.get('outro_voice','../short/outro_song_moshimo.wav')))); T=t+3.5
 y=np.zeros(int(T*SR)+SR,dtype=np.float32)
 for s,x in segs: a=int(s*SR); y[a:a+len(x)]+=x[:len(y)-a]
 y=y[:int(T*SR)]; y=y/max(1e-6,np.abs(y).max())*0.9
