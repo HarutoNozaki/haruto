@@ -41,3 +41,5 @@ pipeline/sukatto/*/audio/
 pipeline/sukatto/*/out/
 out_check/
 out_1211/
+pipeline/sim/*/audio/
+pipeline/sim/*/out/
