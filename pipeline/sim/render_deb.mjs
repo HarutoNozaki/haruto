@@ -2,7 +2,7 @@ import {createRequire} from 'module'; const {chromium}=createRequire('/opt/node2
 const D=process.argv[2], mode=process.argv[3]||'still', arg=process.argv[4];
 const TL=JSON.parse(fs.readFileSync(D+'/timeline.json'));
 const font=path.resolve('../moshimo/fonts/ZenMaruGothic-Bold.ttf');
-let html=fs.readFileSync('deb_scene.html','utf8').replace('FONTURL','file://'+font).replace('THREEURL','file://'+path.resolve('../node_modules/three/build/three.module.js'));
+let html=fs.readFileSync(process.env.SCENE||'deb_scene.html','utf8').replace('FONTURL','file://'+font).replace('THREEURL','file://'+path.resolve('../node_modules/three/build/three.module.js'));
 fs.writeFileSync(D+'/out/scene.html',html);
 const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--allow-file-access-from-files']});
 const p=await b.newPage({viewport:{width:1080,height:1920}}); p.on('console',m=>console.error('page:',m.text())); p.on('pageerror',e=>console.error('err',e));
