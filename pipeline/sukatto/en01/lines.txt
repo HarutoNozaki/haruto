@@ -1,12 +1,12 @@
-boss_gekido|am_fenrir|From now on, CC me on every email. Every. Single. One!|CC ME ON\nEVERY EMAIL!|mood=angry
-me_shock|am_puck|Every one? Even the spam?|EVEN THE\nSPAM?!|
-boss_gekido|am_fenrir|Did I stutter? Every one!|DID I\nSTUTTER?!|mood=angry
-me_smile|af_heart|So he got exactly what he asked for.|EXACTLY WHAT\nHE ASKED FOR|
-pc_back|af_heart|Lunch orders. Printer jams. Birthday cards. Four hundred emails a day.|400 EMAILS\nA DAY|stamp=400;st=1.2
-zangyo|af_heart|By Friday, his inbox had four thousand unread emails.|4,000\nUNREAD|stamp=4,000;st=1.0
+wm_angry|am_fenrir|From now on, CC me on every email. Every. Single. One!|CC ME ON\nEVERY EMAIL!|mood=angry;burst=!!;bx=t
+bm_shock|am_puck|Every one? Even the spam?|EVEN THE\nSPAM?!|mood=shock;bolt;burst=!?;bx=t
+wm_angry|am_fenrir|Did I stutter? Every one!|DID I\nSTUTTER?!|mood=angry;burst=!!;bx=t
+bm_smile|af_heart|So he got exactly what he asked for.|EXACTLY WHAT\nHE ASKED FOR|
+bm_smile|af_heart|Lunch orders. Printer jams. Birthday cards. Four hundred emails a day.|400 EMAILS\nA DAY|stamp=400;st=1.2
+wm_shock|af_heart|By Friday, his inbox had four thousand unread emails.|4,000\nUNREAD|mood=shock
 wow_man|am_adam|Wow. I sent our contract on Monday. Did nobody read it?|"DID NOBODY\nREAD IT?"|
-ceo_w_angry|af_bella|Our biggest client of the year, and you missed his email?!|YOU MISSED\nTHE CLIENT?!|mood=angry
-boss_sweat|am_fenrir|I... I had too many emails.|"TOO MANY\nEMAILS..."|
-me_smile|am_puck|Well, you did say every single one, sir.|"EVERY SINGLE\nONE, SIR."|
-boss_okoru|am_fenrir|Fine! Only CC me if it's important!|ONLY IF IT'S\nIMPORTANT!|mood=angry
-me_guts|am_puck|Got it. I'll send that new rule to everyone. Reply all.|REPLY ALL.|
+ww_angry|af_bella|Our biggest client of the year, and you missed his email?!|YOU MISSED\nTHE CLIENT?!|mood=angry;burst=!!;bx=t
+wm_shock|am_fenrir|I... I had too many emails.|"TOO MANY\nEMAILS..."|mood=shock;sweat
+bm_smile|am_puck|Well, you did say every single one, sir.|"EVERY SINGLE\nONE, SIR."|
+wm_angry|am_fenrir|Fine! Only CC me if it's important!|ONLY IF IT'S\nIMPORTANT!|mood=angry;burst=!!;bx=t
+bm_laugh|am_puck|Got it. I'll send that new rule to everyone. Reply all.|REPLY ALL.|mood=win;burst=YES!;bx=t
