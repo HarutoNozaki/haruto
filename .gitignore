@@ -43,3 +43,4 @@ out_check/
 out_1211/
 pipeline/sim/*/audio/
 pipeline/sim/*/out/
+pipeline/film/*/out/
