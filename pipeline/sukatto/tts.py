@@ -11,6 +11,12 @@ for i,(img,spk,txt,tel,*fx) in enumerate(L):
   w=urllib.request.urlopen(urllib.request.Request(H+'/synthesis?speaker=%s'%spk,data=json.dumps(q).encode(),headers={'Content-Type':'application/json'})).read()
   p='audio/l%02d.wav'%i; open(p,'wb').write(w)
   with wave.open(p) as f: d=f.getnframes()/f.getframerate()
+  _h=[x for x in (fx[0] if fx else '').split(';') if x.startswith('hold=')]
+  if _h:  # hold=秒: セリフのあとに無音の間を足す（オチの前のため）
+    with wave.open(p) as f: prm=f.getparams(); fr=f.readframes(f.getnframes())
+    fr+=b'\x00'*int(float(_h[0][5:])*prm.framerate)*prm.sampwidth*prm.nchannels
+    with wave.open(p,'wb') as f: f.setparams(prm); f.writeframes(fr)
+    d=len(fr)/(prm.sampwidth*prm.nchannels)/prm.framerate
   out.append(dict(img=img,spk=spk,text=txt,tel=tel.replace('\\n','\n'),dur=d,fxs=fx[0] if fx else ''))
 json.dump(out,open('audio/lines.json','w'),ensure_ascii=False,indent=1)
 print(sum(o['dur'] for o in out))
