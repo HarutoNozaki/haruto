@@ -1,0 +1,12 @@
+claimer|13|この大根、味しみてないぞ！もっとしみたの出せ！|「もっとしみた大根\n出せ！」|mood=angry;burst=!!;bx=t
+reji_man_smile|11|こちら、3日煮込んだ大根です。|「3日煮込んだ\n大根です」|stamp=3日;st=1.0
+claimer|13|まだ白い！|「まだ白い！」|burst=!?;bx=t
+reji_man|11|では、1週間煮込んだ大根です。|「1週間煮込んだ\n大根です」|stamp=1週間;st=1.0
+claimer|13|まだかたい！店長を呼べ！|「まだかたい！\n店長を呼べ！」|mood=angry;bx=t
+oden_yatai|21|店長です。こちら、開店の日から15年、煮ている鍋です。|「開店の日から15年\n煮ている鍋です」|stamp=15年;st=2.0
+claimer|13|じゅ、15年…！？で、大根は？|「15年…！？\nで、大根は？」|mood=shock
+reji_man|11|しみすぎて、溶けました。|「しみすぎて\n溶けました」|hold=0.3
+oden_chara|13|スープしかない…。…う、うまい…！|「スープしかない…\n…う、うまい…！」|
+reji_man_smile|11|1杯、10万円です。|「1杯\n10万円です」|stamp=10万円;st=0.8;hold=0.3
+claimer|13|た、高っ！|「高っ！」|burst=!?;bx=t
+reji_man_smile|11|しみてますから。|「しみてますから」|mood=win;burst=!!
