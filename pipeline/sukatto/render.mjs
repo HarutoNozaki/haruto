@@ -81,11 +81,19 @@ function outro(u) {
   rays('#ffd23f', '#ff9f1c', 30, u * 0.6); fit(IMG[cfg.outro_img || 'me_guts'], W / 2, MIDY + 200, 820, 900, back(u / 0.3));
   outlined(EN ? 'SUBSCRIBE\nFOR MORE!' : 'チャンネル登録\nよろしくね！', W / 2, TOP + 60, 100, '#ffffff', '#e8183a', 0.22, 'Dela', 'center'); outlined(cfg.outro_sub || '毎日8本 新しい話を公開中！', W / 2, BOT - 130, 64, '#ffe14d', '#111', 0.2, 'Dela', 'center', W - SAFE * 2);
 }
+function hookTelop(t) {
+  const [a, b] = cfg.hook.split('\n'); const k = back(t / 0.25), al = t > 1.7 ? 1 - (t - 1.7) / 0.3 : 1;
+  c.save(); c.globalAlpha = clamp(al); c.translate(W / 2, TOP + 300); c.scale(k, k); c.rotate(-0.03);
+  c.fillStyle = '#fff'; c.strokeStyle = '#e8183a'; c.lineWidth = 14; c.beginPath(); c.roundRect(-470, -190, 940, 380, 36); c.fill(); c.stroke();
+  outlined(a, 0, -160, 72, '#111', '#fff', 0.05, 'Dela', 'center', 860); if (b) outlined(b, 0, 10, 96, '#e8183a', '#fff', 0.08, 'Dela', 'center', 860);
+  c.restore();
+}
 function frame(t) {
   c.fillStyle = '#111'; c.fillRect(0, 0, W, H); header();
   let i = L.findIndex(l => t < l.e + GAP); if (t >= t0) { c.save(); c.beginPath(); c.rect(0, TOP, W, BOT - TOP); c.clip(); outro(t - t0); c.restore(); }
   else { if (i < 0) i = L.length - 1; scene(L[i], Math.max(0, t - (i ? L[i - 1].e + GAP : 0)), i); }
   c.fillStyle = '#111'; c.fillRect(0, BOT, W, H - BOT); outlined(cfg.foot || 'いらすと小劇場', W / 2, BOT + 40, 46, '#ffe14d', '#111', 0.1, 'ZenMaru', 'center');
+  if (cfg.hook && t < 2.0) hookTelop(t);  // 冒頭2秒の掴み（状況＋結末が気になる一言）
   outlined(EN ? 'Illustrations: Irasutoya' : 'イラスト：いらすとや', W - SAFE, H - 60, 28, '#bbbbbb', '#111', 0.1, 'ZenMaru', 'right');
 }
 if (MODE === 'dur') console.log(TOTAL.toFixed(2), JSON.stringify(L.map(l => +l.s.toFixed(2))));
