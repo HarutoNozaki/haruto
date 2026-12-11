@@ -45,3 +45,5 @@ pipeline/sim/*/audio/
 pipeline/sim/*/out/
 pipeline/film/*/out/
 pipeline/mapbattle/data/
+pipeline/mapbattle/*/out/
+pipeline/mapbattle/*/audio/
