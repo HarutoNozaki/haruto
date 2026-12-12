@@ -40,7 +40,7 @@ function bolt(x, y, s, col = '#ff2d6f') { c.save(); c.translate(x, y); c.scale(s
 function burst(x, y, r, txt, col = '#ffe14d') { c.save(); c.translate(x, y); c.fillStyle = col; c.strokeStyle = '#111'; c.lineWidth = 8; c.beginPath(); for (let i = 0; i < 24; i++) { const rr = i % 2 ? r : r * 0.62, a = i / 24 * Math.PI * 2; c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } c.closePath(); c.fill(); c.stroke(); c.restore(); outlined(txt, x, y - r * 0.38, r * 0.62, '#e8183a', '#fff', 0.18, 'Dela', 'center'); }
 function stamp(txt, x, y, k) { if (k <= 0) return; c.save(); c.translate(x, y); c.rotate(-0.2); const s = 1 + (1 - ease(k)) * 1.4; c.scale(s, s); c.globalAlpha = clamp(k * 3); c.strokeStyle = '#e8183a'; c.lineWidth = 14; c.strokeRect(-300, -80, 600, 160); outlined(txt, 0, -58, 104, '#e8183a', '#fff', 0.1, 'Dela', 'center'); c.restore(); }
 function header() {
-  const g = c.createLinearGradient(0, 0, 0, TOP); g.addColorStop(0, '#d0101c'); g.addColorStop(1, '#7a0008'); c.fillStyle = g; c.fillRect(0, 0, W, TOP);
+  const g = c.createLinearGradient(0, 0, 0, TOP); const HC = cfg.headcol || ['#d0101c', '#7a0008']; g.addColorStop(0, HC[0]); g.addColorStop(1, HC[1]); c.fillStyle = g; c.fillRect(0, 0, W, TOP);
   outlined(cfg.head1, W / 2, 48, 110, '#ffffff', '#111', 0.2, 'Dela', 'center', W - SAFE * 2);
   c.fillStyle = '#111'; c.fillRect(0, 190, W, 100); outlined(cfg.head2, W / 2, 205, 70, '#ffe14d', '#111', 0.16, 'Dela', 'center', W - SAFE * 2);
 }
@@ -95,6 +95,7 @@ function frame(t) {
   c.fillStyle = '#111'; c.fillRect(0, BOT, W, H - BOT); outlined(cfg.foot || 'いらすと小劇場', W / 2, BOT + 40, 46, '#ffe14d', '#111', 0.1, 'ZenMaru', 'center');
   if (cfg.hook && t < 2.0) hookTelop(t);  // 冒頭2秒の掴み（状況＋結末が気になる一言）
   outlined(EN ? 'Illustrations: Irasutoya' : 'イラスト：いらすとや', W - SAFE, H - 60, 28, '#bbbbbb', '#111', 0.1, 'ZenMaru', 'right');
+  if (cfg.src) outlined(cfg.src, SAFE, H - 100, 26, '#bbbbbb', '#111', 0.1, 'ZenMaru', 'left', W - SAFE * 2); // 出典（ニュース用）
 }
 if (MODE === 'dur') console.log(TOTAL.toFixed(2), JSON.stringify(L.map(l => +l.s.toFixed(2))));
 if (MODE === 'still') for (const s of ARGS) { frame(+s); fs.writeFileSync(`${DIR}/out/s-${s}.png`, cv.toBuffer('image/png')); }

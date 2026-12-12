@@ -50,3 +50,8 @@ pipeline/mapbattle/*/audio/
 pipeline/conte/*/out/
 pipeline/conte/*/audio/
 review/
+
+# ニュース試作の生成物
+pipeline/news/*/out/
+pipeline/news/*/audio/
+pipeline/news/*/photo/
