@@ -66,7 +66,7 @@ function scene(l, u, i) {
   else fit(IMG[l.img], W / 2, MIDY + 230, 1150, 1150, pop * zoom, T);
   if (l.fx.sweat) for (const [dx, dy, s] of [[180, -260, 1], [290, -170, 0.8], [120, -120, 0.7]]) { const yy = MIDY + dy + ((u * 120 + dx) % 60); c.fillStyle = '#7fd0ff'; c.strokeStyle = '#fff'; c.lineWidth = 6; c.beginPath(); c.moveTo(W / 2 + dx, yy - 60 * s); c.quadraticCurveTo(W / 2 + dx + 40 * s, yy + 10 * s, W / 2 + dx, yy + 30 * s); c.quadraticCurveTo(W / 2 + dx - 40 * s, yy + 10 * s, W / 2 + dx, yy - 60 * s); c.fill(); c.stroke(); }
   c.restore();
-  if (l.fx.stamp) stamp(l.fx.stamp, W / 2, MIDY - 120, (u - (+l.fx.st || 0.6)) / 0.3);
+  if (l.fx.stamp) stamp(l.fx.stamp, W / 2, MIDY + (l.fx.sy !== undefined ? +l.fx.sy : (['binsen','calendar','mail_spam','hanko_yama','tegami_w','radio_taisou','lei','fuzaihyou','syorui'].includes(l.img) ? -120 : 400)), (u - (+l.fx.st || 0.6)) / 0.3);
   if (l.fx.burst) burst(l.fx.bx === 'l' ? 250 : 830, l.fx.bx === 't' ? TOP + 330 : BOT - 300, (l.fx.bx === 't' ? 120 : 150) * back(u / 0.25), l.fx.burst); // bx=t: 右上（顔の大きい絵で口にかからない）
   if (l.fx.bolt) { bolt(220, TOP + 330, 1.3 * clamp(u / 0.2)); bolt(850, TOP + 360, 1.1 * clamp(u / 0.25)); }
   if (l.img === 'me_shock') { bolt(220, TOP + 330, 1.3 * clamp(u / 0.2)); bolt(850, TOP + 360, 1.1 * clamp(u / 0.25)); burst(830, BOT - 300, 150 * back(u / 0.25), '!?'); }

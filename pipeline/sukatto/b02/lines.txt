@@ -1,0 +1,13 @@
+claimer|21|店長を出せ！|「店長を出せ！」|mood=angry;burst=!!
+reji_man_smile|12|私です。|「私です」|stamp=店長;st=0.3
+claimer|21|じゃあ、エリアマネージャーを出せ！|「エリアマネージャーを\n出せ！」|bolt
+reji_man|12|私です。|「私です」|stamp=兼任;st=0.3
+claimer|21|本部長！|「本部長！」|mood=angry
+reji_man_smile|12|私です。あと、経理も私です。|「私です\nあと経理も私です」|
+claimer|21|しゃ、社長を出せ！！|「社長を出せ！！」|burst=!!;bx=t
+syachou|12|私です。人手不足なので。|「私です\n人手不足なので」|stamp=社長;st=0.4;hold=0.3
+claimer|21|じゃあお前、クビだ！|「じゃあお前\nクビだ！」|mood=angry
+reji_man_smile|12|社長権限で、却下します。|「社長権限で\n却下します」|
+claimer|21|…この店、バイト募集してる？|「…この店\nバイト募集してる？」|hold=0.3
+reji_man|12|してます。面接官は、私です。|「してます\n面接官は私です」|
+syachou|12|…不採用。|「…不採用」|stamp=不採用;st=0.2;burst=!!
