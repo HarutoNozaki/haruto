@@ -90,7 +90,7 @@ LINES = [
   (15, 0.6, '最後まで見てくれて、ありがとう。次回は、天まで届く塔を建てようとした人びとの物語。バベルの塔。', N),
 ]
 FIX = {'方舟': 'はこぶね', '箱舟': 'はこぶね', '主は': 'しゅは', '四十日': 'しじゅうにち', '四十の夜': 'しじゅうのよる', '四十夜': 'しじゅうや', '八人': 'はちにん', '何百年': 'なんびゃくねん', '地に満ち': 'ちにみち', '地上': 'ちじょう', '悔やんだ': 'くやんだ', '正しく': 'ただしく', '歩んだ': 'あゆんだ', '三人': 'さんにん', '一日': 'いちにち', '造りなさい': 'つくりなさい', '造った': 'つくった', '造るんですか': 'つくるんですか', 'ゴフェル': 'ゴフェル', 'やに': 'ヤニ', '三百アンマ': 'さんびゃくアンマ', '五十アンマ': 'ごじゅうアンマ', '三十アンマ': 'さんじゅうアンマ', '一アンマ': 'いちアンマ', '百三十五メートル': 'ひゃくさんじゅうごメートル', '三階建て': 'さんがいだて', '契約': 'けいやく', '板を削り': 'いたをけずり', '一本ずつ': 'いっぽんずつ', '山の上': 'やまのうえ', '人々': 'ひとびと', '人びと': 'ひとびと', 'めとり': 'めとり', '嫁いで': 'とついで', '奇妙': 'きみょう', '地平線': 'ちへいせん', '獣': 'けもの', '地をはう': 'ちをはう', '一頭': 'いっとう', '六百歳': 'ろっぴゃくさい', '七日後': 'なのかご', '七日待って': 'なのかまって', '深い淵': 'ふかいふち', '天の窓': 'てんのまど', '頂き': 'いただき', '百五十日': 'ひゃくごじゅうにち', 'アララト': 'アララト', '一羽': 'いちわ', '鳩': 'はと', '夕方': 'ゆうがた', '摘みたて': 'つみたて', '若葉': 'わかば', '地が': 'ちが', '一年あまり': 'いちねんあまり', '降り立った': 'おりたった', '祭壇': 'さいだん', '築き': 'きずき', '二度と': 'にどと', '命': 'いのち', '雲の中': 'くものなか', '一つ目': 'ひとつめ', '二つ目': 'ふたつめ', '三つ目': 'みっつめ', '三十対五対三': 'さんじゅうたいごたいさん', '古代': 'こだい', '叙事詩': 'じょじし', '陸地': 'りくち', '裁き': 'さばき', '次回': 'じかい', '天まで届く': 'てんまでとどく', '建てよう': 'たてよう', '塔': 'とう', '風を': 'かぜを', '入りなさい': 'はいりなさい', '入っていった': 'はいっていった', '入ると': 'はいると', '何ひとつ': 'なにひとつ', '息をひそめて': 'いきをひそめて', '巨大': 'きょだい'}
-SPD = {N: 0.98, GOD: 0.86, NOAH: 0.92, WIFE: 0.95, SEM: 1.0, MOB: 1.05}
+SPD = {N: 1.1, GOD: 0.97, NOAH: 1.04, WIFE: 1.07, SEM: 1.12, MOB: 1.15}
 PIT = {N: 0.0, GOD: -0.08, NOAH: -0.03, WIFE: 0.0, SEM: 0.0, MOB: 0.0}
 INT = {N: 1.05, GOD: 0.9, NOAH: 1.0, WIFE: 1.1, SEM: 1.15, MOB: 1.2}
 out = []; prev = {}
@@ -98,11 +98,11 @@ for i, (sc, gap, s, spk) in enumerate(LINES):
     r = s
     for k in sorted(FIX, key=len, reverse=True): r = r.replace(k, FIX[k])
     q = json.loads(op.open(urllib.request.Request(f'{B}/audio_query?speaker={spk}&text={urllib.parse.quote(r)}', method='POST')).read())
-    q['speedScale'] = SPD[spk]; q['pitchScale'] = PIT[spk]; q['intonationScale'] = INT[spk]; q['postPhonemeLength'] = 0.15; q['prePhonemeLength'] = 0.05
+    q['speedScale'] = SPD[spk]; q['pitchScale'] = PIT[spk]; q['intonationScale'] = INT[spk]; q['postPhonemeLength'] = 0.1; q['prePhonemeLength'] = 0.05; q['pauseLengthScale'] = 0.6
     req = urllib.request.Request(f'{B}/synthesis?speaker={spk}', data=json.dumps(q).encode(), headers={'Content-Type': 'application/json'}, method='POST')
     open(f'audio/n{i}.wav', 'wb').write(op.open(req).read())
     w = wave.open(f'audio/n{i}.wav'); d = round(w.getnframes() / w.getframerate(), 2)
-    off = gap if isinstance(gap, (int, float)) else prev[sc] + (1.1 if gap == P else 0.45)
+    off = gap if isinstance(gap, (int, float)) else prev[sc] + (0.7 if gap == P else 0.3)
     prev[sc] = off + d
     out.append({'scene': sc, 'off': round(off, 2), 'text': s, 'f': f'audio/n{i}.wav', 'dur': d, 'spk': spk})
     print(i, sc, round(off, 1), d, ''.join(m['text'] for ap in q['accent_phrases'] for m in ap['moras']))
