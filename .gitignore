@@ -56,3 +56,6 @@ pipeline/news/*/out/
 pipeline/news/*/audio/
 pipeline/news/*/photo/
 pipeline/silent/*/out/*.jpg
+pipeline/bible/*/out/
+pipeline/bible/*/audio/*.wav
+pipeline/bible/*/build.log
