@@ -43,6 +43,9 @@ const HOOK2 = cfg.hook && !cfg.oldhook; // 12/13 冒頭改善: フックはヘ�
 function header(t = 9) {
   if (HOOK2 && t < 1.8) { const g = c.createLinearGradient(0, 0, 0, TOP); g.addColorStop(0, '#e8183a'); g.addColorStop(1, '#7a0008'); c.fillStyle = g; c.fillRect(0, 0, W, TOP); const [a, b] = cfg.hook.split('\n'), k = back(t / 0.2); c.save(); c.translate(W / 2, 0); c.scale(1, 1); outlined(a, 0, 34 - (1 - k) * 60, 74, '#ffffff', '#111', 0.2, 'Dela', 'center', W - 80); if (b) outlined(b, 0, 140, 112 * Math.min(1, k), '#ffe14d', '#111', 0.2, 'Dela', 'center', W - 60); c.restore(); return; }
   const g = c.createLinearGradient(0, 0, 0, TOP); const HC = cfg.headcol || ['#d0101c', '#7a0008']; g.addColorStop(0, HC[0]); g.addColorStop(1, HC[1]); c.fillStyle = g; c.fillRect(0, 0, W, TOP);
+  if (HOOK2) { // 12/13: 一覧（ショート棚）でどの回か分かるように、話の題(head2)を大きく・シリーズ名は小さく
+    outlined(cfg.head2, W / 2, 40, 116, '#ffe14d', '#111', 0.2, 'Dela', 'center', W - 70);
+    c.fillStyle = '#111'; c.fillRect(0, 210, W, 80); outlined(cfg.head1, W / 2, 222, 50, '#ffffff', '#111', 0.12, 'Dela', 'center', W - SAFE * 2); return; }
   outlined(cfg.head1, W / 2, 48, 110, '#ffffff', '#111', 0.2, 'Dela', 'center', W - SAFE * 2);
   c.fillStyle = '#111'; c.fillRect(0, 190, W, 100); outlined(cfg.head2, W / 2, 205, 70, '#ffe14d', '#111', 0.16, 'Dela', 'center', W - SAFE * 2);
 }
