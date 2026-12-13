@@ -55,3 +55,4 @@ review/
 pipeline/news/*/out/
 pipeline/news/*/audio/
 pipeline/news/*/photo/
+pipeline/silent/*/out/*.jpg
