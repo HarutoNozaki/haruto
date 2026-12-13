@@ -130,7 +130,7 @@ const SC = [
   [(u, t) => { // 3 弥生文化の範囲
     const c = G.ctx, L1 = off(3, 1), L2 = off(3, 2); sea(t); const k = prog(u, 0.8, 4.0);
     japan(960, 560, 1.0, 1); c.save(); c.globalAlpha = 0.45; c.fillStyle = '#e8c040'; c.beginPath(); c.ellipse(lerp(760, 960, k), lerp(780, 560, k), lerp(80, 330, k), lerp(60, 200, k), -0.6, 0, TAU); c.fill(); c.restore();
-    term(c, '弥生文化', 'やよいぶんか', 400, 200, prog(u, 4.6, 5.0), 92); pop('水稲農耕・金属器・弥生土器', 400, 360, u, 6.4, 99, { size: 44, color: '#ffffff', ow: 0, box: '#a8322c' });
+    term(c, '稲作の広がり', 'いなさくのひろがり', 400, 200, prog(u, 4.6, 5.0), 92); pop('稲作・金属器・弥生土器', 400, 360, u, 6.4, 99, { size: 44, color: '#ffffff', ow: 0, box: '#a8322c' });
     if (u > L1) { mark(1310, 140, '北海道', '#1f3a8a', u, L1 + 3.6, -40, 110); for (let q = 0; q < 5; q++) E(640 - q * 40, 900 + q * 30, 10, 8, '#9fd07a', { w: 0.6 }); mark(560, 960, '南西諸島', '#7a4a2a', u, L1 + 6.0, 380, 20); }
     if (u > L2) pop('ちがう文化も！', 1450, 820, u, L2 + 0.2, 99, { size: 60, color: '#3f9a3a', ow: 12, outline: '#ffffff' }); }],
   [(u, t) => { // 4 弥生土器
@@ -142,7 +142,7 @@ const SC = [
   [(u, t) => { // 5 湿田・乾田・木製農具
     const c = G.ctx, L1 = off(5, 1); cam(960, 540, 1.0, () => { fieldBg(t, u > 4.5); for (let q = 0; q < 8; q++) rice(200 + q * 220, 840 + (q % 2) * 90, 1.3, t, false); person(1300, 980, 'farmer', { s: 1.2, f: -1, pose: { armF: [1.2 + Math.sin(u * 5) * 0.5, 1.5] }, face: { eyes: 'normal', mouth: 'smile', brows: 'determined' } }); if (u > L1) kuwa(1180, 940, 1.0); });
     pop('水田', 560, 180, u, 1.0, 99, { size: 72, color: '#ffffff', ow: 0, box: '#1f4a7a' }); pop('▶', 820, 180, u, 3.6, 99, { size: 60, color: '#f6d24a', ow: 0 }); pop('米をそだてる', 1180, 180, u, 4.6, 99, { size: 60, color: '#ffffff', ow: 0, box: '#8a6a3a' });
-    if (u > L1) term(c, '木のくわ', 'きのくわ', 600, 380, prog(u, L1 + 1.4, L1 + 1.8), 90), pop('木の鋤・鍬', 600, 520, u, L1 + 2.4, 99, { size: 56, color: '#ffffff', ow: 0, box: '#8a5a2a' }); }],
+    if (u > L1) term(c, '木のくわ', 'きのくわ', 600, 380, prog(u, L1 + 1.4, L1 + 1.8), 90), pop('木のすき・くわ', 600, 520, u, L1 + 2.4, 99, { size: 56, color: '#ffffff', ow: 0, box: '#8a5a2a' }); }],
   [(u, t) => { // 6 石包丁・穂首刈り・鉄の刃先
     const c = G.ctx, L1 = off(6, 1); board(t);
     if (u < L1) { for (let q = 0; q < 5; q++) rice(520 + q * 80, 900, 2.0, t); ishibo(1300, 560, 2.2); const k = prog(u, 2.0, 3.0); if (k > 0) { L([560, 680], [560 + 300 * k, 680], { w: 2, color: '#f6d24a' }); }
@@ -158,7 +158,7 @@ const SC = [
     pop('大陸から ほぼ同じころに', 960, 170, u, 0.6, 99, { size: 60, color: '#ffffff', ow: 0, box: '#a8322c' });
     { const k = prog(u, 1.6, 2.0); if (k > 0) { c.save(); c.globalAlpha = k; iron(560, 620, 2.0); kuwa(560, 760, 0.8, true); c.restore(); term(c, '鉄器', 'てっき', 560, 360, k, 100); } }
     { const k = prog(u, 3.0, 3.4); if (k > 0) { c.save(); c.globalAlpha = k; dotaku(1360, 760, 1.1); c.restore(); term(c, '青銅器', 'せいどうき', 1360, 360, k, 100); } }
-    if (u > L1) pop('武器・農具・工具', 560, 900, u, L1 + 1.0, 99, { size: 56, color: '#ffffff', ow: 0, box: '#4a5a6a' }); if (u > L2) pop('まつりの道具＝祭器', 1360, 900, u, L2 + 1.0, 99, { size: 56, color: '#ffffff', ow: 0, box: '#3f7a6a' }); }],
+    if (u > L1) pop('武器・農具・工具', 560, 900, u, L1 + 1.0, 99, { size: 56, color: '#ffffff', ow: 0, box: '#4a5a6a' }); if (u > L2) pop('まつりの宝物', 1360, 900, u, L2 + 1.0, 99, { size: 56, color: '#ffffff', ow: 0, box: '#3f7a6a' }); }],
   [(u, t) => { // 9 青銅製祭器の分布・荒神谷
     const c = G.ctx, L1 = off(9, 1), L2 = off(9, 2), L3 = off(9, 3);
     if (u < L1) { board(t); [['銅鐸', 'どうたく', 400, () => dotaku(400, 820, 1.0)], ['銅剣', 'どうけん', 800, () => doken(800, 820, 1.4)], ['銅矛', 'どうほこ', 1200, () => dohoko(1200, 820, 1.4)], ['銅鐸は近畿', '', 1580, () => {}]].forEach(([a, y, x, fn], i) => { const k = prog(u, 0.6 + i * 1.0, 1.0 + i * 1.0); if (k <= 0) return; c.save(); c.globalAlpha = k; fn(); c.restore(); term(c, a, y, x, 260, k, 84); }); return; }
