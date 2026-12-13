@@ -39,7 +39,9 @@ function focus(t) { c.save(); c.strokeStyle = 'rgba(20,20,40,0.55)'; for (let i 
 function bolt(x, y, s, col = '#ff2d6f') { c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = col; c.strokeStyle = '#fff'; c.lineWidth = 10; c.beginPath(); [[0, 0], [60, 0], [30, 90], [80, 90], [-10, 260], [20, 130], [-30, 130]].forEach(([a, b], i) => i ? c.lineTo(a, b) : c.moveTo(a, b)); c.closePath(); c.stroke(); c.fill(); c.restore(); }
 function burst(x, y, r, txt, col = '#ffe14d') { c.save(); c.translate(x, y); c.fillStyle = col; c.strokeStyle = '#111'; c.lineWidth = 8; c.beginPath(); for (let i = 0; i < 24; i++) { const rr = i % 2 ? r : r * 0.62, a = i / 24 * Math.PI * 2; c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } c.closePath(); c.fill(); c.stroke(); c.restore(); outlined(txt, x, y - r * 0.38, r * 0.62, '#e8183a', '#fff', 0.18, 'Dela', 'center'); }
 function stamp(txt, x, y, k) { if (k <= 0) return; c.save(); c.translate(x, y); c.rotate(-0.2); const s = 1 + (1 - ease(k)) * 1.4; c.scale(s, s); c.globalAlpha = clamp(k * 3); c.strokeStyle = '#e8183a'; c.lineWidth = 14; c.strokeRect(-300, -80, 600, 160); outlined(txt, 0, -58, 104, '#e8183a', '#fff', 0.1, 'Dela', 'center'); c.restore(); }
-function header() {
+const HOOK2 = cfg.hook && !cfg.oldhook; // 12/13 冒頭改善: フックはヘッダーに出して字幕と重ねない＋最初の絵をズームで2回動かす
+function header(t = 9) {
+  if (HOOK2 && t < 1.8) { const g = c.createLinearGradient(0, 0, 0, TOP); g.addColorStop(0, '#e8183a'); g.addColorStop(1, '#7a0008'); c.fillStyle = g; c.fillRect(0, 0, W, TOP); const [a, b] = cfg.hook.split('\n'), k = back(t / 0.2); c.save(); c.translate(W / 2, 0); c.scale(1, 1); outlined(a, 0, 34 - (1 - k) * 60, 74, '#ffffff', '#111', 0.2, 'Dela', 'center', W - 80); if (b) outlined(b, 0, 140, 112 * Math.min(1, k), '#ffe14d', '#111', 0.2, 'Dela', 'center', W - 60); c.restore(); return; }
   const g = c.createLinearGradient(0, 0, 0, TOP); const HC = cfg.headcol || ['#d0101c', '#7a0008']; g.addColorStop(0, HC[0]); g.addColorStop(1, HC[1]); c.fillStyle = g; c.fillRect(0, 0, W, TOP);
   outlined(cfg.head1, W / 2, 48, 110, '#ffffff', '#111', 0.2, 'Dela', 'center', W - SAFE * 2);
   c.fillStyle = '#111'; c.fillRect(0, 190, W, 100); outlined(cfg.head2, W / 2, 205, 70, '#ffe14d', '#111', 0.16, 'Dela', 'center', W - SAFE * 2);
@@ -56,7 +58,9 @@ function scene(l, u, i) {
   const pop = back(u / 0.28), shake = (mood2 === 'angry' || mood2 === 'shock') && u < 0.5 ? Math.sin(u * 90) * 14 * (1 - u / 0.5) : 0;
   const zoom = 1 + u * 0.03;
   const ev = l.env ? (l.env[Math.floor(u * 30)] ?? 0) : 0; const fr = Math.floor(u * 30), T = (l.fx.nomouth || !cfg.kuchipaku) ? -1 : (ev > 0.2 && fr % 6 < 3 ? (ev > 0.6 ? 1 : 0.4) : 0);
+  if (HOOK2 && i === 0 && mood2 === 'normal') focus(u);
   c.save(); c.translate(shake, 0);
+  if (HOOK2 && i === 0) { const z = u < 0.3 ? 1.4 - 0.4 * ease(u / 0.3) : u < 0.95 ? 1 : 1 + 0.18 * ease((u - 0.95) / 0.12); c.translate(W / 2, MIDY - 100); c.scale(z, z); c.translate(-W / 2, -(MIDY - 100)); }
   if (l.img === 'boss_sweat') { fit(IMG.boss_okoru, W / 2, MIDY + 230, 1150, 1150, pop * zoom, T); for (const [dx, dy, s] of [[180, -260, 1], [290, -170, 0.8], [120, -120, 0.7]]) { const yy = MIDY + dy + ((u * 120 + dx) % 60); c.fillStyle = '#7fd0ff'; c.strokeStyle = '#fff'; c.lineWidth = 6; c.beginPath(); c.moveTo(W / 2 + dx, yy - 60 * s); c.quadraticCurveTo(W / 2 + dx + 40 * s, yy + 10 * s, W / 2 + dx, yy + 30 * s); c.quadraticCurveTo(W / 2 + dx - 40 * s, yy + 10 * s, W / 2 + dx, yy - 60 * s); c.fill(); c.stroke(); } }
   else if (l.img === 'timecard') { fit(IMG.timecard, W / 2 - 170, MIDY + 60, 560, 900, pop * zoom); fit(IMG.me_smile, W / 2 + 215, MIDY + 330, 540, 900, pop); if (i === 5) stamp('遅刻：上司', W / 2, MIDY - 120, (u - 0.8) / 0.3); else stamp('遅刻 0回', W / 2, MIDY - 120, (u - 1.0) / 0.3); }
   else if (l.fx.two) { const [a, b] = l.fx.two.split(','), R = l.fx.talk === 'L' ? [T, -1] : [-1, T]; fit(IMG[a], W / 2 - 205, MIDY + 280, 520, 940, pop, R[0]); fit(IMG[b], W / 2 + 215, MIDY + 260, 540, 980, pop * zoom, R[1]); }
@@ -89,11 +93,12 @@ function hookTelop(t) {
   c.restore();
 }
 function frame(t) {
-  c.fillStyle = '#111'; c.fillRect(0, 0, W, H); header();
+  c.fillStyle = '#111'; c.fillRect(0, 0, W, H); header(t);
   let i = L.findIndex(l => t < l.e + GAP); if (t >= t0) { c.save(); c.beginPath(); c.rect(0, TOP, W, BOT - TOP); c.clip(); outro(t - t0); c.restore(); }
   else { if (i < 0) i = L.length - 1; scene(L[i], Math.max(0, t - (i ? L[i - 1].e + GAP : 0)), i); }
   c.fillStyle = '#111'; c.fillRect(0, BOT, W, H - BOT); outlined(cfg.foot || 'いらすと小劇場', W / 2, BOT + 40, 46, '#ffe14d', '#111', 0.1, 'ZenMaru', 'center');
-  if (cfg.hook && t < 2.0) hookTelop(t);  // 冒頭2秒の掴み（状況＋結末が気になる一言）
+  if (cfg.hook && cfg.oldhook && t < 2.0) hookTelop(t);
+  if (HOOK2 && t < 0.12) { c.fillStyle = `rgba(255,255,255,${0.9 * (1 - t / 0.12)})`; c.fillRect(0, 0, W, H); }  // 冒頭2秒の掴み（状況＋結末が気になる一言）
   outlined(EN ? 'Illustrations: Irasutoya' : 'イラスト：いらすとや', W - SAFE, H - 60, 28, '#bbbbbb', '#111', 0.1, 'ZenMaru', 'right');
   if (cfg.src) outlined(cfg.src, SAFE, H - 100, 26, '#bbbbbb', '#111', 0.1, 'ZenMaru', 'left', W - SAFE * 2); // 出典（ニュース用）
 }
