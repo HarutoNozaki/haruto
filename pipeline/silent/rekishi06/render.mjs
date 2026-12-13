@@ -165,10 +165,10 @@ const SC = [
     sea(t); japan(960, 560, 1.0, 1); mark(920, 660, '銅鐸（近畿）', '#3f7a6a', u, L1 + 0.6, 220, -40); mark(850, 730, '銅剣（瀬戸内）', '#1f3a8a', u, L1 + 3.0, 60, 110); mark(770, 790, '銅矛（九州北部）', '#a8322c', u, L1 + 5.6, -250, 50);
     if (u > L2) { mark(840, 680, '荒神谷遺跡（島根県）', '#7a4a2a', u, L2 + 0.4, -60, -110); pop('銅剣 358本！', 1450, 260, u, L2 + 3.0, 99, { size: 80, color: '#ffffff', ow: 0, box: '#a8322c' }); }
     if (u > L3) for (let q = 0; q < 24; q++) doken(1290 + (q % 12) * 46, 520 + Math.floor(q / 12) * 140 + (u - L3 < 0.5 ? (1 - (u - L3) / 0.5) * -300 : 0), 0.35); }],
-  [(u, t) => { // 10 たくわえの差 → 争いへ（次のパート）
+  [(u, t) => { // 10 たくわえの差 → 争い・吉野ヶ里
     const c = G.ctx, L1 = off(10, 1); cam(960, 540, 1.0, () => { fieldBg(t, true); granary(500, 960, 1.0); granary(820, 960, 0.9); granary(1500, 960, 0.6); person(1150, 1000, 'lord', { s: 1.1, f: -1, face: { eyes: 'happy', mouth: 'smile' } }); person(1700, 1000, 'farmer', { s: 1.0, f: -1, face: { eyes: 'sad', mouth: 'frown' } }); });
     pop('たくわえの差', 960, 180, u, 1.0, 99, { size: 72, color: '#ffffff', ow: 0, box: '#a8322c' });
-    if (u > L1) { c.save(); c.globalAlpha = 0.9 * prog(u, L1, L1 + 0.3); c.fillStyle = 'rgba(20,20,30,0.8)'; c.fillRect(0, 0, W, H); c.restore(); pop('ムラどうしの争いも…', 960, 420, u, L1 + 0.4, 99, { size: 80, color: '#ffffff', ow: 0 }); pop('つづきは Part2 へ！', 960, 620, u, L1 + 2.4, 99, { size: 70, color: '#2a2220', ow: 0, box: '#f6d24a' }); } }],
+    if (u > L1) { c.save(); c.globalAlpha = 0.9 * prog(u, L1, L1 + 0.3); c.fillStyle = 'rgba(20,20,30,0.8)'; c.fillRect(0, 0, W, H); c.restore(); pop('土地や水をめぐる争い', 960, 400, u, L1 + 0.4, 99, { size: 80, color: '#ffffff', ow: 0 }); pop('吉野ヶ里遺跡（佐賀県）', 960, 600, u, L1 + 5.2, 99, { size: 70, color: '#2a2220', ow: 0, box: '#f6d24a' }); pop('堀やさくで囲んだ 大きなむら', 960, 760, u, L1 + 7.0, 99, { size: 58, color: '#ffffff', ow: 0, box: '#a8322c' }); } }],
   [(u, t) => { // 11 まとめ
     board(t, 'まとめ　弥生文化'); const c = G.ctx;
     [['稲作', '大陸から九州北部へ（菜畑・板付遺跡）', '#a8322c'], ['弥生土器', 'うすくてかたい・赤っぽい色', '#c06a2a'], ['くらし', '石包丁・高床倉庫・登呂遺跡', '#1f3a8a'], ['金属器', '鉄器＝道具／青銅器＝まつり（銅鐸・銅剣・銅矛）', '#3f7a4a']].forEach(([h, b, col], i) => { const k = prog(u, 0.6 + i * 2.4, 1.0 + i * 2.4); if (k <= 0) return; const x = i % 2 ? 1400 : 520, y = 400 + Math.floor(i / 2) * 300;
