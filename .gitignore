@@ -59,3 +59,4 @@ pipeline/silent/*/out/*.jpg
 pipeline/bible/*/out/
 pipeline/bible/*/audio/*.wav
 pipeline/bible/*/build.log
+pipeline/bible/*/audio/*.mp3
