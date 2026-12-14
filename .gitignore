@@ -64,3 +64,5 @@ pipeline/zatsugaku/*/*.mp4
 pipeline/zatsugaku/*/*.png
 pipeline/zatsugaku/*/audio/*.wav
 pipeline/zatsugaku/*/audio/*.mid
+pipeline/zatsugaku/*/*.mp3
+pipeline/zatsugaku/*/*.wav
