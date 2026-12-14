@@ -60,3 +60,6 @@ pipeline/bible/*/out/
 pipeline/bible/*/audio/*.wav
 pipeline/bible/*/build.log
 pipeline/bible/*/audio/*.mp3
+pipeline/zatsugaku/*/*.mp4
+pipeline/zatsugaku/*/*.png
+pipeline/zatsugaku/*/audio/*.wav
