@@ -161,7 +161,7 @@ const SC = [
     alpha(prog(u, G.dur - 1.2, G.dur), () => rect(0, 0, W, H, '#000')); }],
 ];
 const G = { dur: 0 };
-const MIN = [28, 8, 30, 22, 44, 30, 26, 18, 28, 22, 18, 36, 16, 20, 58, 12];
+const MIN = [26, 8, 27, 21, 44, 27, 24, 16, 26, 20, 16, 32, 14, 21, 50, 11];
 const TAIL = [2.5, 0, 2.0, 2.5, 2.0, 2.0, 3.0, 3.5, 4.0, 2.5, 2.0, 3.0, 4.0, 5.0, 2.5, 2.5];
 const ND = SC.map((s, i) => Math.max(MIN[i], ...NARR.filter(n => n.scene === i).map(n => n.off + n.dur + TAIL[i])));
 const ST = []; { let s = 0; for (const d of ND) { ST.push(s); s += d; } ST.push(s); }
