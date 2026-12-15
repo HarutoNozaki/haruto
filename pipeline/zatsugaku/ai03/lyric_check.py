@@ -6,7 +6,7 @@ kk = pykakasi.kakasi()
 def yomi(s):
     s = re.sub(r'\d+', lambda m: {'10': '十', '100': '百'}.get(m.group(), ''.join('〇一二三四五六七八九'[int(d)] for d in m.group())), s).replace('%', 'パーセント')
     return re.sub(r'[^ぁ-ん]', '', ''.join(w['hira'] for w in kk.convert(s)))
-src = open('gen.py').read(); NOI = ''; SONGS = eval(src[src.index('SONGS='):].split('\n}\n')[0][6:] + '\n}')
+g = {}; exec(open('gen.py').read().split('\nk=sys.argv')[0], g); SONGS = g['SONGS']
 m = WhisperModel('small', compute_type='int8')
 for k in sys.argv[1:]:
     lyr = re.sub(r'\[.*?\]', '', SONGS[k][1]); a, sr = sf.read(k + '_cut.wav'); a = ss.resample_poly(a.mean(1), 160, 441).astype('float32'); segs, _ = m.transcribe(a, language='ja')
