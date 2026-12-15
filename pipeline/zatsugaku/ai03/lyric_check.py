@@ -3,7 +3,9 @@ import sys, json, re, difflib, importlib.util
 from faster_whisper import WhisperModel
 import pykakasi, soundfile as sf, scipy.signal as ss
 kk = pykakasi.kakasi()
-def yomi(s): return re.sub(r'[^ぁ-ん]', '', ''.join(w['hira'] for w in kk.convert(s)))
+def yomi(s):
+    s = re.sub(r'\d+', lambda m: {'10': '十', '100': '百'}.get(m.group(), ''.join('〇一二三四五六七八九'[int(d)] for d in m.group())), s).replace('%', 'パーセント')
+    return re.sub(r'[^ぁ-ん]', '', ''.join(w['hira'] for w in kk.convert(s)))
 src = open('gen.py').read(); NOI = ''; SONGS = eval(src[src.index('SONGS='):].split('\n}\n')[0][6:] + '\n}')
 m = WhisperModel('small', compute_type='int8')
 for k in sys.argv[1:]:
