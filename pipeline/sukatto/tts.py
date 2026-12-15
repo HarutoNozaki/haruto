@@ -5,6 +5,7 @@ out=[]
 for i,(img,spk,txt,tel,*fx) in enumerate(L):
   t=txt
   for a,b in FIX.items(): t=t.replace(a,b)
+  t=t.replace('ｗ','').replace('ｗ','')  # 12/15 ｗ が「ダブリュー」と読まれていたのを止める
   q=json.loads(urllib.request.urlopen(urllib.request.Request(H+'/audio_query?speaker=%s&text=%s'%(spk,urllib.parse.quote(t)),method='POST')).read())
   q['speedScale']=float(os.environ.get('SPEED','1.18')); q['prePhonemeLength']=0.05; q['postPhonemeLength']=0.08
   if spk in('13','12'): q['intonationScale']=1.3
