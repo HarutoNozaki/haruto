@@ -22,8 +22,8 @@ a0=ti+1
 inp+=["-i","aud/music.mp3","-i","aud/wind.mp3","-i","aud/chime.mp3","-i","aud/sparkle.mp3","-i","aud/vo1.mp3","-i","aud/vo2.mp3"]
 m,w,c,sp,v1,v2=range(a0,a0+6)
 def dl(s): ms=int(s*1000); return f"adelay={ms}|{ms}"
-f+= [f"[{v1}:a]aformat=channel_layouts=stereo,volume=1.6,aecho=0.8:0.5:60:0.18,{dl(8.3)}[av1]",
-     f"[{v2}:a]aformat=channel_layouts=stereo,volume=1.6,aecho=0.8:0.5:60:0.18,{dl(15.9)}[av2]",
+f+= [f"[{v1}:a]aformat=channel_layouts=stereo,volume=0.95,aecho=0.8:0.5:60:0.15,{dl(8.2)}[av1]",
+     f"[{v2}:a]aformat=channel_layouts=stereo,volume=0.95,aecho=0.8:0.5:60:0.15,{dl(15.2)}[av2]",
      "[av1][av2]amix=inputs=2:normalize=0,apad=whole_dur=31[vo]","[vo]asplit=2[vo_a][vo_sc]",
      f"[{m}:a]aformat=channel_layouts=stereo,volume=0.85[mu]",
      "[mu][vo_sc]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=500[mud]",
