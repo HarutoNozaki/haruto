@@ -3,7 +3,8 @@
 オリジナルアニメ『星屑リフレイン』の冒頭約30秒（アバン→タイトル）です。
 5分アニメのアバンタイトルとして作りました。
 
-▶ **[stardust_refrain_opening.mp4](stardust_refrain_opening.mp4)**（1920×1080 / 24fps / 29.3秒 / 音楽・SE入り。モノローグは声ではなく縦書きの字幕）
+▶ **[stardust_refrain_opening.mp4](stardust_refrain_opening.mp4)**（1920×1080 / 24fps / 29.3秒 / 音楽・SE・モノローグ（声＋縦書き字幕）入り）
+  - 声なし版: [stardust_refrain_opening_novoice.mp4](stardust_refrain_opening_novoice.mp4)
 
 ## 世界観
 毎晩、星のかけらが降ってくる海辺の小さな町。
@@ -36,9 +37,12 @@
 2. **原画（キーフレーム）**: 設定画を参照画像として各カットを生成し、全カットで同じキャラに保つ
 3. **動画化**: Kling 2.5 Turbo Proで各カットを5秒の映像にする
 4. **音**: ElevenLabsで劇伴（30秒）とSE（風鈴・風・キラキラ）を生成
-5. **モノローグ**: AI音声はAIっぽさが目立ったので外し、縦書き字幕にした（`captions.py`、フォントはShippori Mincho（SIL OFL）、1文字ずつフェードイン）
-   - 本物の声に替えるときは、録音した音声を `aud/vo1.mp3` と `aud/vo2.mp3` に置いて `edit.py` の音量を戻す
-   - `voice_samples_ABC.mp3`: 不採用のAI音声の聴き比べ（参考用）
+5. **モノローグ**:
+   - 声: [Style-Bert-VITS2](https://github.com/litagin02/Style-Bert-VITS2) をローカルのCPUで実行（無料）。モデルはJVNVコーパスで学習した `jvnv-F1-jp`、スタイルはSad（`sbv2_tts.py`）。ffmpegでEQ・コンプ・軽いリバーブをかけ、セリフ中は音楽を下げる
+   - 字幕: 縦書きで1文字ずつフェードイン（`captions.py`、フォントはShippori Mincho（SIL OFL））
+   - `voice_samples_free_ABCD.mp3`: 無料の声の聴き比べ（A=F1 Sad（採用）/ B=F1 Neutral / C=F2 Sad / D=F2 Happy）
+   - `voice_samples_ABC.mp3`: 不採用の有料AI音声（参考用）
+   - **クレジット表記**: 音声は JVNVコーパス（CC BY-SA 4.0）由来のモデルで生成。公開するときは「音声: Style-Bert-VITS2 / JVNV corpus (CC BY-SA 4.0)」などのクレジットを入れる
 6. **編集**: ffmpegでカットをつなぎ（ディゾルブ、白フラッシュ）、タイトルにゆっくりズームをかけ、グレイン・ビネットを足し、モノローグ中は音楽を下げてミックス
 
 5分にするときは、同じ設定画を参照し続ければキャラがぶれずにカットを増やせます。
