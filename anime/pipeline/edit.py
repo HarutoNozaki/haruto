@@ -32,5 +32,5 @@ f+= [f"[{v1}:a]aformat=channel_layouts=stereo,volume=0.95,aecho=0.8:0.5:60:0.15,
      f"[{sp}:a]aformat=channel_layouts=stereo,volume=0.8,{dl(18.4)}[asp]",
      f"[mud][aw][ac][asp][vo_a]amix=inputs=5:normalize=0:duration=longest,afade=t=out:st={total-1.6:.2f}:d=1.6,alimiter=limit=0.95,atrim=0:{total:.3f}[aout]"]
 cmd=["ffmpeg","-y","-loglevel","error"]+inp+["-filter_complex",";".join(f),"-map","[vout]","-map","[aout]",
-     "-c:v","libx264","-preset","slow","-crf","16","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-movflags","+faststart","-t",f"{total:.3f}","stardust_refrain_opening.mp4"]
+     "-c:v","libx264","-preset","slow","-crf","20","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-movflags","+faststart","-t",f"{total:.3f}","stardust_refrain_opening.mp4"]
 print("total",total); subprocess.run(cmd,check=True)
