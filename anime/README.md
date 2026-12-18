@@ -38,11 +38,13 @@
 3. **動画化**: Kling 2.5 Turbo Proで各カットを5秒の映像にする
 4. **音**: ElevenLabsで劇伴（30秒）とSE（風鈴・風・キラキラ）を生成
 5. **モノローグ**:
-   - 声: [Style-Bert-VITS2](https://github.com/litagin02/Style-Bert-VITS2) をローカルのCPUで実行（無料）。モデルは **小春音アミ（CV: あみたろ）** の「ノーマル」スタイル（`sbv2_tts2.py`）。ffmpegでEQ・コンプ・軽いリバーブをかけ、セリフ中は音楽を下げる
+   - 声: [Style-Bert-VITS2](https://github.com/litagin02/Style-Bert-VITS2) をローカルのCPUで実行（無料）。モデルは **あみたろ**（ライブ配信音声で学習した自然な声）の Neutral スタイル（`sbv2_tts3.py`）
+   - 感情づけ: セリフに「……」の間を入れ、assist text（「胸がいっぱいで、涙がこぼれそうなくらい…」など）で感情を誘導し、抑揚を強める（intonation_scale 1.15）。シードを変えて42テイク作り、音声認識で発音を確認したうえで、声の高さ（大人びて聞こえるか）と抑揚の幅で選んだ
+   - 間を少し伸ばし、EQ・コンプ・軽いリバーブをかけ、セリフ中は音楽を下げる
    - 字幕: 縦書きで1文字ずつフェードイン（`captions.py`、フォントはShippori Mincho（SIL OFL））
-   - `voice_samples_girl_A-F.mp3`: 声の聴き比べ（A=小春音アミ ノーマル（採用）/ B=小春音アミ よふかし / C=小春音アミ Neutral / D=つくよみちゃん / E=RikkaBotan sweet / F=あみたろ 02）
-   - `voice_samples_free_ABCD.mp3`, `voice_samples_ABC.mp3`: 不採用の声（参考用）
-   - **クレジット表記（公開するときは必須）**: `Style-BertVITS2モデル: 小春音アミ、あみたろの声素材工房 (https://amitaro.net/)`
+   - `voice_samples_emotion_A-D.mp3`: 最終候補の聴き比べ（A=あみたろ Neutral（採用）/ B=小春音アミ Neutral / C=あみたろ 02（落ち着いた声）/ D=小春音アミ よふかし（静か））
+   - そのほかの `voice_samples_*.mp3` は不採用の声（参考用）
+   - **クレジット表記（公開するときは必須）**: `Style-BertVITS2モデル: あみたろ、あみたろの声素材工房 (https://amitaro.net/)`（候補B・Dを使う場合は `小春音アミ、あみたろの声素材工房 (https://amitaro.net/)`）
      - 規約: [あみたろの声素材工房 利用規約](https://amitaro.net/voice/voice_rule/)。年齢制限のある作品への使用や、生成音声を実在の人物の声として扱うことは禁止
 6. **編集**: ffmpegでカットをつなぎ（ディゾルブ、白フラッシュ）、タイトルにゆっくりズームをかけ、グレイン・ビネットを足し、モノローグ中は音楽を下げてミックス
 
