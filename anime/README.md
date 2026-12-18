@@ -3,8 +3,7 @@
 オリジナルアニメ『星屑リフレイン』の冒頭約30秒（アバン→タイトル）です。
 5分アニメのアバンタイトルとして作りました。
 
-▶ **[stardust_refrain_opening.mp4](stardust_refrain_opening.mp4)**（1920×1080 / 24fps / 29.3秒 / 音楽・SE・モノローグ（声＋縦書き字幕）入り）
-  - 声なし版: [stardust_refrain_opening_novoice.mp4](stardust_refrain_opening_novoice.mp4)
+▶ **[stardust_refrain_opening.mp4](stardust_refrain_opening.mp4)**（1920×1080 / 24fps / 29.3秒 / 音楽・SE入り。セリフは声なしで縦書き字幕のみ）
 
 ## 世界観
 毎晩、星のかけらが降ってくる海辺の小さな町。
@@ -37,7 +36,7 @@
 2. **原画（キーフレーム）**: 設定画を参照画像として各カットを生成し、全カットで同じキャラに保つ
 3. **動画化**: Kling 2.5 Turbo Proで各カットを5秒の映像にする
 4. **音**: ElevenLabsで劇伴（30秒）とSE（風鈴・風・キラキラ）を生成
-5. **モノローグ**:
+5. **モノローグ**: 最終的に**声なし**（縦書き字幕のみ）にした。以下は試した声の記録
    - 声: [Style-Bert-VITS2](https://github.com/litagin02/Style-Bert-VITS2) をローカルのCPUで実行（無料）。モデルは **あみたろ**（ライブ配信音声で学習した自然な声）の Neutral スタイル（`sbv2_tts3.py`）
    - 感情づけ: セリフに「……」の間を入れ、assist text（「胸がいっぱいで、涙がこぼれそうなくらい…」など）で感情を誘導し、抑揚を強める（intonation_scale 1.15）。シードを変えて42テイク作り、音声認識で発音を確認したうえで、声の高さ（大人びて聞こえるか）と抑揚の幅で選んだ
    - 間を少し伸ばし、EQ・コンプ・軽いリバーブをかけ、セリフ中は音楽を下げる
