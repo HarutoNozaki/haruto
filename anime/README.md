@@ -3,6 +3,8 @@
 オリジナルアニメ『星屑リフレイン』の冒頭約30秒（アバン→タイトル）です。
 5分アニメのアバンタイトルとして作りました。
 
+📖 5分版の絵コンテ（セリフなし）: [STORYBOARD.md](STORYBOARD.md)
+
 ▶ **[stardust_refrain_opening.mp4](stardust_refrain_opening.mp4)**（1920×1080 / 24fps / 29.3秒 / 音楽・SE入り。セリフは声なしで縦書き字幕のみ）
 
 ## 世界観
