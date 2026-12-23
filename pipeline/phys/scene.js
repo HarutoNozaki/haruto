@@ -73,7 +73,7 @@ window.init=async()=>{[D,TL]=await Promise.all(['sim.json','tl.json'].map(f=>fet
   R3=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R3.setSize(W,H);R3.shadowMap.enabled=true;R3.shadowMap.type=T.PCFSoftShadowMap;scene=new T.Scene();scene.fog=new T.Fog(0xcfe8f7,45,150);cam=new T.PerspectiveCamera(45,W/H,.1,600);
   sun=new T.DirectionalLight(0xfff3dc,2.5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;scene.add(sun,sun.target,new T.HemisphereLight(0xe4f2ff,0xc9bda8,1.9));
   town();for(const it of D.items){it.o=mk[it.kind](it);scene.add(it.o);}
-  const pg=new T.SphereGeometry(1,10,8);D.dust=D.events.filter(e=>e.y<4&&(e.kind==='car'||e.kind==='vend'||e.kind==='part')).flatMap((e,k)=>Array.from({length:e.kind==='car'?9:4},(_,i)=>{const m=new T.Mesh(pg,new T.MeshBasicMaterial({color:0xf2e9da,transparent:true,depthWrite:false}));m.visible=false;scene.add(m);const a=i*2.4+k;return{m,t:e.t,x:e.x+Math.cos(a)*(e.kind==='car'?1.5:.2),z:e.z+Math.sin(a)*.8,vx:Math.cos(a)*2.4,vz:Math.sin(a)*2.4,s:e.kind==='car'?.42:.18};}));
+  const puff=texCanvas(128,128,(c)=>{for(let i=0;i<9;i++){const a=i*2.4,r=i?22:0,x=64+Math.cos(a)*r,y=64+Math.sin(a)*r;const q=c.createRadialGradient(x,y,2,x,y,36);q.addColorStop(0,'rgba(226,211,188,.42)');q.addColorStop(1,'rgba(226,211,188,0)');c.fillStyle=q;c.fillRect(0,0,128,128);}});D.dust=D.events.filter(e=>e.y<4&&(e.kind==='car'||e.kind==='vend'||e.kind==='part')).flatMap((e,k)=>Array.from({length:e.kind==='car'?9:4},(_,i)=>{const m=new T.Sprite(new T.SpriteMaterial({map:puff,transparent:true,depthWrite:false,rotation:i*1.3+k}));m.visible=false;scene.add(m);const a=i*2.4+k;return{m,t:e.t,x:e.x+Math.cos(a)*(e.kind==='car'?1.5:.2),z:e.z+Math.sin(a)*.8,vx:Math.cos(a)*2.4,vz:Math.sin(a)*2.4,s:e.kind==='car'?.42:.18};}));
   cv=document.createElement('canvas');cv.width=W;cv.height=H;g=cv.getContext('2d');return TL.dur;};
 const lerp=(a,b,t)=>a+(b-a)*t,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ez=t=>{t=cl(t);return t*t*(3-2*t);};
 const qa=new T.Quaternion(),qb=new T.Quaternion(); const posOf=n=>{const i=D.items.find(n);return i.o.position;};
@@ -84,7 +84,7 @@ function setSim(s){const f=cl((s-D.t0)*D.fps,0,D.frames.length-1.001),i=Math.flo
   const gu=ez((s-12.5)/.6);if(gu>0){for(const n of ['takeru','woman','ojisan']){const T0=D.items.find(i=>i.person===n&&i.part==='torso').o.position.clone();const by=T0.z<-4?.14:0,th={takeru:Math.atan2(-3.2,1.7),woman:-Math.PI/2,ojisan:-1.15}[n];const Q=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),th);
     for(const it of D.items)if(it.person===n){const sd=it.part.endsWith('L')?1:-1,p=it.part;const l=p==='torso'?[0,.36,0]:p==='head'?[.02,.9+Math.sin(s*9)*.012,0]:p[0]==='a'?[-.05,.36,sd*.27]:[.3,.13,sd*.13];const v=new T.Vector3(...l).applyQuaternion(Q).add(new T.Vector3(T0.x,by,T0.z));const q=Q.clone();if(p[0]==='l'&&p!=='torso')q.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),Math.PI/2));if(p[0]==='a')q.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),-sd*.25));it.o.position.lerp(v,gu);it.o.quaternion.slerp(q,gu);}}
     const dg=D.items.find(i=>i.kind==='dog').o;dg.position.y=lerp(dg.position.y,(dg.position.z<-4?.14:0)+.3+Math.max(0,Math.sin((s-13)*9))*.05*(s>13?1:0),gu);dg.quaternion.slerp(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),-1.0),gu);}
-  for(const d of D.dust){const a=s-d.t;d.m.visible=a>0&&a<1.1;if(d.m.visible){const k=1-Math.exp(-a*3.2);d.m.position.set(d.x+d.vx*k*.5,.25+k*.55,d.z+d.vz*k*.5);d.m.scale.setScalar(d.s*(.4+k*1.5));d.m.material.opacity=.85*(1-a/1.1);}}}
+  for(const d of D.dust){const a=s-d.t;d.m.visible=a>0&&a<1.1;if(d.m.visible){const k=1-Math.exp(-a*3.2);d.m.position.set(d.x+d.vx*k*.5,.25+k*.55,d.z+d.vz*k*.5);d.m.scale.setScalar(d.s*(1.6+k*5.2));d.m.material.opacity=.85*(1-a/1.1);}}}
 // ---------- 文字
 const txt=(s,x,y,sz,fill,o={})=>{g.save();g.font=`900 ${sz}px Zen`;g.textAlign=o.al||'center';g.textBaseline='middle';g.lineJoin='round';if(o.rot){g.translate(x,y);g.rotate(o.rot);x=y=0;}if(o.st!==0){g.strokeStyle=o.sc||'#2b2338';g.lineWidth=o.st||sz*.22;g.strokeText(s,x,y);}g.fillStyle=fill;g.fillText(s,x,y);g.restore();};
 const pill=(x,y,w,h,r,c)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill();};
@@ -119,7 +119,7 @@ window.frame=(t)=>{const sh=TL.shots.filter(s=>t>=s.t).at(-1),u=cl((t-sh.t)/sh.d
   if(sh.id==='G'&&s>=10&&s<11.0){const k=pop(s,10,.12);txt('重力 ON',W/2,330,170*k,'#ff5a4d',{st:44,sc:'#fff'});}
   if(sh.id==='G'&&s>11.24&&s<11.36){g.fillStyle=`rgba(255,255,255,${.75*(1-(s-11.24)/.12)})`;g.fillRect(0,0,W,H);}
   if(sh.id==='I'&&lt>TL.stat[0]&&lt<TL.stat[1]){const k=pop(lt,TL.stat[0]);txt('高さ 約8m',W/2-370,300,104*k,'#fff',{st:28});const k2=pop(lt,TL.stat[0]+1.5);if(k2)txt('時速 約45km',W/2+370,300,104*k2,'#ffe14d',{st:28});}
-  hud(t,s);sub(t);txt('試作版',W-40,70,34,'#fff',{al:'right',st:9});return OV==='dump'?'':OV?cv.toDataURL('image/png'):cv.toDataURL('image/jpeg',.93);};
+  hud(t,s);sub(t);txt(sh.id==='I'?'車によって変わる目安（空気抵抗なしの計算）':'アニメの演出です',W-40,H-28,28,'#fff',{al:'right',st:8});return OV==='dump'?'':OV?cv.toDataURL('image/png'):cv.toDataURL('image/jpeg',.93);};
 window.overlay=t=>{OV=true;const r=frame(t);OV=false;return r;};
 window.ready=1;
 // Blender へ渡す: その瞬間の町を GLB で書き出す（アウトライン・空・雲はのぞく）

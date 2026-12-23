@@ -67,3 +67,12 @@ pipeline/zatsugaku/*/audio/*.mid
 pipeline/zatsugaku/*/*.mp3
 pipeline/zatsugaku/*/*.wav
 pipeline/silent/*/shorts/*.mp4
+pipeline/gravity5/out/
+pipeline/gravity5/audio/*.wav
+pipeline/gravity5/simA.json
+pipeline/gravity5/simB.json
+pipeline/gravity5/node_modules
+pipeline/gravity5/yokoku/out/
+pipeline/gravity5/yokoku/audio/*.wav
+pipeline/gravity5/yokoku/node_modules
+pipeline/phys/render24.mjs
