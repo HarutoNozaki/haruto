@@ -55,7 +55,7 @@ function scene(l, i, u) {
   if (OBJ.has(l.img)) fit(im, CX, CY - 10, 1250, 760, pop * zoom); else fit(im, CX, CY + 200, 1300, 1200, pop * zoom);
   if (l.img === 'boss_sweat') sweat(u);
   c.restore();
-  if (l.fx.stamp) stamp(l.fx.stamp, CX, CY - 60, (u - (+l.fx.st || 0.6)) / 0.3);
+  if (l.fx.stamp) { const onObj = OBJ.has(l.img), sx = onObj ? CX : (l.fx.burst && l.fx.bx !== 'l' ? 400 : 1520), sy = onObj ? CY - 60 : 560; stamp(l.fx.stamp, sx, sy, (u - (+l.fx.st || 0.6)) / 0.3); }  // 12/23 人物の絵では顔にかからないよう横に出す
   if (l.fx.burst) burst(l.fx.bx === 'l' ? 330 : 1590, 330, 170 * back(u / 0.25), l.fx.burst);
   if (l.fx.bolt || l.img === 'me_shock') { bolt(300, 120, 1.4 * clamp(u / 0.2)); bolt(1560, 150, 1.2 * clamp(u / 0.25)); }
   if (l.img === 'boss_gekido') burst(330, 330, 150 * back(u / 0.25), '怒');
