@@ -1,0 +1,16 @@
+// A: 積み木の「5.5」を玉がくずす（35x2個）  B: 1500個の玉がクギに当たって積もる
+import R from '@dimforge/rapier3d-compat'; import fs from 'fs'; await R.init(); const FPS=60; const r4=v=>+v.toFixed(3);
+const F5=['11111','10000','11110','00001','00001','10001','01110'],F6=['01110','10000','10000','11110','10001','10001','01110'];
+const S=.5,cells=f=>{const o=[];const dig=(d,x0)=>d.forEach((row,j)=>[...row].forEach((c,i)=>{if(c==='1')o.push([x0+i,6-j]);}));dig(F5,0);o.push([6,0]);dig(f,8);const q=[];for(const z of[-.5,.5])for(const[i,j]of o)q.push([(i-6)*S,S/2+j*S,z*S]);return q;};
+if(process.argv[2]==='A'){const w=new R.World({x:0,y:-9.81,z:0});w.timestep=1/FPS;w.createCollider(R.ColliderDesc.cuboid(60,1,30).setTranslation(0,-1,0).setFriction(.8));
+ const c5=cells(F5),c6=cells(F6);const bs=c5.map(p=>{const b=w.createRigidBody(R.RigidBodyDesc.fixed().setTranslation(...p));w.createCollider(R.ColliderDesc.cuboid(S/2*.985,S/2*.985,S/2*.985).setDensity(.6).setFriction(.6).setRestitution(.2),b);return b;});
+ const ball=w.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(-9.5,2.3,.25).setLinvel(15,2.2,-.25).setCcdEnabled(true));w.createCollider(R.ColliderDesc.ball(.72).setDensity(5).setRestitution(.3).setFriction(.5),ball);
+ const fr=[],hits=[];let prev=bs.map(()=>0);for(let i=0;i<FPS*3.2;i++){const bx=ball.translation().x;bs.forEach((b,k)=>{if(b.isFixed()&&bx>(k%35<18?-4.3:-.9))b.setBodyType(R.RigidBodyType.Dynamic,true);});w.step();fr.push([...bs,ball].flatMap(b=>{const p=b.translation(),q=b.rotation();return[p.x,p.y,p.z,q.x,q.y,q.z,q.w].map(r4);}));bs.forEach((b,k)=>{const v=b.linvel(),s=Math.hypot(v.x,v.y,v.z);if(Math.abs(s-prev[k])>2.2)hits.push(r4(i/FPS));prev[k]=s;});}
+ fs.writeFileSync('simA.json',JSON.stringify({fps:FPS,n:bs.length,frames:fr,c6,hits}));console.log('A',bs.length,c6.length,hits.length,'玉',ball.translation().x.toFixed(1));}
+else{const w=new R.World({x:0,y:-9.81,z:0});w.timestep=1/FPS;const W=4,r=.09,N=1500;const wall=(x,y,hx,hy)=>w.createCollider(R.ColliderDesc.cuboid(hx,hy,.5).setTranslation(x,y,0).setFriction(.2));wall(0,-.5,W+1,.5);wall(-W-.5,6,.5,8);wall(W+.5,6,.5,8);
+ const pegs=[];for(let j=0;j<4;j++)for(let i=0;i<9;i++){const x=-3.6+i*.9+(j%2?.45:0);if(x<3.8)pegs.push([x,6.3+j*.75]);}for(const[x,y]of pegs)w.createCollider(R.ColliderDesc.cylinder(.5,.13).setTranslation(x,y,0).setRotation({x:Math.SQRT1_2,y:0,z:0,w:Math.SQRT1_2}).setRestitution(.4));
+ let sd=5;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;const bs=[],born=[];const T=11,fr=[],ticks=[];const t0=Date.now();
+ for(let i=0;i<T*FPS;i++){if(bs.length<N&&i%2===0)for(let k=0;k<10&&bs.length<N;k++){const b=w.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(-3.6+k*.8+(rnd()-.5)*.5,9.9+rnd()*.12,0).setLinvel((rnd()-.5)*1.5,-5,0).enabledTranslations(true,true,false).enabledRotations(false,false,true));w.createCollider(R.ColliderDesc.ball(r).setRestitution(.25).setFriction(.25),b);bs.push(b);born.push(i);}
+  w.step();const a=[];for(const b of bs){const p=b.translation();a.push(r4(p.x),r4(p.y));}fr.push(a);}
+ const f=fr.at(-1);let top=0,bad=0;for(let k=0;k<N;k++){top=Math.max(top,f[k*2+1]);if(Math.abs(f[k*2])>W||f[k*2+1]<0)bad++;}
+ fs.writeFileSync('simB.json',JSON.stringify({fps:FPS,n:N,r,W,pegs,born,frames:fr}));console.log('B',N,'top',top,'外',bad,'最後に出た',born.at(-1)/FPS,(Date.now()-t0)/1000+'s');}
