@@ -103,11 +103,12 @@ const CAMS={
  crash:(u,s)=>{const k=Math.max(0,1-Math.abs(s-11.55)*2.4)*.16*(s>11.2?1:0);return[[lerp(-2.5,-1.2,u)+Math.sin(s*160)*k,lerp(3.3,2.4,ez(u))+Math.cos(s*131)*k,lerp(16.5,14.2,ez(u))],[.4,lerp(4.4,2.0,ez(u*1.4)),-1.5],46];},
  awning:(u,s)=>{const p=posOf(i=>i.person==='takeru'&&i.part==='torso'),k=ez((s-10.9)/1.1);return[[lerp(-6.6,-3.9,k),lerp(2.7,1.5,k),lerp(-.9,.35,k)],[lerp(-3.5,p.x+.35,k),lerp(3.1,Math.max(.6,p.y),k),lerp(-6.6,p.z,k)],lerp(48,40,k)];},
  after:(u,s)=>[[lerp(5.5,-5.6,ez(u)),lerp(4.4,3.6,ez(u)),lerp(12.5,7.4,ez(u))],[lerp(1.2,-4.3,ez(u)),lerp(1.2,.95,ez(u)),lerp(-1.5,-3.4,ez(u))],44]};
+let OV=false;
 window.frame=(t)=>{const sh=TL.shots.filter(s=>t>=s.t).at(-1),u=cl((t-sh.t)/sh.d);let s=sh.map.at(-1)[1];for(let i=0;i<sh.map.length-1;i++){const [a,b]=[sh.map[i],sh.map[i+1]];if(t-sh.t>=a[0]&&t-sh.t<b[0]){s=lerp(a[1],b[1],(t-sh.t-a[0])/(b[0]-a[0]));break;}}
   setSim(s);D.items.forEach(i=>{if(i.name==='red'){i.o.userData.xray(!!sh.xray);}});faces.takeru.set(s>.1?'shock':'n');faces.woman.set(s>.3?'shock':'n');faces.ojisan.set(s>.5?'shock':'n');
   const [p,l,f]=CAMS[sh.cam](u,s);cam.position.set(...p);cam.lookAt(...l);cam.fov=f;cam.updateProjectionMatrix();cam.updateMatrixWorld();
   const tight=['takeru','fruit','down','awning','spring'].includes(sh.cam),r=tight?9:19,cx=l[0],cz=tight?l[2]:-1.5;sun.position.set(cx+14,26,cz+17);sun.target.position.set(cx,1,cz);sun.target.updateMatrixWorld();const c=sun.shadow.camera;c.left=-r;c.right=r;c.top=r;c.bottom=-r;c.near=1;c.far=70;c.updateProjectionMatrix();
-  R3.render(scene,cam);g.drawImage(R3.domElement,0,0);
+  if(OV)g.clearRect(0,0,W,H);else{R3.render(scene,cam);g.drawImage(R3.domElement,0,0);}
   const vg=g.createRadialGradient(W/2,H/2,H*.55,W/2,H/2,H*1.15);vg.addColorStop(0,'rgba(20,20,50,0)');vg.addColorStop(1,'rgba(20,20,50,.38)');g.fillStyle=vg;g.fillRect(0,0,W,H);
   const lt=t-sh.t;
   if(sh.id==='A'){if(s<1.6){const k=pop(t,.05);if(k)txt('重力、10秒だけOFF',W/2,300,130*k,'#ffe14d',{st:34});}if(s>0&&s<.22){g.fillStyle=`rgba(255,255,255,${.7*(1-s/.22)})`;g.fillRect(0,0,W,H);}}
@@ -118,5 +119,14 @@ window.frame=(t)=>{const sh=TL.shots.filter(s=>t>=s.t).at(-1),u=cl((t-sh.t)/sh.d
   if(sh.id==='G'&&s>=10&&s<11.0){const k=pop(s,10,.12);txt('重力 ON',W/2,330,170*k,'#ff5a4d',{st:44,sc:'#fff'});}
   if(sh.id==='G'&&s>11.24&&s<11.36){g.fillStyle=`rgba(255,255,255,${.75*(1-(s-11.24)/.12)})`;g.fillRect(0,0,W,H);}
   if(sh.id==='I'&&lt>TL.stat[0]&&lt<TL.stat[1]){const k=pop(lt,TL.stat[0]);txt('高さ 約8m',W/2-370,300,104*k,'#fff',{st:28});const k2=pop(lt,TL.stat[0]+1.5);if(k2)txt('時速 約45km',W/2+370,300,104*k2,'#ffe14d',{st:28});}
-  hud(t,s);sub(t);txt('試作版',W-40,70,34,'#fff',{al:'right',st:9});return cv.toDataURL('image/jpeg',.93);};
+  hud(t,s);sub(t);txt('試作版',W-40,70,34,'#fff',{al:'right',st:9});return OV==='dump'?'':OV?cv.toDataURL('image/png'):cv.toDataURL('image/jpeg',.93);};
+window.overlay=t=>{OV=true;const r=frame(t);OV=false;return r;};
 window.ready=1;
+// Blender へ渡す: その瞬間の町を GLB で書き出す（アウトライン・空・雲はのぞく）
+window.exportGLB=async(t)=>{animNodes();const {GLTFExporter}=await import('three/addons/exporters/GLTFExporter.js');frame(t);const rm=[];scene.traverse(o=>{if(o.isMesh&&(o.material===OL||o.material.isShaderMaterial))rm.push(o);});rm.forEach(o=>o.parent.remove(o));
+  scene.traverse(o=>{if(!o.isMesh)return;const ms=Array.isArray(o.material)?o.material:[o.material];const nm=ms.map(m=>{if(!m.userData.std){const s=new T.MeshStandardMaterial({color:m.color,map:m.map,metalness:0,roughness:.6});s.name='m_'+m.color.getHexString()+(m.map?'_t':'');m.userData.std=s;}return m.userData.std;});o.material=Array.isArray(o.material)?nm:nm[0];});
+  D.dust.forEach(d=>scene.remove(d.m));const c2=cam.clone();c2.name='CAM';scene.add(c2);const buf=await new GLTFExporter().parseAsync(scene,{binary:true,onlyVisible:false});let s='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s);};
+// 動く部品に名前を付けて、コマごとの位置を書き出す（Blender 用）
+const animNodes=()=>{const L=[];D.items.forEach((it,i)=>{const add=(o,n)=>{o.name=n;L.push(o);};add(it.o,'A'+i);if(it.kind==='car')it.o.children.forEach((c,j)=>add(c,'A'+i+'_'+j));if(it.part==='head'){const f=it.o.children.at(-1);f.name='AF'+i;f.children.forEach((c,j)=>add(c,'AF'+i+'_'+j));}});return L;};
+window.nameNodes=()=>{animNodes();};
+window.dump=(t0,t1,fps)=>{const L=animNodes(),out=[];const n=Math.round((t1-t0)*fps);for(let i=0;i<n;i++){OV='dump';frame(t0+i/fps);OV=false;const m={};L.forEach(o=>{o.updateMatrix();m[o.name]=[o.visible?1:0,...o.matrix.elements.map(v=>+v.toFixed(5))];});cam.updateMatrixWorld();out.push({t:t0+i/fps,cam:cam.matrixWorld.elements.map(v=>+v.toFixed(5)),fov:cam.fov,m,dust:D.dust.filter(d=>d.m.visible).map(d=>[...d.m.position.toArray(),d.m.scale.x*Math.pow(d.m.material.opacity/.85,.6)].map(v=>+v.toFixed(4)))});}return JSON.stringify(out);};
