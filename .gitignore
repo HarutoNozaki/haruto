@@ -76,3 +76,11 @@ pipeline/gravity5/yokoku/out/
 pipeline/gravity5/yokoku/audio/*.wav
 pipeline/gravity5/yokoku/node_modules
 pipeline/phys/render24.mjs
+pipeline/eye10/out/
+pipeline/eye10/audio/*.wav
+pipeline/eye10/sim*.json
+pipeline/eye10/scene2.js
+pipeline/eye10/node_modules
+pipeline/eye10/font.ttf
+pipeline/eye10/yokoku/out/
+pipeline/eye10/yokoku/audio/*.wav
