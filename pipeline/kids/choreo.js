@@ -31,3 +31,20 @@ const st=(b,m)=>[{b:b-.36,p:m(UPR),d:.34,ov:.06},{b,p:m(DN),d:.24,e:'in',ov:.16}
 export const stomp=o=>{const I=q=>q;return [...st(o,I),...st(o+1,mir),...st(o+2,I),{b:o+2.5,p:P({...FW,y:-.14,sq:.2,g:0,hL:[.6,.8,.4],hR:[-.6,.8,.4],face:'laugh'}),d:.24},{b:o+2.72,p:{...STAR,y:.24,air:1,g:0},d:.2,e:'out'},{b:o+3,p:{...DN,x:0,rz:0,sq:.26,face:'cheer'},d:.24,e:'in',ov:.2}];};
 const HI=s=>P({x:-.06,rz:.1,hz:-.14,hL:[.98+.12*s,1.62,.4],hR:[-.6,.74,.3],eR:.2,hLr:-.4*s,...FW,face:'laugh',g:.8,tail:.5*s});
 export const morning=o=>[{b:o,p:HI(1),d:.4},{b:o+.5,p:HI(-1),d:.36},...leap(o+1,{...STAR,rz:.1},P({...FW,hL:[.95,1.3,.4],hR:[-.8,.9,.4],face:'laugh'}),.3).slice(0),{b:o+2.0,p:{...HI(1),face:'pose'},d:.24},{b:o+2.5,p:{...HI(-1),face:'pose'},d:.36},{b:o+3,p:{...HI(1),face:'smile'},d:.36}];
+
+// ---------- 「Boom Boom Freeze」の部品（サビは毎回同じ: 横ゆれ → おなかのたいこ ドン・ドン・ドン → うごき → くるっ → 3,2,1 → FREEZE）
+const SW=s=>P({x:.12*s,rz:-.17*s,hz:.2*s,y:-.05,g:.3,...FW,hL:[.74,s>0?1.32:.98,.4],hR:[-.74,s>0?.98:1.32,.4],face:'smile',tail:-.7*s});
+const UPB=P({y:.02,sq:-.05,g:0,...FW,hL:[.72,.74,.5],hR:[-.72,.74,.5],hx:-.06,face:'laugh'}),HIT=s=>P({x:.05*s,rz:-.06*s,y:-.08,sq:.13,g:0,...FW,hL:[.2,.68,.6],hR:[-.2,.68,.6],hx:.05,hz:.12*s,face:'laugh',tail:-.5*s,tailUp:.2});
+export const drum=o=>[{b:o,p:SW(-1),d:.34},{b:o+1,p:SW(1),d:.4},{b:o+1.72,p:UPB,d:.34,ov:.05},{b:o+1.98,p:HIT(-1),d:.2,e:'in',ov:.2},{b:o+2.25,p:UPB,d:.22,e:'out'},{b:o+2.48,p:HIT(1),d:.2,e:'in',ov:.2},{b:o+2.75,p:UPB,d:.22,e:'out'},{b:o+2.98,p:{...HIT(0),y:-.12,sq:.2,face:'cheer'},d:.2,e:'in',ov:.25}];
+const WIG=s=>P({x:.13*s,rz:.2*s,hz:-.26*s,hx:-.03,y:-.08,sq:.08,g:0,fL:[.34,0,.05,.4,0],fR:[-.34,0,.05,-.4,0],hL:[.95,.95+.2*s,.3],hR:[-.95,.95-.2*s,.3],face:'laugh',tail:1.1*s,tailUp:.15});
+export const wiggle=o=>[0,1,2,3].map(i=>({b:o+i*.5,p:WIG(i%2?-1:1),d:i?.36:.4,ov:.18}));
+const LND=P({...FW,hL:[.8,.95,.4],hR:[-.8,.95,.4],face:'laugh'});
+export const hops=o=>[...leap(o,mir({...STAR,rz:.16,x:-.12}),LND,.32,{rec:0}),...leap(o+1,{...STAR,rz:.16,x:-.12},LND,.32,{rec:0})];
+export const stomps=o=>[...st(o,q=>q),...st(o+1,mir)];
+export const round=o=>[{b:o,p:P({ry:.8,rz:.06,y:-.12,sq:.16,hL:[.3,1.0,.6],hR:[-.86,.96,-.2],...FW,g:0,face:'smile',tail:.9}),d:.34,ov:0},{b:o+.45,p:P({ry:2.9,y:.24,air:1,g:0,sq:-.1,hL:[.9,1.2,.1],hR:[-.9,1.2,.1],fL:[.16,.3,.05,.2,.5],fR:[-.2,.36,-.1,-.2,.8],face:'laugh'}),d:.42,e:'soft'},{b:o+.98,p:P({ry:2*Math.PI,y:-.12,sq:.2,hL:[.92,.9,.3],hR:[-.92,.9,.3],fL:[.34,0,.05,.3,0],fR:[-.34,0,.05,-.3,0],g:0,face:'laugh'}),d:.46,e:'soft'},{b:o+.99,p:P({y:-.12,sq:.2,hL:[.92,.9,.3],hR:[-.92,.9,.3],fL:[.34,0,.05,.3,0],fR:[-.34,0,.05,-.3,0],g:0,face:'laugh'}),d:.001,ov:0},{b:o+1.4,p:{...TADA,g:0},d:.32}];
+// 3・2・1（だんだん小さくしゃがむ）→ とんで → 決めポーズ
+export const count=o=>[{b:o,p:P({...FW,rz:-.12,hz:.12,x:.05,hL:[.92,1.8,.3],hR:[-.7,.8,.35],g:.3,face:'spark'}),d:.34},{b:o+1,p:P({...FW,rz:.12,hz:-.12,x:-.05,y:-.07,sq:.08,hL:[.7,.8,.35],hR:[-.92,1.75,.3],g:.3,face:'spark'}),d:.36},{b:o+2,p:cr({y:-.19,sq:.3,rz:-.06,ry:.2,hL:[.42,.66,.6],hR:[-.55,.6,.4],...FW,face:'surprise',hx:.06}),d:.4,ov:.06},{b:o+2.72,p:{...HERO,y:.3,air:1,fL:[.3,.3,.0,.3,.3],fR:[-.5,.42,.1,-.5,.5],rz:-.05,face:'laugh',sq:-.12},d:.26,e:'out'},{b:o+3,p:{...HERO,sq:.14,y:-.1},d:.24,e:'in',ov:0},{b:o+3.4,p:HERO,d:.36,e:'soft'}];
+// 固まっているのに鳥がのってくる: 目だけ上 → がまん
+export const birdHold=(o)=>[{b:o+2.6,p:{...HERO,face:'surprise',hx:-.1},d:.2,e:'soft'},{b:o+3.9,p:{...HERO,face:'cheer',hx:-.02},d:.2,e:'soft'}];
+// 固まったまま寝てしまう → いびき → 「WAKE UP, TUMBO!」で飛び起きる
+export const doze=o=>{const N=(k={})=>P({...NOD,x:-.03,hz:.2,g:0,...k});return [{b:o-.9,p:{...HERO,face:'half'},d:.3,e:'soft'},{b:o+.3,p:N(),d:1.0,e:'soft'},{b:o+1.3,p:N({hx:.32,y:-.13,sq:.14}),d:.9,e:'soft'},{b:o+2.6,p:N({hx:.2,y:-.08,sq:.07,hz:.24}),d:1.1,e:'soft'},{b:o+4,p:N({hx:.32,y:-.13,sq:.14,hz:-.18,rz:-.1,x:.05}),d:1.1,e:'soft'},{b:o+5.4,p:N({hx:.2,y:-.08,sq:.07,hz:-.2,rz:-.1,x:.05}),d:1.1,e:'soft'},{b:o+6.4,p:N({hx:.36,y:-.15,sq:.18,hz:-.1,rz:-.04,x:.03}),d:.8,e:'soft'},...leap(o+8,{...BURST,rz:.05},BL,.26,{d:.3,cr:{hx:.2,face:'surprise',hL:[.5,.6,.4],hR:[-.5,.6,.4]}}),{b:o+9.0,p:{...TADA,face:'spark'},d:.3}];};

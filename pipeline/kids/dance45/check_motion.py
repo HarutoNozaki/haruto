@@ -1,6 +1,7 @@
 # 全コマの動きの検査: 飛び（1コマの移動が大きすぎる）・足のすべり・足が浮いたまま・拍とのズレ
-import json,math
-P=json.load(open('dance45/out/probe.json'));tl=json.load(open('dance45/tl.json'));N=len(P);bad=[]
+import json,math,sys
+E=sys.argv[1] if len(sys.argv)>1 else 'dance45'
+P=json.load(open(E+'/out/probe.json'));tl=json.load(open(E+'/tl.json'));N=len(P);bad=[]
 d=lambda a,b:math.dist(a[:3],b[:3]);mx={}
 for i in range(N):
     a,b=P[i]['q'],P[(i+1)%N]['q'];t=round(i/30,2)

@@ -17,3 +17,6 @@
 4. 検査: `render.mjs dance45 probe` → `dance45/check_motion.py`（飛び・足のすべり・浮き・口）、`dance45/check_audio.py`（歌と拍のズレ・音量・つなぎ目）。
 5. 書き出し: `render.mjs dance45 part k 4` を4つ同時（約2分）→ つなげて song.wav を付ける。
 - 気をつけること: 手は前後のコマとならす（飛び防止）、手で口を隠さない、テロップは1〜2語（長いと小さくなる）。
+
+## freeze45（12/26〜 こちらが最新の歌。dance45 は旧）
+`freeze45/`＝「Boom Boom Freeze」。根拠は `freeze45/research.md`。`score.py`（歌詞・拍・コード。`/…/` は発音記号）→ `song.py`（約95秒）→ loudnorm → `node render.mjs freeze45 …`。検査は `dance45/check_motion.py freeze45`・`check_audio.py`（freeze45 の中で実行）。3分版のダンス部分もこの歌を使う。
