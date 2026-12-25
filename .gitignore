@@ -100,3 +100,7 @@ pipeline/zunda/*/audio/
 pipeline/kids/*/out/
 pipeline/kids/node_modules
 pipeline/kids/font.ttf
+pipeline/kids/**/*.wav
+pipeline/kids/**/*.png
+pipeline/kids/**/song.log
+pipeline/kids/**/__pycache__/
