@@ -92,3 +92,8 @@ pipeline/tv100/node_modules
 pipeline/tv100/font.ttf
 pipeline/tv100/yokoku/out/
 pipeline/tv100/yokoku/audio/*.wav
+pipeline/zunda/font.ttf
+pipeline/zunda/node_modules
+pipeline/zunda/test/
+pipeline/zunda/*/out/
+pipeline/zunda/*/audio/
