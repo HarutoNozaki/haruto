@@ -84,3 +84,11 @@ pipeline/eye10/node_modules
 pipeline/eye10/font.ttf
 pipeline/eye10/yokoku/out/
 pipeline/eye10/yokoku/audio/*.wav
+pipeline/tv100/out/
+pipeline/tv100/audio/*.wav
+pipeline/tv100/sim*.json
+pipeline/tv100/scene2.js
+pipeline/tv100/node_modules
+pipeline/tv100/font.ttf
+pipeline/tv100/yokoku/out/
+pipeline/tv100/yokoku/audio/*.wav
