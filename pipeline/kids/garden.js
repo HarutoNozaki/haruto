@@ -1,5 +1,5 @@
 // 庭のセット（使い回し）。garden(scene) → {set(b, sway)}  b=拍・sway=ゆれの強さ（FREEZE では0）
-import {T,mat,V,PI} from '/tanuki.js';
+import {T,mat,V,PI,outlineAll} from '/tanuki.js';
 const m=(g,c,p,s,o)=>{const q=new T.Mesh(g,typeof c==='string'?mat(c,o):c);if(p)q.position.set(...p);if(s)q.scale.set(...s);q.castShadow=true;q.receiveShadow=true;return q;},sp=(r,a=32)=>new T.SphereGeometry(r,a,Math.round(a*.7)),cy=(a,b,h)=>new T.CylinderGeometry(a,b,h,24);
 const rr=(w,h,d,r=.05)=>{const s=new T.Shape();const x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelSize:.02,bevelThickness:.02,bevelSegments:3});g.translate(0,0,-d/2);return g;};
 export function bird(){// 小鳥 Pico（黄色）
@@ -12,7 +12,7 @@ export function garden(s){
   // 丘
   for(const[x,z,r,h,c]of[[-6,-15,7,3.1,'#7CCB52'],[6.5,-17,8,3.9,'#6FC04A'],[0,-21,9,4.6,'#93D873']]){const q=m(sp(1,48),c,[x,-.4,z],[r,h,3]);q.castShadow=false;s.add(q);}
   // さく
-  const fence=new T.Group();for(let i=-9;i<=9;i++){const p=m(rr(.2,.86,.07,.085),'#FFFFFF',[i*.36,.44,0]);fence.add(p);}for(const y of[.3,.62])fence.add(m(rr(6.9,.09,.05,.03),'#F4F1EA',[0,y,-.06]));fence.position.z=-2.9;s.add(fence);
+  const fence=new T.Group();for(let i=-9;i<=9;i++){const p=m(rr(.2,.86,.07,.085),'#F3F6FA',[i*.36,.44,0]);fence.add(p);}for(const y of[.3,.62])fence.add(m(rr(6.9,.09,.05,.03),'#DCE4EC',[0,y,-.06]));fence.position.z=-2.9;s.add(fence);
   // 家（赤い丸屋根・Tumbo の家）
   const h=new T.Group();h.add(m(cy(1.0,1.05,1.7),'#FFF1D6',[0,.85,0]),m(new T.SphereGeometry(1.42,48,24,0,PI*2,0,PI/2),'#F2665E',[0,1.62,0],[1,.86,1]),m(cy(.15,.17,.6),'#D9A066',[.72,2.75,-.1]),m(rr(.62,1.0,.08,.28),'#5AA9E6',[0,.52,1.03]),m(sp(.045,12),'#FFD93B',[.19,.52,1.13]));for(const[a,b]of[[-.62,.66],[.62,.66]]){const w=m(sp(.2),'#BFE9FF',[a,1.12,b+.16],[1,1,.3]);w.rotation.y=a*1.1;h.add(w);}for(const[a,e,r]of[[.3,.75,.2],[-.55,.6,.17],[.95,.42,.15],[-.15,.32,.13]]){const v=V(Math.sin(a)*Math.cos(e),Math.sin(e)*.86,Math.cos(a)*Math.cos(e)).multiplyScalar(1.415);const d=m(sp(r,20),'#FFF7E8',[v.x,1.62+v.y,v.z],[1,1,.25]);d.lookAt(v.x*3,1.62+v.y*3,v.z*3);h.add(d);}h.position.set(-1.75,0,-6.2);h.rotation.y=.22;h.scale.setScalar(1.16);s.add(h);
   // 木
@@ -24,5 +24,6 @@ export function garden(s){
   // 雲（光の影響なし）
   const cm=new T.MeshBasicMaterial({color:'#FFFFFF'}),cl=[];for(const[x,y,z,k]of[[-2.5,6.9,-18,.95],[.9,7.6,-19,.62]]){const g=new T.Group();for(const[a,b,r]of[[0,0,.8],[-.8,-.15,.55],[.8,-.12,.6],[.35,.35,.55],[-.4,.3,.5]]){const q=m(sp(r,24),cm,[a,b,0],[1,.8,.5]);q.castShadow=false;g.add(q);}g.position.set(x,y,z);g.scale.setScalar(k);s.add(g);cl.push([g,x]);}
   const pico=bird();pico.position.set(1.08,.855,-2.9);pico.scale.setScalar(1);const pw=new T.Group();pw.add(pico);s.add(pw);
+  outlineAll(pico,4,'#7A4A10',.0004);outlineAll(h,3.2,'#7C3B34',.0004);outlineAll(fence,2.4,'#B9A58C',.0003);for(const[t]of trees)outlineAll(t.parent,3.2,'#1F6B3A',.0004);for(const[q]of fl)outlineAll(q,2.4,'#5C3A5E',.0002);
   return {pico,set(b,sw,L){const S=Math.sin;for(const[g,x]of fl)g.rotation.z=.2*sw*S(b*PI+x*.9);for(const[g,x]of trees){g.rotation.z=.035*sw*S(b*PI/2+x);g.scale.set(1+.018*sw*S(b*PI*2),1-.018*sw*S(b*PI*2),1);}for(const[g,x]of cl)g.position.x=x+.7*S(b/L*PI*2+x);
     const k=(Math.cos(b*PI*2)+1)/2;pico.pose(.16*k*sw,sw*(.5+.5*S(b*PI*2))*.55+(1-sw)*1.7,.16*sw*S(b*PI));pico.position.y=.855+(1-k)*.03*sw;}};}
