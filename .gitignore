@@ -97,3 +97,6 @@ pipeline/zunda/node_modules
 pipeline/zunda/test/
 pipeline/zunda/*/out/
 pipeline/zunda/*/audio/
+pipeline/kids/*/out/
+pipeline/kids/node_modules
+pipeline/kids/font.ttf
