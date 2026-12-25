@@ -20,3 +20,9 @@
 
 ## freeze45（12/26〜 こちらが最新の歌。dance45 は旧）
 `freeze45/`＝「Boom Boom Freeze」。根拠は `freeze45/research.md`。`score.py`（歌詞・拍・コード。`/…/` は発音記号）→ `song.py`（約95秒）→ loudnorm → `node render.mjs freeze45 …`。検査は `dance45/check_motion.py freeze45`・`check_audio.py`（freeze45 の中で実行）。3分版のダンス部分もこの歌を使う。
+
+## pants45（12/26〜 いちばん新しい。freeze45・dance45・tanuki.js は旧）
+- ユーザー「気持ちよくてつい口ずさむ歌がいい」「メインキャラはこいつでいいの？ 何体かに増やしてもいい、ちゃんと吟味して」→ 4体（くま Dozo・うさぎ Hoppo・あひる Waddo・かえる Ribbo）と新曲「Sleepy Pants」。根拠は `pants45/research.md`。
+- `friends.js`＝4体のモデル（`animal('dozo')`。同じ骨組みなので同じポーズで動く。色・体型は `friends.json`）。`lineup/`＝並べた見本。
+- `pants45/score.py`（歌詞・メロディ・コード・テロップ・口）→ `song.py`（ガイドの歌。約100秒）→ ACE-Step 1.5（下）→ `align.py`（楽譜とのズレ・メロディ一致）→ `finish.py <wav>`（FREEZE で音を止める・音量・-14LUFS）→ `render.mjs pants45 part k 4`（約3分半）。`moves.js`＝振り付け、`scene.js`＝立ち位置・カメラ・演出、`check_motion.py`＝4体の動き検査。
+- **ACE-Step 1.5（無料・MIT・CPU で45秒の曲が約2〜4分）**: GitHub ace-step/ACE-Step-1.5 と HF ACE-Step/Ace-Step1.5（acestep-v15-turbo・Qwen3-Embedding-0.6B・vae。計6GB）。venv に torch・transformers 4.57・diffusers 0.35.2・huggingface_hub<1・pytorch_wavelets。`pants45/gen.py`（bf16＋autocast）。**task_type="cover"・src_audio=ガイドの歌・audio_cover_strength=1.0・8 steps・shift 3** で、自作のメロディ・歌詞・120BPM のまま本物っぽい歌と演奏になる（ズレ 0〜10ms）。種（seed）を変えて何曲か作り、歌詞の聞き取り・メロディ一致・audiobox-aesthetics の点で選ぶ。映像の書き出しと同時に動かすとメモリ不足で落ちる。

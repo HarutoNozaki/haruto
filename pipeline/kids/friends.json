@@ -1,0 +1,107 @@
+{
+ "dozo": {
+  "kind": "bear",
+  "fur": "#D98A45",
+  "paw": "#A65E30",
+  "cream": "#FFE6C4",
+  "inner": "#FFC59A",
+  "lid": "#CC7F3C",
+  "pants": "#3F86E8",
+  "star": "#FFE066",
+  "trim": "#FFFFFF",
+  "iris": [
+   "#4A2B22",
+   "#A8623A"
+  ],
+  "head": [
+   1.15,
+   0.96,
+   1
+  ],
+  "body": [
+   1.06,
+   1.05,
+   0.98
+  ],
+  "size": 1.0
+ },
+ "hoppo": {
+  "kind": "bunny",
+  "fur": "#FFB9D2",
+  "paw": "#FFB9D2",
+  "cream": "#FFFFFF",
+  "inner": "#FF7FAE",
+  "lid": "#FFAAC8",
+  "pants": "#8B63E6",
+  "star": "#FFFFFF",
+  "trim": "#FFFFFF",
+  "nose": "#F0558F",
+  "iris": [
+   "#43235A",
+   "#A35FD0"
+  ],
+  "head": [
+   1.06,
+   0.95,
+   0.97
+  ],
+  "body": [
+   0.92,
+   1.04,
+   0.9
+  ],
+  "size": 0.9
+ },
+ "waddo": {
+  "kind": "duck",
+  "fur": "#FFD93B",
+  "paw": "#FFD93B",
+  "cream": "#FFF4C2",
+  "beak": "#FF8A2B",
+  "foot": "#FF8A2B",
+  "lid": "#FBCF2C",
+  "pants": "#F2555A",
+  "star": "#FFFFFF",
+  "trim": "#FFFFFF",
+  "iris": [
+   "#2A2F4F",
+   "#4C78C8"
+  ],
+  "head": [
+   1.02,
+   0.98,
+   0.98
+  ],
+  "body": [
+   1.02,
+   1.0,
+   1.0
+  ],
+  "size": 0.8
+ },
+ "ribbo": {
+  "kind": "frog",
+  "fur": "#6CCB4F",
+  "paw": "#6CCB4F",
+  "cream": "#EFFAC8",
+  "lid": "#61C045",
+  "pants": "#FF9A3C",
+  "star": "#FFFFFF",
+  "trim": "#FFFFFF",
+  "iris": [
+   "#27402A",
+   "#5FA04A"
+  ],
+  "head": [
+   1.2,
+   0.82,
+   0.98
+  ],
+  "body": [
+   1.06,
+   0.98,
+   1.0
+  ],
+  "size": 0.78
+ }
+}
