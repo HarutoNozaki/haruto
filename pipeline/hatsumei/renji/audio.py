@@ -135,3 +135,4 @@ o=(np.clip(mx/np.abs(mx).max()*.9,-1,1)*32767).astype(np.int16);W=wave.open('out
 for i,l in enumerate(L):
     a,b=int(l['t']*SR),int((l['t']+l['d'])*SR);v=20*np.log10(np.sqrt((nar[a:b]**2).mean())/(np.sqrt((sfx[a:b]**2).mean())+1e-9))
     if v<6: print('効果音が声に近い',i,l['text'],round(v,1),'dB')
+# 仕上げ: ffmpeg -i out/mix.wav -af "acompressor=threshold=-16dB:ratio=2.5:attack=4:release=90:makeup=1,volume=7.6dB,aresample=192000,alimiter=limit=0.66:attack=4:release=70:level=false,aresample=48000" out/mixL.wav
