@@ -1,10 +1,21 @@
 # python3 tts.py <話>  … lines.txt → audio/NN.wav と tl.json（時刻・口の形）
-import json,subprocess,urllib.request,urllib.parse,time,os,wave,sys,numpy as np
+import re,json,subprocess,urllib.request,urllib.parse,time,os,wave,sys,numpy as np
 D=sys.argv[1]; U='http://127.0.0.1:50021'
 L=[l.rstrip('\n').split('|') for l in open(D+'/lines.txt',encoding='utf-8') if l.strip() and l[0]!='#']
 SP={'s':(13,1.1,-.0),'j':(12,1.35,0),'n':(3,1.2,0),'e':(11,1.35,.02),'c':(78,1.3,0),'k':(46,1.3,.03)}
 p=subprocess.Popen(['./run','--host','127.0.0.1'],cwd='/opt/vv/opt/voicevox_engine',stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 req=lambda u,b=None:urllib.request.urlopen(urllib.request.Request(U+u,b,{'Content-Type':'application/json'},method='POST'))
+def breath(v,txt,ap):
+    # 息つぎを自然に: 「、」では止まらず一息で読む。文の切れ目（。！？…）だけ短く止まる。ほんとに間がほしい所は「…」と書く
+    runs=re.findall('[、。！？!?…]+',txt.strip('、。！？!?… /「」')); ps=[i for i,x in enumerate(ap) if x.get('pause_mora') and i<len(ap)-1]
+    if len(runs)!=len(ps): print('!! 切れ目の数が合わない',txt,len(runs),len(ps))
+    keep={}
+    for i,r in zip(ps,runs):
+        if set(r)<={'、'}: ap[i]['pause_mora']=None
+        else: keep[i]=.42 if '…' in r else .24
+    ap=json.load(req(f'/mora_data?speaker={v}',json.dumps(ap).encode()))
+    for i,x in keep.items(): ap[i]['pause_mora']['vowel_length']=x
+    return ap
 try:
     for _ in range(90):
         try: urllib.request.urlopen(U+'/version',timeout=1); break
@@ -14,7 +25,8 @@ try:
     os.makedirs(D+'/audio',exist_ok=True); t=0; out=[]; sc={}
     for i,(who,text,read,sp,gap,scene) in enumerate(L):
         v,into,pit=SP[who]; q=json.load(req(f'/audio_query?speaker={v}&text='+urllib.parse.quote(read or text)))
-        q.update(speedScale=float(sp or 1.2),intonationScale=into,pitchScale=pit,volumeScale=1.0,prePhonemeLength=.02,postPhonemeLength=.06,outputSamplingRate=48000,outputStereo=False)
+        q['accent_phrases']=breath(v,read or text,q['accent_phrases'])
+        q.update(speedScale=float(sp or 1.2)*.95,intonationScale=into,pitchScale=pit,volumeScale=1.0,prePhonemeLength=.02,postPhonemeLength=.06,outputSamplingRate=48000,outputStereo=False)
         a=req(f'/synthesis?speaker={v}',json.dumps(q).encode()).read(); f=f'{D}/audio/{i:02d}.wav'; open(f,'wb').write(a); w=wave.open(f); d=w.getnframes()/w.getframerate()
         k=.02/q['speedScale']; mo=[]
         for ap in q['accent_phrases']:
