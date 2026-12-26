@@ -10,8 +10,8 @@ export const mat=(c,o={})=>{const{roughness,metalness,shade,...q}=o;return cel(n
 export const LINE={res:new T.Vector2(1080,1920)};const OLM={};
 export const outline=(q,px=5,col='#4A2416',back=.0)=>{const k=[px,col,back].join();const m=OLM[k]??=new T.ShaderMaterial({side:T.BackSide,uniforms:{px:{value:px},res:{value:LINE.res},col:{value:new T.Color(col).convertLinearToSRGB()},back:{value:back}},vertexShader:'uniform float px,back;uniform vec2 res;void main(){vec4 p=projectionMatrix*modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);p.xy+=n.xy*px*2./res*p.w;p.z+=back*p.w;gl_Position=p;}',fragmentShader:'uniform vec3 col;void main(){gl_FragColor=vec4(col,1.);}'});const o=new T.Mesh(q.geometry,m);o.frustumCulled=false;o.castShadow=o.receiveShadow=false;o.userData.ol=1;q.add(o);return q;};
 export const outlineAll=(g,px,col,back,skip=()=>false)=>{const L=[];g.traverse(q=>{if(q.isMesh&&!q.userData.ol&&!q.userData.nol&&!q.material.transparent&&!skip(q))L.push(q);});L.forEach(q=>outline(q,px,col,back));return g;};
-const mesh=(g,m,p,s,r)=>{const q=new T.Mesh(g,m);if(p)q.position.set(...p);if(s)q.scale.set(...s);if(r)q.rotation.set(...r);q.castShadow=q.receiveShadow=true;return q;};
-const sph=(r=1,a=48,b=36)=>new T.SphereGeometry(r,a,b),G=(...a)=>{const g=new T.Group();g.add(...a);return g;};
+export const mesh=(g,m,p,s,r)=>{const q=new T.Mesh(g,m);if(p)q.position.set(...p);if(s)q.scale.set(...s);if(r)q.rotation.set(...r);q.castShadow=q.receiveShadow=true;return q;};
+export const sph=(r=1,a=48,b=36)=>new T.SphereGeometry(r,a,b),G=(...a)=>{const g=new T.Group();g.add(...a);return g;};
 // ---------- 顔の絵（頭の前の面に、正面からまっすぐ写す）。W×H の範囲＝頭の座標 ±FX, ±FY
 const CW=1200,CH=1000,FX=.66,FY=.55,PX=CW/(2*FX),FC={};
 const X=x=>CW/2+x*PX,Y=y=>CH/2-y*PX;
@@ -62,11 +62,11 @@ function drawFace(c,ex,mo,bk,part,P){c.lineCap=c.lineJoin='round';
 export const faceTex=(P,ex,mo,bk,part)=>FC[[P.kind,ex,part==='eye'?'':mo,part==='eye'?bk:0,part]]??=(()=>{const c=document.createElement('canvas');c.width=CW;c.height=CH;drawFace(c.getContext('2d'),ex,mo,bk,part,P);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t;})();
 const planar=(g,ox=0,oy=0,sx=1,sy=1)=>{const p=g.attributes.position,u=g.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,(p.getX(i)*sx+ox)/(2*FX)+.5,(p.getY(i)*sy+oy)/(2*FY)+.5);return g;};
 // ---------- ゴムみたいに曲がる手足（肩→手、腰→足を1本の管で毎フレームつなぐ。関節がはずれない）
-const tube=(m,n=14,k=18)=>{const g=new T.BufferGeometry(),pos=new Float32Array((n+1)*(k+1)*3),ix=[];for(let i=0;i<n;i++)for(let j=0;j<k;j++){const a=i*(k+1)+j,b=a+k+1;ix.push(a,a+1,b,b,a+1,b+1);}g.setAttribute('position',new T.BufferAttribute(pos,3));g.setIndex(ix);const q=new T.Mesh(g,m);q.castShadow=q.receiveShadow=true;q.frustumCulled=false;
+export const tube=(m,n=14,k=18)=>{const g=new T.BufferGeometry(),pos=new Float32Array((n+1)*(k+1)*3),ix=[];for(let i=0;i<n;i++)for(let j=0;j<k;j++){const a=i*(k+1)+j,b=a+k+1;ix.push(a,a+1,b,b,a+1,b+1);}g.setAttribute('position',new T.BufferAttribute(pos,3));g.setIndex(ix);const q=new T.Mesh(g,m);q.castShadow=q.receiveShadow=true;q.frustumCulled=false;
   q.bend=(P,rad)=>{let N0=null;for(let i=0;i<=n;i++){const t=i/n,c=P(t),d=P(Math.min(1,t+.01)).sub(P(Math.max(0,t-.01))).normalize();if(!N0){N0=Math.abs(d.z)<.9?V(0,0,1):V(1,0,0);}N0=N0.clone().addScaledVector(d,-N0.dot(d)).normalize();const B=d.clone().cross(N0),r=rad(t);for(let j=0;j<=k;j++){const a=j/k*PI*2,o=(i*(k+1)+j)*3,x=Math.cos(a)*r,y=Math.sin(a)*r;pos[o]=c.x+N0.x*x+B.x*y;pos[o+1]=c.y+N0.y*x+B.y*y;pos[o+2]=c.z+N0.z*x+B.z*y;}}g.attributes.position.needsUpdate=true;g.computeVertexNormals();
     // つぎ目の法線をそろえる
     const nm=g.attributes.normal;for(let i=0;i<=n;i++){const a=i*(k+1),b=a+k;const x=nm.getX(a)+nm.getX(b),y=nm.getY(a)+nm.getY(b),z=nm.getZ(a)+nm.getZ(b),l=Math.hypot(x,y,z)||1;nm.setXYZ(a,x/l,y/l,z/l);nm.setXYZ(b,x/l,y/l,z/l);}};return q;};
-const bez=(a,b,c)=>t=>V(...['x','y','z'].map(k=>(1-t)*(1-t)*a[k]+2*(1-t)*t*b[k]+t*t*c[k]));
+export const bez=(a,b,c)=>t=>V(...['x','y','z'].map(k=>(1-t)*(1-t)*a[k]+2*(1-t)*t*b[k]+t*t*c[k]));
 export const ARM=.68,LEG=.42;   // 腕・足の長さ（固定）
 export const REST={x:0,y:0,z:0,ry:0,rx:0,rz:0,sq:0,hx:0,hy:0,hz:0,hL:[.66,.5,.2],hR:[-.66,.5,.2],hLr:0,hRr:0,fL:[.24,0,.06,.22,0],fR:[-.24,0,.06,-.22,0],eL:0,eR:0,tail:0,tailUp:0,ear:0,face:'normal',mouth:null,blink:0};
 // 星がらのパジャマズボン
