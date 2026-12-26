@@ -104,3 +104,6 @@ pipeline/kids/**/*.wav
 pipeline/kids/**/*.png
 pipeline/kids/**/song.log
 pipeline/kids/**/__pycache__/
+pipeline/hatsumei/*/audio/
+pipeline/hatsumei/*/out/
+pipeline/hatsumei/**/*.log

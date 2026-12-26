@@ -5,7 +5,7 @@ const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[
   const f=path.join(process.cwd(),u);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':f.endsWith('js')?'text/javascript':'application/octet-stream'});r.end(fs.readFileSync(f));}).listen(0);
 const br=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await br.newPage();
 p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>{if(m.type()==='error'&&!/404/.test(m.text()))console.log('ERR',m.text());});
-await p.goto('http://127.0.0.1:'+srv.address().port+'/');await p.waitForFunction('window.ready',null,{timeout:60000});const dur=await p.evaluate(()=>dur);fs.mkdirSync(OUT,{recursive:true});
+await p.goto('http://127.0.0.1:'+srv.address().port+'/');await p.waitForFunction('window.ready',null,{timeout:25000});const dur=await p.evaluate(()=>dur);fs.mkdirSync(OUT,{recursive:true});
 const shot=async t=>Buffer.from((await p.evaluate(t=>frame(t),t)).split(',')[1],'base64');
 if(mode==='probe'){fs.writeFileSync(OUT+'/probe.json',JSON.stringify(await p.evaluate(()=>Array.from({length:Math.round(dur*30)},(_,i)=>probe(i/30)))));}
 else if(mode==='still'){const t0=Date.now();const L=a.split(',');for(const t of L)fs.writeFileSync(`${OUT}/s_${t}.jpg`,await shot(+t));console.log(Math.round((Date.now()-t0)/L.length),'ms/枚 dur',dur);}

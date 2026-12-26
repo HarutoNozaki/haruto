@@ -3,6 +3,7 @@ import re,json,subprocess,urllib.request,urllib.parse,time,os,wave,sys,numpy as 
 D=sys.argv[1]; U='http://127.0.0.1:50021'
 L=[l.rstrip('\n').split('|') for l in open(D+'/lines.txt',encoding='utf-8') if l.strip() and l[0]!='#']
 SP={'s':(13,1.1,-.0),'j':(12,1.35,0),'n':(3,1.2,0),'e':(11,1.35,.02),'c':(78,1.3,0),'k':(46,1.3,.03)}
+if os.path.exists(D+'/voice.json'): SP=json.load(open(D+'/voice.json'))  # 話ごとの声
 p=subprocess.Popen(['./run','--host','127.0.0.1'],cwd='/opt/vv/opt/voicevox_engine',stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 req=lambda u,b=None:urllib.request.urlopen(urllib.request.Request(U+u,b,{'Content-Type':'application/json'},method='POST'))
 def breath(v,txt,ap):
@@ -24,17 +25,23 @@ try:
     print([(k,v) for k,v in names.items() if v[0] in('もち子さん','九州そら','WhiteCUL','ナースロボ＿タイプＴ','後鬼','冥鳴ひまり','四国めたん')])
     os.makedirs(D+'/audio',exist_ok=True); t=0; out=[]; sc={}
     for i,(who,text,read,sp,gap,scene) in enumerate(L):
-        v,into,pit=SP[who]; q=json.load(req(f'/audio_query?speaker={v}&text='+urllib.parse.quote(read or text)))
-        q['accent_phrases']=breath(v,read or text,q['accent_phrases'])
+        v,into,pit=SP[who]; f=f'{D}/audio/{i:02d}.wav'; key=json.dumps([v,into,pit,read or text,sp],ensure_ascii=False); cf=f'{D}/audio/{i:02d}.json'
+        if os.path.exists(cf) and json.load(open(cf))['key']==key:   # 前と同じせりふは作り直さない（間だけ直すときは数秒で終わる）
+            c=json.load(open(cf)); t+=float(gap); sc.setdefault(scene,round(t-float(gap),3)); out.append(dict(i=i,who=who,text=text,scene=scene,t=round(t,3),d=c['d'],mo=c['mo'])); t+=c['d']; continue
+        kana=(read or '')[:1]=='='   # 「=」で始まる読みはカタカナ＋アクセント（'）で書いたもの
+        q=json.load(req(f'/audio_query?speaker={v}&text='+urllib.parse.quote('あ' if kana else read or text)))
+        if kana: q['accent_phrases']=json.load(req(f'/accent_phrases?speaker={v}&is_kana=true&text='+urllib.parse.quote(read[1:]),b''))
+        else: q['accent_phrases']=breath(v,read or text,q['accent_phrases'])
         q.update(speedScale=float(sp or 1.2)*.95,intonationScale=into,pitchScale=pit,volumeScale=1.0,prePhonemeLength=.02,postPhonemeLength=.06,outputSamplingRate=48000,outputStereo=False)
-        a=req(f'/synthesis?speaker={v}',json.dumps(q).encode()).read(); f=f'{D}/audio/{i:02d}.wav'; open(f,'wb').write(a); w=wave.open(f); d=w.getnframes()/w.getframerate()
+        a=req(f'/synthesis?speaker={v}',json.dumps(q).encode()).read(); open(f,'wb').write(a); w=wave.open(f); d=w.getnframes()/w.getframerate()
         k=.02/q['speedScale']; mo=[]
         for ap in q['accent_phrases']:
             for m in ap['moras']+([ap['pause_mora']] if ap.get('pause_mora') else []):
                 l=((m['consonant_length'] or 0)+m['vowel_length'])/q['speedScale']; mo.append([round(k,3),round(k+l,3),{'N':'n','cl':'n','pau':''}.get(m['vowel'],m['vowel'].lower())]); k+=l
+        json.dump(dict(key=key,d=round(d,3),mo=mo),open(cf,'w'))
         t+=float(gap)
         if scene not in sc: sc[scene]=round(t-float(gap),3)
-        out.append(dict(i=i,who=who,text=text,scene=scene,t=round(t,3),d=round(d,3),mo=mo)); print(i,who,names[v],round(t,2),round(d,2),q['kana']); t+=d
+        out.append(dict(i=i,who=who,text=text,scene=scene,t=round(t,3),d=round(d,3),mo=mo)); print(i,who,names[v],round(t,2),round(d,2),q['kana'] if not kana else read); t+=d
     json.dump(dict(dur=round(t+2.2,2),lines=out,sc=sc),open(D+'/tl.json','w'),ensure_ascii=False)
     print('dur',t+2.2,sc)
 finally: p.terminate()
