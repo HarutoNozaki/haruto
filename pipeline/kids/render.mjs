@@ -7,7 +7,7 @@ const br=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader'
 p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>{if(m.type()==='error'&&!/404/.test(m.text()))console.log('ERR',m.text());});
 await p.goto('http://127.0.0.1:'+srv.address().port+'/');await p.waitForFunction('window.ready',null,{timeout:25000});const dur=await p.evaluate(()=>dur);fs.mkdirSync(OUT,{recursive:true});
 const shot=async t=>Buffer.from((await p.evaluate(t=>frame(t),t)).split(',')[1],'base64');
-if(mode==='probe'){fs.writeFileSync(OUT+'/probe.json',JSON.stringify(await p.evaluate(()=>Array.from({length:Math.round(dur*30)},(_,i)=>probe(i/30)))));}
+if(mode==='probe'){fs.writeFileSync(OUT+'/probe.json',JSON.stringify(await p.evaluate(([k,n])=>Array.from({length:Math.floor(dur*30/n)},(_,i)=>probe((i*n+k)/30)),[+(a??0),+(b??1)])));if(a!=null)fs.renameSync(OUT+'/probe.json',OUT+`/probe${a}.json`);}
 else if(mode==='still'){const t0=Date.now();const L=a.split(',');for(const t of L)fs.writeFileSync(`${OUT}/s_${t}.jpg`,await shot(+t));console.log(Math.round((Date.now()-t0)/L.length),'ms/枚 dur',dur);}
 else{const n=+b,k=+a,M=Math.round(dur*FPS),i0=Math.floor(M*k/n),i1=Math.floor(M*(k+1)/n);const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate',FPS,'-c:v','mjpeg','-i','-','-c:v','libx264','-preset','veryfast','-crf','14','-pix_fmt','yuv420p',`${OUT}/${process.env.PRE||"p"}${k}.mp4`],{stdio:['pipe','inherit','inherit']});
   for(let i=i0;i<i1;i++){const d=await shot(i/FPS);if(!ff.stdin.write(d))await new Promise(r=>ff.stdin.once('drain',r));}ff.stdin.end();await new Promise(r=>ff.on('close',r));console.log('part',k,i1-i0);}

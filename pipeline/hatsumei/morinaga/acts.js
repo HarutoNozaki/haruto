@@ -1,28 +1,28 @@
 // せりふ番号ごとの演技とカット。 書き方: [番号, カット, '人@秒 ポーズ 表情/口 x=.. +小道具 ! ; 人 ...']
 // 秒はせりふの頭から（'e' で始めると終わりから）。書かないと -.12。カット: w=全体 c:人=アップ m:人=上半身 d:人,人=ふたり h:人=手もと =は前のまま。カットは [秒,カット] を並べて途中で変えられる
 export const POSE={
- rest:{hL:[.42,.62,.16],hR:[-.42,.62,.16],gL:'open',gR:'open',rx:0,sq:0,hx:0},cry:{hL:[.19,1.42,.47],hR:[-.19,1.42,.47],gL:'fist',gR:'fist',hx:.16,eL:.5,eR:.5,tear:1},
+ rest:{hL:[.42,.62,.16],hR:[-.42,.62,.16],gL:'open',gR:'open',rx:0,sq:0,hx:0},cry:{hL:[.27,1.47,.44],hR:[-.27,1.47,.44],gL:'fist',gR:'fist',hx:.16,eL:.5,eR:.5,tear:1},
  give:{hR:[-.26,1.02,.62],gR:'cup'},giveL:{hL:[.26,1.02,.62],gL:'cup'},show:{hL:[.24,1.02,.55],hR:[-.24,1.02,.55],gL:'cup',gR:'cup'},point:{hR:[-.42,1.2,.56],gR:'point'},pointL:{hL:[.42,1.2,.56],gL:'point'},pointU:{hR:[-.5,1.6,.1],gR:'point'},
  up:{hL:[.62,1.38,.2],hR:[-.62,1.38,.2],gL:'spread',gR:'spread'},banzai:{hL:[.45,1.7,.12],hR:[-.45,1.7,.12],gL:'spread',gR:'spread'},fist:{hR:[-.42,1.28,.42],gR:'fist'},fists:{hL:[.37,1.05,.44],hR:[-.37,1.05,.44],gL:'fist',gR:'fist'},
  hip:{hL:[.42,.74,.1],hR:[-.42,.74,.1],gL:'fist',gR:'fist',eL:.8,eR:.8},think:{hR:[-.12,1.02,.46],gR:'fist',hL:[.12,.84,.4],gL:'open'},bow:{rx:.55,hx:.25,hL:[.3,.62,.42],hR:[-.3,.62,.42]},shock:{hL:[.44,1.3,.35],hR:[-.44,1.3,.35],gL:'spread',gR:'spread',rx:-.08,hx:-.08},
  chest:{hR:[-.02,.94,.38],gR:'open'},fold:{hL:[-.14,.86,.36],hR:[.14,.9,.4],gL:'fist',gR:'fist'},hold:{hL:[.17,.96,.5],hR:[-.17,.96,.5],gL:'cup',gR:'cup'},eat:{hR:[-.08,1.17,.54],gR:'cup'},wave:{hR:[-.56,1.52,.2],gR:'open'},side:{hR:[-.46,1.3,.3],gR:'open'},
- no:{hL:[.4,1.04,.52],hR:[-.4,1.04,.52],gL:'spread',gR:'spread'},sit:{y:-.2,fL:[.18,0,.34],fR:[-.18,0,.34]},kneel:{y:-.36,fL:[.1,0,-.1],fR:[-.1,0,-.1]},paws:{hL:[.27,1.05,.46],hR:[-.27,1.05,.46],gL:'fist',gR:'fist'},pull:{hL:[.3,.78,.5],hR:[-.3,.78,.5],gL:'fist',gR:'fist',rx:.16},pat:{hL:[.6,1.0,.35],gL:'open'},desk:{hR:[-.05,.92,.52],gR:'fist',hL:[.25,.86,.45],gL:'open',hx:.3},tray:{hL:[.3,.95,.5],hR:[-.3,.95,.5],gL:'cup',gR:'cup'}};
+ no:{hL:[.4,1.04,.52],hR:[-.4,1.04,.52],gL:'spread',gR:'spread'},sit:{y:-.2,fL:[.18,0,.34],fR:[-.18,0,.34]},sitk:{y:.17,fL:[.14,.32,.36],fR:[-.14,.32,.36]},kneel:{y:-.36,fL:[.1,0,-.1],fR:[-.1,0,-.1]},paws:{hL:[.27,1.05,.46],hR:[-.27,1.05,.46],gL:'fist',gR:'fist'},pull:{hL:[.3,.6,.46],hR:[-.3,.6,.46],gL:'fist',gR:'fist',rx:.16},pat:{hL:[.6,1.0,.35],gL:'open'},desk:{hR:[-.05,.92,.52],gR:'fist',hL:[.25,.86,.45],gL:'open',hx:.3},tray:{hL:[.3,.95,.5],hR:[-.3,.95,.5],gL:'cup',gR:'cup'}};
 // 場面: [舞台, {人:[x,z,向き]}]
 export const PL={park1:['park',{t:[.95,-.3,-.15],g:[-.75,.15,.35]}],home:['home',{b:[.42,.06,-.15],u:[-.85,.0,.3]}],sf:['street',{t:[.35,-.35,0],a:[-1.75,.35,.45]}],dish:['sink',{t:[0,-.2,0]}],park2:['park',{t:[.95,-.3,-.15],g:[-.75,.15,.35]}],
  door:['gate',{t:[-.35,.25,.55],d:[1.7,-1.05,-.25]}],fac:['fac',{t:[1.35,.05,-.15],r:[-1.0,.25,.35]}],shop1:['tiny',{t:[.1,-.75,0]}],sell:['store',{t:[0,-.3,0],o:[-1.45,-.25,.2],y:[1.45,-.25,-.2]}],shop2:['tiny',{t:[.45,.45,-.2],o:[-.8,.55,.35]}],
- cart:['town',{t:[.35,.35,1.0],w:[4.6,.45,-.75]}],cara:['work',{m:[-.72,0,.2],t:[.62,0,-.15]}],box:['work',{m:[-.72,0,.2],t:[.62,0,-.15]}],expo:['expo',{t:[.42,-.2,0],m:[-.42,-.2,0],y:[-2.35,.95,.5],k:[2.45,1.0,-.45],o:[1.3,1.1,-.25]}],
+ cart:['town',{t:[.3,.35,1.32],w:[4.6,.45,-.75]}],cara:['work',{m:[-.72,0,.2],t:[.62,0,-.15]}],box:['work',{m:[-.72,0,.2],t:[.62,0,-.15]}],expo:['expo',{t:[.70,-.26,0],m:[-.66,-.26,0],y:[-2.35,.95,.5],k:[2.45,1.0,-.45],o:[1.62,1.45,-.3]}],
  choco:['choc',{m:[-.75,.45,.25],t:[.7,.4,-.2]}],last:['parkj',{k:[.35,-.25,-.1],t:[-3.9,.35,1.2]}],road:['town',{b:[0,.4,.9]}],road2:['town',{t:[0,.3,0]}]};
 export const WHOIS={park1:{t:'taiA'},sf:{t:'taiA'},dish:{t:'taiA'},park2:{t:'taiA'},door:{t:'taiA'},fac:{t:'taiA'},road2:{t:'taiA'},shop1:{t:'taiB'},sell:{t:'taiB'},shop2:{t:'taiB'},cart:{t:'taiB'},cara:{t:'taiB'},box:{t:'taiB'},expo:{t:'taiC',k:'kid2'},choco:{t:'taiC'},last:{t:'taiC',k:'parkk'},
  _:{g:'granny',b:'taiK',u:'uncle',a:'usw',d:'guard',r:'boss',o:'shopo',y:'kimo',w:'mrsw',m:'matsu',k:'parkk',t:'taiA'}};
-export const WIDE={park:[[0,1.7,7.2],[.1,1.28,0],30,[0,1.65,6.2]],home:[[-.1,1.55,6.0],[-.1,1.02,0],30,[-.1,1.5,5.3]],street:[[-.4,1.8,7.4],[-.4,1.12,0],30,[-.35,1.75,6.5]],sink:[[.3,1.7,6.0],[0,1.35,0],30,[.2,1.65,5.2]],gate:[[.6,1.7,8.0],[.6,1.5,0],30,[.6,1.7,7.4]],fac:[[.1,1.7,7.0],[.1,1.3,0],30,[.1,1.65,6.4]],tiny:[[0,1.7,6.2],[0,1.35,0],32,[0,1.65,5.8]],store:[[0,1.8,7.2],[0,1.35,0],30,[0,1.75,6.6]],
+export const WIDE={park:[[0,1.75,7.6],[.1,1.46,0],30,[0,1.72,6.9]],home:[[-.1,1.55,6.0],[-.1,1.02,0],30,[-.1,1.5,5.3]],street:[[-.4,1.8,7.4],[-.4,1.12,0],30,[-.35,1.75,6.5]],sink:[[.3,1.7,6.0],[0,1.35,0],30,[.2,1.65,5.2]],gate:[[.6,1.7,8.0],[.6,1.5,0],30,[.6,1.7,7.4]],fac:[[.1,1.7,7.0],[.1,1.3,0],30,[.1,1.65,6.4]],tiny:[[0,1.7,6.2],[0,1.35,0],32,[0,1.65,5.8]],store:[[0,1.8,7.2],[0,1.35,0],30,[0,1.75,6.6]],
  town:[[.5,1.8,8.2],[.5,1.4,0],30,[.6,1.75,7.4]],work:[[0,1.8,6.8],[0,1.4,0],30,[0,1.75,6.2]],choc:[[.2,1.9,7.4],[.2,1.5,0],30,[.2,1.85,6.7]],expo:[[0,2.0,8.4],[0,1.42,0],30,[0,1.95,7.6]],parkj:[[0,1.6,7.4],[0,1.2,0],30,[0,1.55,6.4]]};
 export const ACT=[
 // ---- つかみ
-[0,'d:t,g','t@-9 sit cry squeeze/scream; g@-9 rest smile hx=.05; g@.5 trouble/smile side; g@1.6 give smile'],
+[0,[[-.3,'c:t'],[1.0,'d:t,g']],'t@-9 sit cry squeeze/scream; g@-9 rest smile hx=.05; g@.5 trouble/smile side; g@1.6 give smile'],
 [1,[[-.1,'c:t']],'t cry=0 tear=1 show trouble +plate/B hx=-.05 hy=0; t@1.35 hx=.15 squeeze; t@1.85 cry squeeze/scream -'],
 [2,'d:t,g','g@-.4 rest smile; g@.1 give smile +candy; t@.3 rest hL=.3,.7,.35 hR=-.3,.7,.35 tear=1 surprise/flat hy=-.3; g@1 hx=.08'],
 [3,[[-.1,'h:g'],[1.7,'c:t']],'g give smile; t@1.5 tear=0 surprise; t@1.7 give +candy spark/o hR=-.2,1.1,.54 !; g@1.6 rest smile -'],
-[4,'w','t smile; t@.35 rest up spark hy=0 y=-.1 +candy; g happy hL=.12,1,.4 hR=-.12,1,.4; t@1.6 fist happy'],
+[4,'w','t smile; t@.35 rest up spark hy=0 y=0 z=.24 fL=.17,0,.02 fR=-.17,0,.02 +candy; g happy hL=.12,1,.4 hR=-.12,1,.4; t@1.6 fist happy'],
 // ---- 子どものころ
 [5,[[-.35,'road:w']],'b@-9 hold trouble/flat +furo/B hx=.12; b@2.5 shut/flat hx=.25 hy=.1; b@3.4 trouble hx=.1'],
 [6,'d:b,u','b@-9 kneel normal hL=.3,.7,.35 hR=-.3,.7,.35; u@-9 kneel fold flat; u point flat; u@1.2 fold; b@.9 desk grin +brush'],
@@ -62,7 +62,7 @@ export const ACT=[
 [39,[[-.05,'m:t']],'t side spark/smile hL=.12,1.02,.46 rx=.2 hy=.2 +broom; t@.7 rx=.28 grin/smirk'],
 [40,'c:r','r@0 no angry/a; r@.55 fists angry/scream sq=-.06; t rest surprise rx=0 +broom'],
 [41,'mont','t@-9 stir=0; t@-.3 rest -; t@0 hL=.18,1,.5 hR=-.18,1,.5 think; t@2.4 spark; t@3 happy'],
-[42,[[-.15,'d:r,t'],[2.6,'c:r']],'r rest smile; r@.4 x=.2 d=.6 soft pat smile; t rest normal hx=.1; r@2.6 point normal; r@3.4 chest smile'],
+[42,[[-.15,'d:r,t'],[2.6,'c:r']],'r rest smile; r@.4 x=-.06 d=.6 soft pat smile; t rest normal hx=.1; r@2.6 point normal; r@3.4 chest smile'],
 [43,'c:t','t@-.1 fists spark; t@.5 up spark; t@1.1 fist happy'],
 // ---- 赤坂
 [44,[[-1.0,'w']],'t@-9 rest grin z=-.75; t@2.6 up grin'],
@@ -93,7 +93,7 @@ export const ACT=[
 [66,'c:w','w@-.02 fists angry/laugh sq=-.1 #'],
 [67,'w','t happy banzai ry=.4; w happy hip; t@1 rest spark; t@2 bow happy; w@1.5 hold happy'],
 // ---- キャラメル
-[68,[[-1.0,'m:m']],'m@-9 rest smile; m@-.6 bow shut; m@.4 rest grin; m@1.8 hip smile; m@3 hR=-.34,1.34,.36 grin; t@-9 rest smile'],
+[68,[[-1.0,'m:m']],'m@-9 rest smile; m@-.6 bow shut hL=.44,.68,.12 hR=-.44,.68,.12; m@.4 rest grin; m@1.8 hip smile; m@3 hR=-.34,1.34,.36 grin; t@-9 rest smile'],
 [69,'d:m,t','m chest grin; m@.7 fist spark/a; t smile'],
 [70,'c:t','t think grin; t@.55 pointU spark; t@.95 fist grin'],
 [71,'d:m,t','m happy hL=.18,1.1,.44 hR=-.18,1.1,.44; m@.9 give smile/a; t rest smile'],
@@ -114,7 +114,7 @@ export const ACT=[
 [84,'c:y','y pointU spark/a; y@.4 give happy'],
 [85,'c:k','k@-.05 up happy/laugh sq=-.08; k@.35 sq=.06; k@.6 banzai sq=-.1 y=.12; k@.8 y=0 sq=.05; k@.98 y=.12; k@1.15 y=0'],
 [86,[[-.02,'w']],'m shock shock/a; m@.7 ry=.6 no squeeze/a; t surprise/o hip; t@.9 grin; y banzai happy; k banzai happy'],
-[87,[[-.25,'c:o']],'o@-.5 x=1.3 d=.01 rest think +caramel; o eat shut/n +caramel; o@.5 rest smile/n -; o@1.1 smile; o@1.4 give grin'],
+[87,[[-.25,'c:o']],'k@-.5 x=2.8 d=.01; o@-.5 x=1.62 d=.01 rest think +caramel; o eat shut/n +caramel; o@.5 rest smile/n -; o@1.1 smile; o@1.4 give grin'],
 [88,[[-.1,'c:t']],'t@.0 surprise/a rest !; t@.35 point side/smirk; t@1.3 point grin'],
 [89,[[-.5,'c:o']],'o@-.45 rest shock/flat; o@-.05 side/wavy hx=.16 hy=-.35; o@.6 give side/wavy +coin'],
 [90,'d:m,t','o - x=9 d=.01; m@-.3 rest shock; m wave shock/a; m@.7 hL=.42,1.2,.5 hR=-.42,1.2,.5 squeeze/a; t surprise'],
@@ -133,7 +133,7 @@ export const ACT=[
 [102,[[-.1,'m:t'],[.72,'dr']],'t rest shut/smile tear=0; t@.35 smile hR=-.4,1.3,.35; t@.72 ry=1.6 rest smile x=1.1 z=-.6 d=.02; t@1.28 x=2.45 z=-1.55 d=.55 soft; t@1.34 squeeze/teeth sq=.16 hx=-.2 hL=.16,1.3,.3 hR=-.16,1.3,.3 gL=open gR=open; m rest smile hx=0'],
 [103,'c:m','m rest flat/flat hy=.25'],
 // ---- 終わり
-[104,[[-2.0,'w'],[.35,'d:t,k']],'k@-9 sit cry squeeze/scream; t@-9 rest smile; t@-.5 x=-.85 d=1.5 soft surprise; t@-.1 ry=.5 trouble hx=.12 rx=.12; k@1.4 cry=0 tear=1'],
+[104,[[-2.0,'w'],[.35,'d:t,k']],'k@-9 sitk cry squeeze/scream; t@-9 rest smile; t@-.5 x=-.85 d=1.5 soft surprise; t@-.1 ry=.5 trouble hx=.12 rx=.12; k@1.4 cry=0 tear=1'],
 [105,'c:k','k hold trouble +p3x/B tear=1 hx=.12; k@.9 squeeze'],
 [106,[[-.1,'d:t,k']],'k rest hL=.3,.7,.35 hR=-.3,.7,.35 - trouble tear=0; t@-.35 give smile +caramel rx=.2 hR=-.1,.86,.62; k@.6 surprise/o'],
 [107,[[-1.2,'c:k']],'t rest smile rx=.1 -; k@-1.15 give flat +caramel; k@-.7 eat shut/a +caramel; k@-.45 rest shut/n -; k@-.1 surprise/n; k@0 hL=.36,1.2,.36 hR=-.36,1.2,.36 spark/laugh sq=-.08 ♪; k@.4 happy/a'],
@@ -144,5 +144,5 @@ export const ACT=[
 [112,[[-.6,'h:k'],[-.05,'c:t']],'t@-.6 rest think; t flat/flat hx=.12; k paws grin +p3/B'],
 [113,'c:k','k@-.05 paws happy/laugh - sq=-.08 hz=.16'],
 [114,[[-.1,'d:t,k'],[1.15,'c:t']],'t point smile +p3r/L hL=.36,1.0,.5 gL=cup rx=.1; k surprise/o rest; t@1.05 rest - smile hx=-.12 rx=0; t@1.7 shut/smile; t@2.3 happy hR=-.15,1.35,.42'],
-[115,'w','t sit x=-.35 z=-.3 ry=.12 rest happy d=.01; k rest happy hy=0 d=.01; t@.8 give +caramel hR=-.2,1.1,.54; k@1.0 give +caramel hR=-.2,1.1,.54; t@1.6 eat shut/a +caramel; k@1.8 eat shut/a +caramel; t@2.0 rest happy/n -; k@2.2 rest happy/n -; t@3.0 hz=.08; k@3.2 hz=-.12 happy'],
+[115,'w','t sit x=-.38 z=-.24 ry=.12 rest happy d=.01; k x=.78 rest happy hy=0 d=.01; t@.8 give +caramel hR=-.2,1.1,.54; k@1.0 give +caramel hR=-.2,1.1,.54; t@1.6 eat shut/a +caramel; k@1.8 eat shut/a +caramel; t@2.0 rest happy/n -; k@2.2 rest happy/n -; t@3.0 hz=.08; k@3.2 hz=-.12 happy'],
 ];

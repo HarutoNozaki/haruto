@@ -4,7 +4,9 @@ export const CAST=await fetch('/friends.json').then(r=>r.json());
 export const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,k)=>a+(b-a)*k,PI=Math.PI,V=(...a)=>new T.Vector3(...a);
 // アニメ塗り: 光が当たる所＝パレットの色そのまま、かげ＝1段だけ濃い色（ぼかさない）
 const GM=(()=>{const t=new T.DataTexture(new Uint8Array([0,0,0,255,255,255,255,255]),8,1,T.RedFormat);t.minFilter=t.magFilter=T.LinearFilter;t.needsUpdate=true;return t;})();
-export const cel=(m,sh='vec3(.80,.62,.66)')=>{m.gradientMap=GM;m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>','vec3 dc=max(diffuseColor.rgb,vec3(.004));float lm=dot(reflectedLight.directDiffuse/dc,vec3(.3333));lm=smoothstep(.40,.60,lm);outgoingLight=diffuseColor.rgb*mix('+sh+',vec3(1.),lm);\n#include <opaque_fragment>');};m.customProgramCacheKey=()=>'cel'+sh;return m;};
+// LOOK.ex=全部の素材に足す仕上げ、ex=その素材だけの仕上げ（lr=ぼかす前の明るさ, lm=0かげ〜1ひなた）
+export const LOOK={ex:''};
+export const cel=(m,sh='vec3(.80,.62,.66)',ex='')=>{const lk=LOOK.ex;m.gradientMap=GM;m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>','vec3 dc=max(diffuseColor.rgb,vec3(.004));float lm=dot(reflectedLight.directDiffuse/dc,vec3(.3333));float lr=lm;lm=smoothstep(.40,.60,lm);outgoingLight=diffuseColor.rgb*mix('+sh+',vec3(1.),lm);'+lk+ex+'\n#include <opaque_fragment>');};m.customProgramCacheKey=()=>'cel'+sh+lk+ex;return m;};
 export const mat=(c,o={})=>{const{roughness,metalness,shade,...q}=o;return cel(new T.MeshToonMaterial({color:c,...q}),shade);};
 // 線画のふちどり: 形をひとまわり大きくした裏側だけを、こい線の色で描く（太さは画面のピクセルで一定）
 export const LINE={res:new T.Vector2(1080,1920)};const OLM={};
