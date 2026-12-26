@@ -7,3 +7,10 @@
 - `python3 <話>/audio.py` 声・効果音・BGM（全部プログラムで作った音。素材なし）
 - `<話>/research.md` 事実・出典・演出（創作）・再生数の根拠
 声: VOICEVOX 青山龍星／白上虎太郎／ずんだもん／玄野武宏／もち子さん／小夜/SAYO
+## 5分版の作り方（森永太一郎・`morinaga/`。次の話はこれをコピーする）
+- `lines.txt`（116行・場面の名前つき）と `voice.json`（役→VOICEVOX番号）→ `python3 tts.py morinaga`（同じ行は作り直さない）
+- `world.js` 舞台と小道具／`acts.js` 1行ごとのカット割りと演技の表／`scene.js` 表を読んで動かす本体（カメラ・持ち物・口・涙・文字）
+- `python3 shotsheet.py morinaga 0 23` で0〜23行の絵を一覧（約7秒）。手が口にかぶる・人が前をふさぐ所を先に直す
+- `synth.py` 効果音・楽器・まぜる部品（どの話でも使える）。`morinaga/audio.py` は場面ごとの曲と効果音の表
+- 書き出しは4つ同時で約17分。一部だけ直すときは `PRE=q node render.mjs morinaga part k 16` → 差しかえてつなぐ
+- 人名・文字の小道具は大きく出して漢字を確認する（大郎を大朗と書いていた）
