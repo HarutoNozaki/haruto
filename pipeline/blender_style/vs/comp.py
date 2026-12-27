@@ -17,8 +17,8 @@ def mid(p): return sum(q[0] for q in p)/len(p)*W,sum(q[1] for q in p)/len(p)*Hh
 def hm(m): return f'{m//60}時間{m%60:02d}分' if m>=60 else f'{m}分'
 def comp(f):
     t=f/R;I=Image.open(f'out/f/{f:04d}.jpg').convert('RGB').resize((W,Hh),Image.LANCZOS);I=ImageEnhance.Contrast(ImageEnhance.Color(I).enhance(1.22)).enhance(1.05).convert('RGBA');d=ImageDraw.Draw(I);m=M['M'][f]
-    if t<t_(1)-.06: k=pop((t+.10)/.3);text(I,W/2,92,'家にいるだけで いいよな',FD,66,'#FFE34D',k=k)
-    elif t<e_(1)+.1: k=pop((t-t_(1)+.02)/.25);text(I,W/2,92,'仕事だけしてれば いいよね' if t>t_(1)+.62 else 'はあ！？',FD,66 if t>t_(1)+.62 else 100,'#FF8FA3',k=k,rot=0 if t>t_(1)+.62 else 4)
+    if t<t_(1)-.06: k=pop((t+.10)/.3);text(I,W/2,630,'家にいるだけで いいよな',FD,88,'#FFE34D',k=k)
+    elif t<e_(1)+.1: k=pop((t-t_(1)+.02)/.25);text(I,W/2,630 if t>t_(1)+.62 else 600,'仕事だけしてれば いいよね' if t>t_(1)+.62 else 'はあ！？',FD,82 if t>t_(1)+.62 else 130,'#FF8FA3',k=k,rot=0 if t>t_(1)+.62 else 4)
     T0=e_(3)+.08;T1=t_(4)-.12
     if T0<=t<T1:   # 題名
         u=t-T0;a=out(u/.22);I.alpha_composite(Image.new('RGBA',(W,Hh),(30,18,26,int(120*a))));text(I,W/2-620*(1-a)-250,250,'専業主婦',FD,104,'#FF9DB0');text(I,W/2+620*(1-a)+240,250,'会社員の夫',FD,92,'#7FC0FF')
