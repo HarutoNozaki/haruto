@@ -39,7 +39,7 @@ def comp(f):
         for i,(p,c,v) in enumerate(PT):
             q=m.get('w'+p)
             if q and (len(q)>1 or i==2): x,y=mid(q);tag(d,I,x+72,y+(-4 if i==2 else 0),p+(f' {hm(v[1])}' if done else ''),c,'r',1)
-        if done: text(I,265,644,'妻の「家のこと」',FB,42,'#FFD5DD');text(I,790,636,'9時間24分',FD,112,'#FFFFFF',ed='#D9466A',k=pop((t-t_(8)+.05)/.3))
+        if done: text(I,848,236,'9時間24分',FD,74,'#FFFFFF',ed='#D9466A',k=pop((t-t_(8)+.05)/.3))
         else:
             c=sum(1 for p in PT for _ in m.get('w'+p[0],[]));text(I,840,150,f'{min(9,c)}時間…',FD,84,'#FFFFFF',ed='#D9466A')
     if n in 'IK':
@@ -53,7 +53,7 @@ def comp(f):
         if t>=t_(17)+1.45: text(I,W/2,350,'どっち？',FD,140,'#FFE34D',k=pop((t-t_(17)-1.45)/.3),rot=3)
         if t>=e_(17)+.1: text(I,W/2,480,'あなたの家は、どっちが高い？',FB,44,'#FFFFFF',k=pop((t-e_(17)-.1)/.3))
     for i,l in enumerate(L):   # せりふの字幕
-        if i in(0,1,5,8) or not(l['t']-.02<=t<(min(l['t']+l['d']+.25,L[i+1]['t']-.02) if i+1<len(L) else 99)) or i==17: continue
+        if i in(0,1,5) or not(l['t']-.02<=t<(min(l['t']+l['d']+.25,L[i+1]['t']-.02) if i+1<len(L) else 99)) or i==17: continue
         ps=l['text'].split('/');s=l['text'].replace('/','')
         if len(s)>18: j=1 if t>l['t']+l['d']*len(ps[0])/len(s) else 0;s=ps[j] if len(ps)>1 else s
         text(I,W/2,Hh-62,s,FB,50,COL[l['who']],ew=.18)
