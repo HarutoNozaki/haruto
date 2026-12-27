@@ -43,8 +43,8 @@ def comp(f):
         else:
             c=sum(1 for p in PT for _ in m.get('w'+p[0],[]));text(I,840,150,f'{min(9,c)}時間…',FD,84,'#FFFFFF',ed='#D9466A')
     if n in 'IK':
-        if m.get('s'):
-            x,y=mid(m['s']);text(I,x+190,y,'仕事',FD,44,'#BFE0FF');text(I,x+190,y+62,'？時間',FD,64,'#FFFFFF',ed='#2F6FB5')
+        if m.get('s') and t<t_(17)-.05:
+            x,y=mid(m['s']);y=min(y,490);text(I,x+190,y,'仕事',FD,44,'#BFE0FF');text(I,x+190,y+62,'？時間',FD,64,'#FFFFFF',ed='#2F6FB5')
             d.text((x+190,y+112),'※高さはイメージ',font=F(FB,19),fill='white',anchor='mm',stroke_width=3,stroke_fill=(40,30,36,230))
         q=m.get('w家事')
         if q and t<t_(17)-.3: x,y=mid(q);text(I,x-250 if x>330 else 90,150,'9時間24分',FD,46,'#FFFFFF',ed='#D9466A') if False else None
