@@ -1,0 +1,4 @@
+import {make} from '/drama.js'; import {CFG} from '/teiden/scene.js'; import * as W from '/teiden/world.js'; import {PL,WHOIS,WIDE,ENV,ACT} from './acts.js';
+export const {init,frame,probe}=make({W:1920,H:1080,tail:1,PR:CFG.PR,POSE:CFG.POSE,free:CFG.free,thick:CFG.thick,PL,WHOIS,WIDE,ENV,ACT,COL:CFG.COL,loud:/@@/,rooms:{apart:CFG.rooms.apart,naka:CFG.rooms.naka},dof:()=>null,sky:()=>['#0C1238','#34437E'],setup(A){W.lights(A.s);},
+ stage(A,F){F.nocap=1;[0,1,2].forEach(i=>W.LAMP(i,null));const st=A.ST[F.set];if(F.set==='apart'){st.win.set('night');st.lampM.color.set('#4A5070');st.cans.visible=st.water.visible=st.stove.visible=st.cand.visible=true;W.LAMP(0,[-.3,.9,1.5],'#FFB45A',1.7);W.LIT(.42,.42,.66);}else{st.set(0,0,0);W.LAMP(0,[0,2.9,.8],'#FF5040',.9);W.LAMP(1,[.2,1.5,2.8],'#FFD0B0',1.0);W.LIT(.52,.34,.46);}},
+ mul:()=>[[0,'#FFFFFF'],[.6,'#EDE6F4'],[1,'#8A84B0']]});
