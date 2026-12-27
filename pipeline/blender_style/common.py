@@ -1,4 +1,4 @@
-import bpy,math,random,sys,os,shutil
+import bpy,math,random,sys,os,shutil,time
 import numpy as np
 from mathutils import Vector as V, noise
 HERE=os.path.dirname(os.path.abspath(__file__));FPS=24;S=math.sin;C=math.cos;PI=math.pi
@@ -71,8 +71,8 @@ def camera(path,look,lens=50,fst=None,focus=None):
     d=bpy.data.cameras.new('c');d.lens=lens;o=bpy.data.objects.new('c',d);bpy.context.collection.objects.link(o);t=empty(look[0][1]);k=o.constraints.new('TRACK_TO');k.target=t;k.track_axis='TRACK_NEGATIVE_Z';k.up_axis='UP_Y';key(o,'location',path);key(t,'location',look);bpy.context.scene.camera=o
     if fst: d.dof.use_dof=True;d.dof.aperture_fstop=fst;d.dof.focus_object=focus or t
     return o
-def go(name,n,fn=None,spp=20,view='AgX',look=None,step=1,res=(960,540)):
-    sc=bpy.context.scene;r=sc.render;r.resolution_x,r.resolution_y=res;r.fps=FPS;c=sc.cycles;c.samples=spp;c.use_adaptive_sampling=True;c.adaptive_threshold=.05;c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE';c.max_bounces=6;c.diffuse_bounces=3;c.glossy_bounces=3;c.transmission_bounces=6;c.caustics_reflective=False;c.caustics_refractive=False;c.sample_clamp_indirect=4;r.use_persistent_data=True;r.threads_mode='AUTO'
+def go(name,n,fn=None,spp=20,view='AgX',look=None,step=1,res=(854,480)):
+    sc=bpy.context.scene;r=sc.render;r.resolution_x,r.resolution_y=res;r.fps=FPS;c=sc.cycles;c.samples=spp;c.use_adaptive_sampling=True;c.adaptive_threshold=.09;step=max(step,2);spp=min(spp,10);c.samples=spp;c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE';c.max_bounces=4;c.diffuse_bounces=2;c.glossy_bounces=2;c.transmission_bounces=4;c.denoising_prefilter='FAST';c.caustics_reflective=False;c.caustics_refractive=False;c.sample_clamp_indirect=4;r.use_persistent_data=True;r.threads_mode='AUTO'
     sc.view_settings.view_transform=view
     if look: sc.view_settings.look=look
     r.image_settings.file_format='JPEG';r.image_settings.quality=94;os.makedirs(f'{HERE}/out/{name}',exist_ok=True);fr=[int(x) for x in os.environ['F'].split(',')] if os.environ.get('F') else range(0,n)
@@ -84,4 +84,4 @@ def go(name,n,fn=None,spp=20,view='AgX',look=None,step=1,res=(960,540)):
         if os.path.exists(p) and not os.environ.get('F'): continue
         q0=f'{HERE}/out/{name}/{g:03d}.jpg'
         if g!=f and os.path.exists(q0): shutil.copy(q0,p);continue
-        r.filepath=p;bpy.ops.render.render(write_still=True)
+        r.filepath=p;t0=time.time();bpy.ops.render.render(write_still=True);print('sec',f,round(time.time()-t0,1),flush=True)
