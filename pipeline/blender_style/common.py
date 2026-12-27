@@ -77,7 +77,9 @@ def go(name,n,fn=None,spp=20,view='AgX',look=None,step=1,res=(854,480)):
     if look: sc.view_settings.look=look
     r.image_settings.file_format='JPEG';r.image_settings.quality=94;os.makedirs(f'{HERE}/out/{name}',exist_ok=True);fr=[int(x) for x in os.environ['F'].split(',')] if os.environ.get('F') else range(0,n)
     for f in range(0,max(fr)+1) if os.environ.get('SIM') else fr:
-        g=f//step*step;sc.frame_set(g)
+        g=f//step*step
+        if os.environ.get('SIM'): sc.frame_set(f)   # 物理は1コマずつ順番に進めないと計算されない
+        sc.frame_set(g) if not os.environ.get('SIM') else None
         if fn: fn(g,g/FPS);bpy.context.view_layer.update()
         if f not in fr: continue
         p=f'{HERE}/out/{name}/{f:03d}.jpg'
