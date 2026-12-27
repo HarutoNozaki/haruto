@@ -24,8 +24,10 @@ try:
     names={st['id']:(s['name'],st['name']) for s in json.load(urllib.request.urlopen(U+'/speakers')) for st in s['styles']}
     print([(k,v) for k,v in names.items() if v[0] in('もち子さん','九州そら','WhiteCUL','ナースロボ＿タイプＴ','後鬼','冥鳴ひまり','四国めたん')])
     os.makedirs(D+'/audio',exist_ok=True); t=0; out=[]; sc={}
-    for i,(who,text,read,sp,gap,scene) in enumerate(L):
-        v,into,pit=SP[who]; f=f'{D}/audio/{i:02d}.wav'; key=json.dumps([v,into,pit,read or text,sp],ensure_ascii=False); cf=f'{D}/audio/{i:02d}.json'
+    for i,(who,text,read,sp,gap,scene,*st) in enumerate(L):
+        v,into,pit=SP[who]
+        if st: v=int(st[0])  # その行だけ声の種類を変える（泣き声など）
+        f=f'{D}/audio/{i:02d}.wav'; key=json.dumps([v,into,pit,read or text,sp],ensure_ascii=False); cf=f'{D}/audio/{i:02d}.json'
         if os.path.exists(cf) and json.load(open(cf))['key']==key:   # 前と同じせりふは作り直さない（間だけ直すときは数秒で終わる）
             c=json.load(open(cf)); t+=float(gap); sc.setdefault(scene,round(t-float(gap),3)); out.append(dict(i=i,who=who,text=text,scene=scene,t=round(t,3),d=c['d'],mo=c['mo'])); t+=c['d']; continue
         kana=(read or '')[:1]=='='   # 「=」で始まる読みはカタカナ＋アクセント（'）で書いたもの
