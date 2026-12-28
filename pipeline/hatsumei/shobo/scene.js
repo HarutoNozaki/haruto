@@ -21,7 +21,7 @@ export const {init,frame,probe}=make({W:1080,H:1920,dn:-.10,tail:1.75,PL,WHOIS,W
   if(li===10&&t>=t_(10))A.speed(.35,W/2,H*.45,'#FFFFFF',560);
   if(li===15&&t>t_(15))A.speed(.5,W/2,H*.42,'#FFFFFF',540);
   if(li===16&&sc==='c'&&t>t_(16)-.1)A.speed(.6,W/2,H*.6,'#FFE27A',520);
-  if(set==='uchu'){const v=t-U0(A);if(v>1.05){A.txt('3センチ',540,330,210,'#FFE27A',{k:A.pop(v-1.05),r:-.04,st});if(v<1.22)A.flash(v-1.05,.12);const p=A.prj(-1.25,1.2,0);if(v<1.8)A.txt('ズッ',150,1420,130,'#FFFFFF',{k:A.pop(v-1.05),r:-.1,st});}if(v>1.55&&v<2.4)A.txt('すれすれ…',620,1560,120,'#FFFFFF',{k:A.pop(v-1.55),st});}
+  if(set==='uchu'){const v=t-U0(A);if(v>1.05){A.txt('3センチ',540,330,210,'#FFE27A',{k:A.pop(v-1.05),r:-.04,st});if(v<1.22)A.flash(v-1.05,.12);const p=A.prj(-1.25,1.2,0);if(v<1.8)A.txt('ズッ',150,1420,130,'#FFFFFF',{k:A.pop(v-1.05),r:-.1,st});}if(v>1.55&&v<2.4)A.txt('すれすれ…',420,1600,120,'#FFFFFF',{k:A.pop(v-1.55),st});}
   if(li===17||li===18||li===19)A.twinkle(t,[[110,480],[960,520],[90,860],[540,450]],60,'#FFF3C2');
   if(li===22&&t>e_(22)+.62){const v=t-e_(22)-.62,p=A.prj(.52,1.35,.45);A.ring(p[0],p[1],120+260*v,cl(1-v*1.4),'#FFFFFF',12);A.twinkle(t,[[p[0]-90,p[1]-120],[p[0]+90,p[1]-60],[p[0],p[1]+120]],54,'#FFF3C2');A.txt('ほんとに、消えた',540,520,100,'#FFE27A',{k:A.pop(v-.12),st});}
  },

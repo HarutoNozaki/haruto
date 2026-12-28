@@ -20,7 +20,7 @@ export const ACT=[
  [10,[[-.98,'x:-2.2,1.62,2.3,-3.38,1.90,-1.8,33,.12'],[-.08,'c:s:.92']],'z@-9 rest surprise ;t@-9 rest surprise ;k@-9 rest surprise ;s@-9 shock shock ;s@-.1 shock shock ry=-.35 ;t@-.08 hide=1'],
  [11,'c:t:.92','t@-.12 hide=0 ;s@-.12 hide=1 ;t fists squeeze ;t@.7 up shock ;s@e.1 hide=0 hold trouble'],
  [12,'c:z:.92','z rest flat ;t@e.05 x=1.02 z=.30 rest trouble d=.01'],
- [13,[[-.5,'c:z:.85'],[.6,'x:-.50,1.35,5.3,-.58,1.04,.2,32,.06']],'z@-.5 think side ;z@.0 rest normal ry=-.35 ;z@.5 ry=-1.0 x=-.02 d=.2 ;k@-.4 rest trouble ry=.5 x=-1.16 z=.15'],
+ [13,[[-.5,'c:z:.85'],[.6,'x:-.50,1.35,5.3,-.58,1.04,.2,32,.06']],'z@-.5 think side ;z@.0 rest normal ry=-.35 ;z@.5 ry=-1.0 x=-.02 d=.2 ;k@-.4 rest trouble ;k@.5 ry=.5 x=-1.16 z=.15 d=.2'],
  [14,'c:k:.95','k hold trouble ;k@.6 hold surprise'],
  [15,[[-.14,'c:z:.82']],'z@-.14 pointL angry ry=-.2 ;z fists angry'],
  [16,[[-.62,'x:-.35,1.25,4.8,-.74,.72,.3,33,.10'],['e-.35','u>w']],'k@-.62 rest angry z=.55 x=-.92 ry=.3 d=.25 ;k@-.28 doge squeeze d=.22 ;z@-.5 x=.08 z=-.05 ry=-.6 fists surprise d=.3'],
