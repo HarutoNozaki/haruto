@@ -11,7 +11,7 @@ export const {init,frame,probe}=make({W:1080,H:1920,dn:-.10,tail:1.35,PL,WHOIS,W
   for(const[g]of ev)if(g!==ev[2][0]&&g!==ev[3][0]){const x=t-g;if(x>=0&&x<.28)F.sk=.05*(1-x/.28);}{const x=t-A.e_(19)-.04;if(x>=0&&x<.28)F.sk=.05*(1-x/.28);}
   _c.b.visible=t<ev[3][0]-.02;if(t>A.e_(25)+.06)F.nocap=1;},
  fx(A,F){const {t,li,sc}=F,{c,W,H,t_,e_}=A,ev=EV(A);
-  if(t<2.0){const o=cl((2.0-t)/.12);A.txt('いたーーーい！！',540,250,136,'#FFE27A',{a:o,st});if(t>1.15)A.txt('まだ、ぶつけてない',540,410,104,'#FFFFFF',{k:A.pop(t-1.15),a:o,st});}
+  if(t<2.0){const o=cl((2.0-t)/.12);A.txt('いたーーーい！！',540,250,112,'#FFE27A',{a:o,st});if(t>1.15)A.txt('まだ、ぶつけてない',540,410,104,'#FFFFFF',{k:A.pop(t-1.15),a:o,st});}
   else if(t>e_(2)+.04&&t<t_(3)-.14){const v=t-e_(2)-.04;c.save();c.globalAlpha=.45;c.fillStyle='#2A1218';c.fillRect(0,0,W,H);c.restore();A.txt('もしも、3秒先の',540,790,124,'#FFFFFF',{k:A.pop(v),st});A.txt('未来が見えたら？',540,950,120,'#CBF58A',{k:A.pop(v-.08),st});}
   else if(t>=t_(3)-.14&&t<e_(25)+.06){A.txt('もしも、3秒先の',540,166,74,'#FFFFFF',{st});A.txt('未来が見えたら？',540,264,92,'#CBF58A',{st});}
   const hit=(x,y,s,v,r=-.05,fs=170)=>{if(v<0||v>.62)return;A.flash(v,.10);A.speed(.5*(1-v/.62),W/2,H*.5,'#FFFFFF',520);A.star(x,y,150*(1-v*.9),1,'#FFE27A');A.txt(s,540,560,fs,'#FFE27A',{k:A.pop(v),r,st});};
