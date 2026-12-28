@@ -1,0 +1,22 @@
+# 音: 声＋効果音＋BGM → out/mix.wav
+import json,os,sys,numpy as np
+os.chdir(os.path.dirname(os.path.abspath(__file__)));sys.path.insert(0,'..');import synth,tunes;from synth import *;from tunes import *
+TL=json.load(open('tl.json'));L=TL['lines'];t=lambda i:L[i]['t'];e=lambda i:L[i]['t']+L[i]['d'];END=e(17)+1.0;synth.setup(END);tunes.init()
+voices(L)
+wh=lambda s,g=.32,d=.22:S(whoosh(d),s,g)
+hit=lambda s,g=.13:S(brs(50,.3)+brs(56,.3)+brs(62,.3),s,g)
+sad=lambda s,g=.25:S(add(mar(57,.9),mar(63,.9)),s,g)
+kasa=lambda s,g=.3,d=.25:S(flt(nz(d),1800,8000)*np.sin(np.pi*T(d)/d),s,g)
+for a,b,bpm,f in[(0,t(1)-.1,150,matsuri),(e(1)+.05,t(3)-.2,150,matsuri),(t(4)-.1,t(5)-.15,150,matsuri),(e(6)+.15,t(7)-.3,96,tick),(t(9)-.1,t(10)-1.75,140,quirk),(t(10)-1.7,t(10)-.65,150,march),(t(11)-.1,e(11)+.1,150,matsuri),(t(12)-.05,t(12)+.75,140,candB),(e(14)+.05,t(16)-.2,132,quirk),(t(16)-.1,END-.55,150,matsuri)]: seq(a,b,bpm,f)
+wh(.0,.3);S(spark(),.45,.18);wh(1.22,.3);hit(t(1)-.08,.13);S(add(ding(84),ding(91)),e(1)+.04,.2);wh(t(2)-.4)
+S(pop(700),t(2)+.05,.4);S(flt(nz(.14),1200,7000)*np.exp(-T(.14)*18),t(2)+1.35,.5);S(add(mar(48,1),mar(54,1)),t(2)+1.45,.3)
+hit(t(3)-.1,.10);S(spark(),t(4)+.35,.22);S(add(ding(88),ding(95)),t(4)+.95,.18);wh(t(5)-.12)
+for k in range(6): kasa(t(6)-1.05+.08*k,.22,.09)
+S(add(thud(80),.6*flt(nz(.2),500,5000)*np.exp(-T(.2)*18)),t(6)-.62,.7);S(sw(260,620,.25),t(6)-.72,.06);sad(t(6)+.45,.2)
+wh(t(7)-.4);S(boom(.25),t(7)+.98,.4);S(spark(),t(7)+1.0,.26);S(add(thud(110),pop(500)),t(8)-.05,.5);S(ding(86),t(9)-.02,.14)
+wh(t(10)-1.7,.25);kasa(t(10)-1.15,.45,.4);S(tada and add(ding(79),ding(83)),t(10)-.66,.18);sad(t(10)-.45,.32);wh(t(11)-.12);S(ding(88),t(11)-.02,.16)
+wh(t(12)-1.02,.45,.3);hit(t(12)-.98,.12);sad(t(12)-.55,.28);wh(t(12)-.02,.2);S(drip(420),t(12)+.95,.25);S(drip(380),t(12)+1.5,.25)
+S(flt(nz(.8),300,900)*np.sin(np.pi*T(.8)/.8)**2,t(13)-.88,.12);S(drip(500),t(13)-.45,.2);S(ding(74),e(13)+.05,.12)
+hit(t(14)-.08,.10);S(spark(),t(14)+.78,.24);S(add(thud(110),pop(500)),t(15)-.05,.5);S(add(ding(88),ding(95)),t(16)-.02,.16);wh(t(17)-.18)
+S(ding(91),t(17)+.0,.16);hit(t(17)+.5,.12);S(add(mar(60,1.2),mar(64,1.2),mar(67,1.2)),e(17)+.15,.3);S(add(mar(48,1.2),mar(72,1.2)),e(17)+.45,.35)
+mix('out/mix.wav',L)
