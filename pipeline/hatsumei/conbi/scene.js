@@ -17,7 +17,7 @@ export const CFG={W:1920,H:1080,tail:5.6,PR,PL,WHOIS,WIDE,ENV,ACT,COL,free:['kas
   if(set==='futon'){st.kake.position.y=.26;F.dark=1;li=[.34,.36,.60];W.LAMP(0,[-1.2,2.6,2.2],'#8FA6E0',.75);}
   if(set==='hama'){const n=NIGHT.includes(sc),sto=sc==='koya';st.time(n?'night':sto?'storm':'day');st.koya.visible=sto;st.taki.visible=sc.startsWith('taki');st.kon.visible=sc!=='kani';st.toku.visible=sc==='kani';st.post.visible=sc==='hari';st.wv.forEach((q,i)=>q.position.z=-8.9-i*i*.75-i*.6+.28*S(t*.9+i));st.gl.forEach(q=>q.material.color.set(n||sto?'#FFF3CC':'#FFFFFF'));
    let o=0;if(sc==='hama')o=ez((t-t_(1)+.75)/.45);if(sc==='hari')o=ez((t-t_(28)+.55)/.3);if(sc==='hama2')o=0;st.door(o);
-   if(n){F.dark=1;li=[.34,.38,.64];if(sc.startsWith('taki')){const k=sc==='taki3'&&t>t_(111)-.2?1+4*ez((t-t_(111))/3.2):1;W.LAMP(0,[0,.75,1.15],'#FFA850',1.75*fl);W.LAMP(1,[0,1.6,-1.7],'#FFF0C0',.85);li=li.map(v=>Math.min(1.1,v*k));st.fl.forEach((q,i)=>{q.scale.y=q.h*(.9+.16*S(t*(11+i*3)+i*2));q.scale.x=q.scale.z*(1+.08*S(t*(9+i*2)));q.position.x=.02*S(t*8+i);});}else{W.LAMP(0,[.2,1.7,2.0],'#CFE0FF',.75);}}
+   if(n){F.dark=1;li=[.34,.38,.64];if(sc.startsWith('taki')){const k=sc==='taki3'&&t>t_(111)-.2?1+4*ez((t-t_(111))/3.2):1;W.LAMP(0,[0,.75,1.15],'#FFA850',1.75*fl);W.LAMP(1,[0,1.6,-1.7],'#FFF0C0',.85);li=li.map(v=>Math.min(1.1,v*k));st.fl.forEach((q,i)=>{q.scale.y=q.h*(.92+.18*S(t*(9+i*1.7)+i*2));q.scale.x=q.w*(1+.10*S(t*(7+i)+i));q.position.x=q.x0+.012*S(t*8+i);q.rotation.z=.06*S(t*6+i*1.9);});}else{W.LAMP(0,[.2,1.7,2.0],'#CFE0FF',.75);}}
    if(sto){F.dark=1;li=[.50,.55,.70];const L=[t_(51)-1.6,t_(51)-1.45,t_(52)-.6];for(const q of L){const v=t-q;if(v>0&&v<.22)li=[1.1,1.1,1.15];}W.LAMP(0,[0,1.6,-1.8],'#FFF0C0',.7);}
    if(sc==='kani'){const u=t-t_(121),up=ez((u-1.75)/.45);kani(.25,.9,lerp(0,.35,up),{up:[.15+.1*S(t*3),lerp(.15,2.2,up)],tilt:0});}}
   if(set==='con'){const nt=['con5','con6','con6b','con8','con8b','yoru','conE','conE2','conE3'].includes(sc),tw=['yoru','conE','conE2','conE3'].includes(sc),q=st.vw[tw?'town':sc==='con6'||sc==='con6b'?'storm':nt?'night':'day'],m=st.out.material;if(m.map!==q){m.map=q;m.needsUpdate=true;}
@@ -27,7 +27,7 @@ export const CFG={W:1920,H:1080,tail:5.6,PR,PL,WHOIS,WIDE,ENV,ACT,COL,free:['kas
    // カニ
    if(sc==='con3'){const a=t_(33)-.85,b=t_(35)-2.1;if(t<a+2.2&&t>a-.05){const u=ez((t-a)/1.2);kani(lerp(-3.4,-2.6,u),lerp(-2.6,-.5,u),1.1,{walk:1});}else if(t>=a+2.2){const v=t-b,p=v<0?0:cl(v/2.0);const R=p<.55?[lerp(-2.6,-.9,p/.55),lerp(-.2,1.1,S(p/.55*3.14/2))]:[lerp(-.9,-3.2,(p-.55)/.45),lerp(1.1,-1.6,(p-.55)/.45)];if(p<1)kani(R[0],R[1],p<.55?.2:.4,{walk:v>0?1:0});}}
    if(sc==='con7c'){const a=t_(79)-2.1,p=ez((t-a)/1.0);if(t<t_(79)-1.12){kani(lerp(-3.4,-2.5,p),lerp(-2.6,-.6,p),.9,{walk:1,up:[1.3,1.3]});A.K8.visible=true;A.K8.position.set(lerp(-3.4,-2.5,p)+.1,.62,lerp(-2.6,-.6,p)+.22);}else{kani(.15,.05,.5,{y:.85,up:[1.5,1.5]});}}
-   if(sc==='conE2'||sc==='conE3')kani(lerp(-3.4,-1.75,sc==='conE3'?1:ez((t-t_(120)+1.25)/1.3)),lerp(-2.5,.75,sc==='conE3'?1:ez((t-t_(120)+1.25)/1.3)),.3,{walk:sc==='conE2'&&t<t_(120)+.1?1:0,up:sc==='conE3'?[1.7+.2*S(t*4),1.7+.2*S(t*4+1)]:null,tilt:sc==='conE3'?-.04:0});
+   if(sc==='conE2'||sc==='conE3'){const p=sc==='conE3'?1:ez((t-t_(120)+1.25)/1.5);kani(lerp(-3.4,-1.08,p),lerp(-2.5,1.35,p),.15,{walk:p<1&&sc==='conE2'?1:0,up:sc==='conE3'?[1.7+.2*S(t*4),1.7+.2*S(t*4+1)]:null});}
    // レジ台の上の物
    const I=st.it;for(const k in I)I[k].visible=false;st.uri.visible=false;let d='0';const drop=(q,t0,y)=>{if(t<t0)return;q.visible=true;const v=t-t0;q.position.y=.85+y+(v<.16?(1-v/.16)**2*.9:.05*Math.exp(-v*9)*Math.abs(S(v*26)));};
    if(sc==='con1'){if(t<t_(17)-.45){drop(I.kago,t_(9)-.5,.13);d=t>t_(10)-.2?'2,480':'0';}}
@@ -60,11 +60,11 @@ export const CFG={W:1920,H:1080,tail:5.6,PR,PL,WHOIS,WIDE,ENV,ACT,COL,free:['kas
   // ピロロン
   for(const[i,o,x,y]of[[1,-.72,960,170],[33,-.9,1330,230],[37,-.85,1330,230],[79,-2.1,1330,230],[112,-1.4,960,190],[120,-1.25,1330,230]]){const v=t-t_(i)-o;if(v>0&&v<.85)A.txt('ピロロン♪',x,y,110,'#FFF3A8',{k:A.pop(v),r:-.05,a:cl((.85-v)/.15),st:[['#1E5A50',.3]]});}
   // ドン！
-  for(const[i,o]of[[9,-.5],[20,-.35],[22,-.4],[24,-.3],[68,-.35],[72,-.3],[86,-.4]]){const v=t-t_(i)-o-.12;if(v>0&&v<.5&&set==='con'){A.txt('ドン！',i===86?1250:1330,300,i===86?210:150,'#FFFFFF',{k:A.pop(v),r:.08,a:cl((.5-v)/.12),st:[['#3A1E18',.3]]});if(v<.3)A.speed(.35*(1-v/.3),w/2,H*.55,'#FFFFFF',420);}}
+  for(const[i,o]of[[9,-.5],[20,-.35],[22,-.4],[24,-.3],[68,-.35],[72,-.3],[86,-.4]]){const v=t-t_(i)-o-.12;if(v>0&&v<.5&&set==='con'){A.txt('ドン！',i===86?1300:1330,i===86?760:745,i===86?210:150,'#FFFFFF',{k:A.pop(v),r:.08,a:cl((.5-v)/.12),st:[['#3A1E18',.3]]});if(v<.3)A.speed(.35*(1-v/.3),w/2,H*.55,'#FFFFFF',420);}}
   // ぐう
   {const v=t-t_(45)+1.75;if(v>0&&v<1.4)[['ぐう〜',560,330,0],['ぐう〜',330,480,.25],['ぐう〜',860,300,.5]].forEach(([s,x,y,d],i)=>{const q=v-d;if(q>0)A.txt(s,x,y,92,['#FFB6CE','#D8DCF0','#CBF58A'][i],{k:A.pop(q),r:.06*S(t*9+i),a:cl((1.4-v)/.2),st:[['#3A1E18',.3]]});});}
   // 本部へ送信
-  for(const[a,b]of[[t_(64)+2.4,1.0],[t_(89)-.95,.9]]){const v=t-a;if(v>0&&v<b){A.flash(v,.22);A.txt('本部へ 送りました',w/2,250,104,'#8FF0B0',{k:A.pop(v),a:cl((b-v)/.15),st:[['#123A2C',.3]]});}}
+  for(const[a,b]of[[t_(64)+2.4,1.0],[t_(89)-.95,.9]]){const v=t-a;if(v>0&&v<b){A.flash(v,.22);A.txt('本部へ 送りました',w/2,a>t_(80)?900:690,104,'#8FF0B0',{k:A.pop(v),a:cl((b-v)/.15),st:[['#123A2C',.3]]});}}
   // 500円の回る回数
   const R9=[[69,1.05,'店 → ずんだもん'],[70,.05,'ずんだもん → 店'],[73,-.05,'店 → めたん'],[74,.0,'めたん → 店'],[76,.55,'店 → 執事']];if(sc==='con7b'&&t<t_(77)-1.35){let q=null,n=0;for(const[i,o,s]of R9)if(t>=t_(i)+o){q=[t-t_(i)-o,s];n++;}if(q){const v=q[0];c.save();c.fillStyle='rgba(40,24,40,.82)';c.beginPath();c.roundRect(70,40,620,150,30);c.fill();c.restore();c.save();c.translate(150,115);const k=v<.5?1+.4*Math.exp(-v*7):1;c.scale(k*Math.max(.12,Math.abs(C(Math.min(v,.6)/.6*6.283))),k);c.fillStyle='#F2D27A';c.strokeStyle='#8A6420';c.lineWidth=7;c.beginPath();c.arc(0,0,54,0,7);c.fill();c.stroke();X(c,'500',0,4,46,'#7A5A1A');c.restore();X(c,q[1],440,92,52,'#FFFFFF');X(c,`この500円玉、${n}回目`,440,152,38,'#FFE27A',700);}}
   // 時計（11時59分）
